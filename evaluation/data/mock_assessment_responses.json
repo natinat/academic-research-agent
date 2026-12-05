@@ -1,0 +1,191 @@
+{
+  "description": "Four mocked assessment scenarios. mock_llm_response is the parsed LLMAssessment output; expected_assessment_result is the deterministic evaluate_assessment result for the corresponding coverage counts. No API calls are required.",
+  "cases": [
+    {
+      "name": "stop",
+      "publication_mappings": {
+        "SQ1": [
+          "P1",
+          "P2"
+        ],
+        "SQ2": [
+          "P3",
+          "P4"
+        ]
+      },
+      "mock_llm_response": {
+        "plan_justification": "All findings fit the existing subquestions; no additional research dimension is justified.",
+        "search_refinements": [],
+        "synthesised_findings_gaps": "Synthetic evidence addresses the existing productivity and wellbeing subquestions.",
+        "focused_gap_question": null,
+        "gap_justification": "",
+        "supporting_publication_ids": []
+      },
+      "expected_assessment_result": {
+        "decision": "stop",
+        "justification": "All findings fit the existing subquestions; no additional research dimension is justified.",
+        "coverage_counts": {
+          "SQ1": 2,
+          "SQ2": 2
+        },
+        "subquestions_needing_search": [],
+        "suggested_search_queries": [],
+        "synthesised_findings_gaps": "Synthetic evidence addresses the existing productivity and wellbeing subquestions.",
+        "revise_search": false,
+        "review_plan": false,
+        "focused_gap_question": null,
+        "gap_justification": "",
+        "supporting_publication_ids": []
+      }
+    },
+    {
+      "name": "refine_search",
+      "publication_mappings": {
+        "SQ1": [
+          "P1",
+          "P2"
+        ],
+        "SQ2": [
+          "P3"
+        ]
+      },
+      "mock_llm_response": {
+        "plan_justification": "The existing research questions cover the available findings; SQ2 needs additional retrieval.",
+        "search_refinements": [
+          {
+            "query": "remote work employee wellbeing longitudinal study",
+            "subquestion_ids": [
+              "SQ2"
+            ]
+          }
+        ],
+        "synthesised_findings_gaps": "Synthetic evidence addresses the existing productivity and wellbeing subquestions.",
+        "focused_gap_question": null,
+        "gap_justification": "",
+        "supporting_publication_ids": []
+      },
+      "expected_assessment_result": {
+        "decision": "refine_search",
+        "justification": "The existing research questions cover the available findings; SQ2 needs additional retrieval.",
+        "coverage_counts": {
+          "SQ1": 2,
+          "SQ2": 1
+        },
+        "subquestions_needing_search": [
+          "SQ2"
+        ],
+        "suggested_search_queries": [
+          {
+            "query": "remote work employee wellbeing longitudinal study",
+            "subquestion_ids": [
+              "SQ2"
+            ]
+          }
+        ],
+        "synthesised_findings_gaps": "Synthetic evidence addresses the existing productivity and wellbeing subquestions.",
+        "revise_search": true,
+        "review_plan": false,
+        "focused_gap_question": null,
+        "gap_justification": "",
+        "supporting_publication_ids": []
+      }
+    },
+    {
+      "name": "revise_plan",
+      "publication_mappings": {
+        "SQ1": [
+          "P1",
+          "P2"
+        ],
+        "SQ2": [
+          "P3",
+          "P4"
+        ]
+      },
+      "mock_llm_response": {
+        "plan_justification": "Publication P5 identifies a distinct dimension concerning organisational equity that is not addressed by the existing productivity and wellbeing subquestions.",
+        "search_refinements": [],
+        "synthesised_findings_gaps": "Synthetic evidence addresses productivity and wellbeing; P5 raises a distinct promotion-equity consideration.",
+        "focused_gap_question": "How does remote working affect career progression and promotion equity?",
+        "gap_justification": "P5 identifies promotion disparities, a separate outcome from productivity and wellbeing.",
+        "supporting_publication_ids": [
+          "P5"
+        ]
+      },
+      "expected_assessment_result": {
+        "decision": "revise_plan",
+        "justification": "Publication P5 identifies a distinct dimension concerning organisational equity that is not addressed by the existing productivity and wellbeing subquestions.",
+        "coverage_counts": {
+          "SQ1": 2,
+          "SQ2": 2
+        },
+        "subquestions_needing_search": [],
+        "suggested_search_queries": [],
+        "synthesised_findings_gaps": "Synthetic evidence addresses productivity and wellbeing; P5 raises a distinct promotion-equity consideration.",
+        "revise_search": false,
+        "review_plan": true,
+        "focused_gap_question": "How does remote working affect career progression and promotion equity?",
+        "gap_justification": "P5 identifies promotion disparities, a separate outcome from productivity and wellbeing.",
+        "supporting_publication_ids": [
+          "P5"
+        ]
+      }
+    },
+    {
+      "name": "combined_revision_and_refinement",
+      "publication_mappings": {
+        "SQ1": [
+          "P1",
+          "P2"
+        ],
+        "SQ2": [
+          "P3"
+        ]
+      },
+      "mock_llm_response": {
+        "plan_justification": "SQ2 needs more evidence, and P5 supports a new career-progression dimension not covered by the current plan.",
+        "search_refinements": [
+          {
+            "query": "remote work employee wellbeing longitudinal study",
+            "subquestion_ids": [
+              "SQ2"
+            ]
+          }
+        ],
+        "synthesised_findings_gaps": "Synthetic evidence addresses productivity and wellbeing; P5 raises a distinct promotion-equity consideration.",
+        "focused_gap_question": "How does remote working affect career progression and promotion equity?",
+        "gap_justification": "P5 reports promotion disparities beyond the current subquestions' scope.",
+        "supporting_publication_ids": [
+          "P5"
+        ]
+      },
+      "expected_assessment_result": {
+        "decision": "revise_plan",
+        "justification": "SQ2 needs more evidence, and P5 supports a new career-progression dimension not covered by the current plan.",
+        "coverage_counts": {
+          "SQ1": 2,
+          "SQ2": 1
+        },
+        "subquestions_needing_search": [
+          "SQ2"
+        ],
+        "suggested_search_queries": [
+          {
+            "query": "remote work employee wellbeing longitudinal study",
+            "subquestion_ids": [
+              "SQ2"
+            ]
+          }
+        ],
+        "synthesised_findings_gaps": "Synthetic evidence addresses productivity and wellbeing; P5 raises a distinct promotion-equity consideration.",
+        "revise_search": true,
+        "review_plan": true,
+        "focused_gap_question": "How does remote working affect career progression and promotion equity?",
+        "gap_justification": "P5 reports promotion disparities beyond the current subquestions' scope.",
+        "supporting_publication_ids": [
+          "P5"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,1068 @@
+{
+  "research_question": "Sleeping habits on children aged 1-3.",
+  "plan": {
+    "research_question": "Sleeping habits on children aged 1-3.",
+    "subquestions": [
+      {
+        "id": "SQ1",
+        "question": "What are the typical sleeping patterns observed in children aged 1-3?",
+        "search_queries": [
+          "sleep patterns children aged 1-3",
+          "toddler sleep habits research"
+        ]
+      },
+      {
+        "id": "SQ2",
+        "question": "How do environmental factors influence the sleeping habits of children aged 1-3?",
+        "search_queries": [
+          "environmental factors toddler sleep",
+          "sleep environment children 1-3 years"
+        ]
+      },
+      {
+        "id": "SQ3",
+        "question": "What role does parental involvement play in the sleeping habits of children aged 1-3?",
+        "search_queries": [
+          "parental influence toddler sleep",
+          "parenting practices sleep children 1-3"
+        ]
+      },
+      {
+        "id": "SQ4",
+        "question": "How do sleeping habits in early childhood affect later developmental outcomes?",
+        "search_queries": [
+          "early childhood sleep impact development",
+          "toddler sleep habits long-term effects"
+        ]
+      },
+      {
+        "id": "SQ5",
+        "question": "How does daily touchscreen use affect the sleep patterns of children aged 1-3?",
+        "search_queries": [
+          "touchscreen use toddler sleep patterns",
+          "technology impact on sleep children 1-3"
+        ]
+      },
+      {
+        "id": "SQ6",
+        "question": "What are the sleep disturbances experienced by children with neurodevelopmental conditions aged 1-3?",
+        "search_queries": [
+          "sleep disturbances neurodevelopmental conditions toddlers",
+          "sleep problems children with NDC aged 1-3"
+        ]
+      },
+      {
+        "id": "SQ7",
+        "question": "How do dietary habits in infancy influence sleep patterns in early childhood?",
+        "search_queries": [
+          "dietary habits sleep patterns children 1-3",
+          "infant nutrition sleep duration"
+        ]
+      },
+      {
+        "id": "SQ8",
+        "question": "What is the impact of parental presence at bedtime on sleep disturbances in children with neurodevelopmental conditions?",
+        "search_queries": [
+          "parental presence bedtime sleep disturbances",
+          "bedtime practices neurodevelopmental conditions sleep"
+        ]
+      },
+      {
+        "id": "SQ9",
+        "question": "What is the impact of parental presence at bedtime on sleep disturbances in typically developing children aged 1-3?",
+        "search_queries": [
+          "parental presence bedtime sleep disturbances typically developing children",
+          "bedtime practices sleep quality children 1-3"
+        ]
+      },
+      {
+        "id": "SQ10",
+        "question": "How do dietary habits in infancy influence sleep patterns in typically developing children aged 1-3?",
+        "search_queries": [
+          "dietary habits sleep patterns typically developing children 1-3",
+          "infant nutrition sleep quality children 1-3"
+        ]
+      },
+      {
+        "id": "SQ11",
+        "question": "What are the effects of screen time on sleep quality in children aged 1-3?",
+        "search_queries": [
+          "screen time sleep quality children aged 1-3",
+          "media use sleep disturbances toddlers"
+        ]
+      }
+    ],
+    "reasoning": "The subquestions address typical patterns, environmental influences, parental roles, and developmental impacts as complementary aspects of understanding sleeping habits in children aged 1-3."
+  },
+  "plan_history": [
+    {
+      "research_question": "Sleeping habits on children aged 1-3.",
+      "subquestions": [
+        {
+          "id": "SQ1",
+          "question": "What are the typical sleeping patterns observed in children aged 1-3?",
+          "search_queries": [
+            "sleep patterns children aged 1-3",
+            "toddler sleep habits research"
+          ]
+        },
+        {
+          "id": "SQ2",
+          "question": "How do environmental factors influence the sleeping habits of children aged 1-3?",
+          "search_queries": [
+            "environmental factors toddler sleep",
+            "sleep environment children 1-3 years"
+          ]
+        },
+        {
+          "id": "SQ3",
+          "question": "What role does parental involvement play in the sleeping habits of children aged 1-3?",
+          "search_queries": [
+            "parental influence toddler sleep",
+            "parenting practices sleep children 1-3"
+          ]
+        },
+        {
+          "id": "SQ4",
+          "question": "How do sleeping habits in early childhood affect later developmental outcomes?",
+          "search_queries": [
+            "early childhood sleep impact development",
+            "toddler sleep habits long-term effects"
+          ]
+        }
+      ],
+      "reasoning": "The subquestions address typical patterns, environmental influences, parental roles, and developmental impacts as complementary aspects of understanding sleeping habits in children aged 1-3."
+    },
+    {
+      "research_question": "Sleeping habits on children aged 1-3.",
+      "subquestions": [
+        {
+          "id": "SQ1",
+          "question": "What are the typical sleeping patterns observed in children aged 1-3?",
+          "search_queries": [
+            "sleep patterns children aged 1-3",
+            "toddler sleep habits research"
+          ]
+        },
+        {
+          "id": "SQ2",
+          "question": "How do environmental factors influence the sleeping habits of children aged 1-3?",
+          "search_queries": [
+            "environmental factors toddler sleep",
+            "sleep environment children 1-3 years"
+          ]
+        },
+        {
+          "id": "SQ3",
+          "question": "What role does parental involvement play in the sleeping habits of children aged 1-3?",
+          "search_queries": [
+            "parental influence toddler sleep",
+            "parenting practices sleep children 1-3"
+          ]
+        },
+        {
+          "id": "SQ4",
+          "question": "How do sleeping habits in early childhood affect later developmental outcomes?",
+          "search_queries": [
+            "early childhood sleep impact development",
+            "toddler sleep habits long-term effects"
+          ]
+        },
+        {
+          "id": "SQ5",
+          "question": "How does daily touchscreen use affect the sleep patterns of children aged 1-3?",
+          "search_queries": [
+            "touchscreen use toddler sleep patterns",
+            "technology impact on sleep children 1-3"
+          ]
+        },
+        {
+          "id": "SQ6",
+          "question": "What are the sleep disturbances experienced by children with neurodevelopmental conditions aged 1-3?",
+          "search_queries": [
+            "sleep disturbances neurodevelopmental conditions toddlers",
+            "sleep problems children with NDC aged 1-3"
+          ]
+        }
+      ],
+      "reasoning": "The subquestions address typical patterns, environmental influences, parental roles, and developmental impacts as complementary aspects of understanding sleeping habits in children aged 1-3."
+    },
+    {
+      "research_question": "Sleeping habits on children aged 1-3.",
+      "subquestions": [
+        {
+          "id": "SQ1",
+          "question": "What are the typical sleeping patterns observed in children aged 1-3?",
+          "search_queries": [
+            "sleep patterns children aged 1-3",
+            "toddler sleep habits research"
+          ]
+        },
+        {
+          "id": "SQ2",
+          "question": "How do environmental factors influence the sleeping habits of children aged 1-3?",
+          "search_queries": [
+            "environmental factors toddler sleep",
+            "sleep environment children 1-3 years"
+          ]
+        },
+        {
+          "id": "SQ3",
+          "question": "What role does parental involvement play in the sleeping habits of children aged 1-3?",
+          "search_queries": [
+            "parental influence toddler sleep",
+            "parenting practices sleep children 1-3"
+          ]
+        },
+        {
+          "id": "SQ4",
+          "question": "How do sleeping habits in early childhood affect later developmental outcomes?",
+          "search_queries": [
+            "early childhood sleep impact development",
+            "toddler sleep habits long-term effects"
+          ]
+        },
+        {
+          "id": "SQ5",
+          "question": "How does daily touchscreen use affect the sleep patterns of children aged 1-3?",
+          "search_queries": [
+            "touchscreen use toddler sleep patterns",
+            "technology impact on sleep children 1-3"
+          ]
+        },
+        {
+          "id": "SQ6",
+          "question": "What are the sleep disturbances experienced by children with neurodevelopmental conditions aged 1-3?",
+          "search_queries": [
+            "sleep disturbances neurodevelopmental conditions toddlers",
+            "sleep problems children with NDC aged 1-3"
+          ]
+        },
+        {
+          "id": "SQ7",
+          "question": "How do dietary habits in infancy influence sleep patterns in early childhood?",
+          "search_queries": [
+            "dietary habits sleep patterns children 1-3",
+            "infant nutrition sleep duration"
+          ]
+        },
+        {
+          "id": "SQ8",
+          "question": "What is the impact of parental presence at bedtime on sleep disturbances in children with neurodevelopmental conditions?",
+          "search_queries": [
+            "parental presence bedtime sleep disturbances",
+            "bedtime practices neurodevelopmental conditions sleep"
+          ]
+        }
+      ],
+      "reasoning": "The subquestions address typical patterns, environmental influences, parental roles, and developmental impacts as complementary aspects of understanding sleeping habits in children aged 1-3."
+    },
+    {
+      "research_question": "Sleeping habits on children aged 1-3.",
+      "subquestions": [
+        {
+          "id": "SQ1",
+          "question": "What are the typical sleeping patterns observed in children aged 1-3?",
+          "search_queries": [
+            "sleep patterns children aged 1-3",
+            "toddler sleep habits research"
+          ]
+        },
+        {
+          "id": "SQ2",
+          "question": "How do environmental factors influence the sleeping habits of children aged 1-3?",
+          "search_queries": [
+            "environmental factors toddler sleep",
+            "sleep environment children 1-3 years"
+          ]
+        },
+        {
+          "id": "SQ3",
+          "question": "What role does parental involvement play in the sleeping habits of children aged 1-3?",
+          "search_queries": [
+            "parental influence toddler sleep",
+            "parenting practices sleep children 1-3"
+          ]
+        },
+        {
+          "id": "SQ4",
+          "question": "How do sleeping habits in early childhood affect later developmental outcomes?",
+          "search_queries": [
+            "early childhood sleep impact development",
+            "toddler sleep habits long-term effects"
+          ]
+        },
+        {
+          "id": "SQ5",
+          "question": "How does daily touchscreen use affect the sleep patterns of children aged 1-3?",
+          "search_queries": [
+            "touchscreen use toddler sleep patterns",
+            "technology impact on sleep children 1-3"
+          ]
+        },
+        {
+          "id": "SQ6",
+          "question": "What are the sleep disturbances experienced by children with neurodevelopmental conditions aged 1-3?",
+          "search_queries": [
+            "sleep disturbances neurodevelopmental conditions toddlers",
+            "sleep problems children with NDC aged 1-3"
+          ]
+        },
+        {
+          "id": "SQ7",
+          "question": "How do dietary habits in infancy influence sleep patterns in early childhood?",
+          "search_queries": [
+            "dietary habits sleep patterns children 1-3",
+            "infant nutrition sleep duration"
+          ]
+        },
+        {
+          "id": "SQ8",
+          "question": "What is the impact of parental presence at bedtime on sleep disturbances in children with neurodevelopmental conditions?",
+          "search_queries": [
+            "parental presence bedtime sleep disturbances",
+            "bedtime practices neurodevelopmental conditions sleep"
+          ]
+        },
+        {
+          "id": "SQ9",
+          "question": "What is the impact of parental presence at bedtime on sleep disturbances in typically developing children aged 1-3?",
+          "search_queries": [
+            "parental presence bedtime sleep disturbances typically developing children",
+            "bedtime practices sleep quality children 1-3"
+          ]
+        },
+        {
+          "id": "SQ10",
+          "question": "How do dietary habits in infancy influence sleep patterns in typically developing children aged 1-3?",
+          "search_queries": [
+            "dietary habits sleep patterns typically developing children 1-3",
+            "infant nutrition sleep quality children 1-3"
+          ]
+        },
+        {
+          "id": "SQ11",
+          "question": "What are the effects of screen time on sleep quality in children aged 1-3?",
+          "search_queries": [
+            "screen time sleep quality children aged 1-3",
+            "media use sleep disturbances toddlers"
+          ]
+        }
+      ],
+      "reasoning": "The subquestions address typical patterns, environmental influences, parental roles, and developmental impacts as complementary aspects of understanding sleeping habits in children aged 1-3."
+    }
+  ],
+  "pending_search_queries": [
+    {
+      "query": "early childhood sleep impact development",
+      "subquestion_id": "SQ4"
+    },
+    {
+      "query": "toddler sleep habits long-term effects",
+      "subquestion_id": "SQ4"
+    },
+    {
+      "query": "environmental influences on toddler sleep",
+      "subquestion_id": "SQ2"
+    },
+    {
+      "query": "impact of room conditions on sleep in children",
+      "subquestion_id": "SQ2"
+    },
+    {
+      "query": "how environment affects sleep habits in toddlers",
+      "subquestion_id": "SQ2"
+    },
+    {
+      "query": "parental involvement and toddler sleep quality",
+      "subquestion_id": "SQ3"
+    },
+    {
+      "query": "effects of parental presence on sleep in young children",
+      "subquestion_id": "SQ3"
+    },
+    {
+      "query": "role of fathers in toddler sleep habits",
+      "subquestion_id": "SQ3"
+    },
+    {
+      "query": "long-term effects of sleep disturbances in early childhood",
+      "subquestion_id": "SQ4"
+    },
+    {
+      "query": "developmental outcomes related to toddler sleep issues",
+      "subquestion_id": "SQ4"
+    },
+    {
+      "query": "sleep quality in early childhood and future development",
+      "subquestion_id": "SQ4"
+    },
+    {
+      "query": "dietary habits sleep patterns children 1-3",
+      "subquestion_id": "SQ7"
+    },
+    {
+      "query": "infant nutrition sleep duration",
+      "subquestion_id": "SQ7"
+    },
+    {
+      "query": "parental presence bedtime sleep disturbances",
+      "subquestion_id": "SQ8"
+    },
+    {
+      "query": "bedtime practices neurodevelopmental conditions sleep",
+      "subquestion_id": "SQ8"
+    },
+    {
+      "query": "dietary habits and toddler sleep",
+      "subquestion_id": "SQ2"
+    },
+    {
+      "query": "infant nutrition and sleep patterns",
+      "subquestion_id": "SQ2"
+    },
+    {
+      "query": "impact of diet on sleep in early childhood",
+      "subquestion_id": "SQ2"
+    },
+    {
+      "query": "parental presence and toddler sleep quality",
+      "subquestion_id": "SQ3"
+    },
+    {
+      "query": "bedtime routines and sleep disturbances",
+      "subquestion_id": "SQ3"
+    },
+    {
+      "query": "effects of parental involvement on sleep in neurodevelopmental conditions",
+      "subquestion_id": "SQ3"
+    },
+    {
+      "query": "long-term effects of infant diet on sleep",
+      "subquestion_id": "SQ4"
+    },
+    {
+      "query": "dietary influences on sleep development",
+      "subquestion_id": "SQ4"
+    },
+    {
+      "query": "sleep patterns and dietary intake in early childhood",
+      "subquestion_id": "SQ4"
+    },
+    {
+      "query": "parental presence bedtime sleep disturbances typically developing children",
+      "subquestion_id": "SQ9"
+    },
+    {
+      "query": "bedtime practices sleep quality children 1-3",
+      "subquestion_id": "SQ9"
+    },
+    {
+      "query": "dietary habits sleep patterns typically developing children 1-3",
+      "subquestion_id": "SQ10"
+    },
+    {
+      "query": "infant nutrition sleep quality children 1-3",
+      "subquestion_id": "SQ10"
+    },
+    {
+      "query": "screen time sleep quality children aged 1-3",
+      "subquestion_id": "SQ11"
+    },
+    {
+      "query": "media use sleep disturbances toddlers",
+      "subquestion_id": "SQ11"
+    },
+    {
+      "query": "impact of environmental factors on toddler sleep quality",
+      "subquestion_id": "SQ2"
+    },
+    {
+      "query": "environmental influences on sleep patterns in early childhood",
+      "subquestion_id": "SQ2"
+    },
+    {
+      "query": "how room temperature affects sleep in toddlers",
+      "subquestion_id": "SQ2"
+    },
+    {
+      "query": "parental bedtime practices and toddler sleep",
+      "subquestion_id": "SQ3"
+    },
+    {
+      "query": "effects of parental involvement on sleep quality in toddlers",
+      "subquestion_id": "SQ3"
+    },
+    {
+      "query": "long-term effects of early sleep habits on child development",
+      "subquestion_id": "SQ4"
+    },
+    {
+      "query": "sleep patterns in early childhood and academic performance",
+      "subquestion_id": "SQ4"
+    },
+    {
+      "query": "relationship between sleep quality in toddlers and later behavioral outcomes",
+      "subquestion_id": "SQ4"
+    },
+    {
+      "query": "infant dietary habits and sleep quality",
+      "subquestion_id": "SQ7"
+    },
+    {
+      "query": "impact of nutrition on toddler sleep patterns",
+      "subquestion_id": "SQ7"
+    },
+    {
+      "query": "how diet influences sleep in early childhood",
+      "subquestion_id": "SQ7"
+    },
+    {
+      "query": "parental presence at bedtime and sleep disturbances",
+      "subquestion_id": "SQ8"
+    },
+    {
+      "query": "effects of parental involvement on sleep in neurotypical children",
+      "subquestion_id": "SQ8"
+    },
+    {
+      "query": "bedtime routines and sleep quality in toddlers",
+      "subquestion_id": "SQ8"
+    }
+  ],
+  "search_history": [
+    {
+      "query": "sleep patterns children aged 1-3",
+      "subquestion_id": "SQ1",
+      "iteration": 1,
+      "results_count": 3
+    },
+    {
+      "query": "toddler sleep habits research",
+      "subquestion_id": "SQ1",
+      "iteration": 1,
+      "results_count": 3
+    },
+    {
+      "query": "environmental factors toddler sleep",
+      "subquestion_id": "SQ2",
+      "iteration": 2,
+      "results_count": 3
+    },
+    {
+      "query": "sleep environment children 1-3 years",
+      "subquestion_id": "SQ2",
+      "iteration": 2,
+      "results_count": 3
+    },
+    {
+      "query": "parental influence toddler sleep",
+      "subquestion_id": "SQ3",
+      "iteration": 3,
+      "results_count": 3
+    },
+    {
+      "query": "parenting practices sleep children 1-3",
+      "subquestion_id": "SQ3",
+      "iteration": 3,
+      "results_count": 3
+    }
+  ],
+  "publications": [
+    {
+      "publication_id": "https://openalex.org/W4220716613",
+      "title": "Sleep Patterns and Myopia Among School-Aged Children in Singapore",
+      "abstract": "Purpose To evaluate the associations of sleep factors with myopia, spherical equivalent (SE), and axial length (AL) in elementary school-aged children from the Growing Up in Singapore Towards healthy Outcomes (GUSTO) birth cohort. Methods This cross-sectional study included multi-ethnic children who participated in the GUSTO prospective birth cohort and were delivered in two major tertiary hospitals in Singapore (2009–2010). Sleep factors and myopia outcomes were assessed at the 8- and 9-year study visits, respectively. Parent-reported sleep quality was assessed with the Children's Sleep Habits Questionnaire (CSHQ) total scores. Additionally, each child's sleep duration, timing (bedtime; waketime), and the consistency of sleep duration or timing (i.e., the difference between weekends and weekdays) were parent-reported. Outcomes included cycloplegic SE, myopia (SE ≤ −0.5 D) and AL. Eye measurements from both eyes were included in the analyses. Multivariable linear or logistic regression with Generalized Estimating Equations were used to account for the correlation between paired eyes and confounders in the associations of sleep factors at age 8 and myopia at age 9. Results A total of 572 multi-ethnic children (49.5% boys; 56.1% Chinese) aged 9 years were included in the analyses. Overall, 37.3% of eyes were myopic. Children reported a mean total CSHQ score of 46 [standard deviation (SD) = 6]. The mean duration of sleep was 9.2 (SD= 1.0) hours per day (h/day), with 59.9% of children reporting sufficient sleep (≥9 h/day) based on guidelines recommended by the National Sleep Foundation, USA. The mean bedtime and wake time were 22:00 (SD= 00:53) and 07:08 (SD= 00:55), respectively. In multivariable regression models, total CSHQ scores, the duration of sleep, bedtime and wake time were not significantly associated with myopia, SE, or AL (p≥ 0.05 for all), adjusting for gender, ethnicity, time outdoors, near-work, parental myopia, maternal education levels (and additionally the child's height [Truncated]",
+      "authors": [
+        "Mijie Li",
+        "Chuen-Seng Tan",
+        "Lingqian Xu",
+        "Li‐Lian Foo",
+        "Fabian K. P. Yap",
+        "Chen‐Hsin Sun",
+        "Elaine K.H. Tham",
+        "Shirong Cai",
+        "Marcus Ang",
+        "Seang‐Mei Saw",
+        "Charumathi Sabanayagam"
+      ],
+      "publication_year": 2022,
+      "doi": "https://doi.org/10.3389/fpubh.2022.828298",
+      "work_type": "article",
+      "cited_by_count": 47,
+      "relevance_score": 2,
+      "relevance_justification": "The study evaluates sleep factors in school-aged children, which may provide some insights into sleep patterns but does not focus on the 1-3 age group or directly address the research question.",
+      "key_findings": [
+        "The mean duration of sleep was 9.2 hours per day, with 59.9% of children reporting sufficient sleep based on guidelines.",
+        "Parent-reported sleep quality was assessed using the Children's Sleep Habits Questionnaire (CSHQ).",
+        "No significant associations were found between sleep factors and myopia outcomes."
+      ],
+      "limitations": []
+    },
+    {
+      "publication_id": "https://openalex.org/W3134217089",
+      "title": "Sleep Disturbances and Patterns in Children With Neurodevelopmental Conditions",
+      "abstract": "Background: Children with neurodevelopmental conditions (NDC) often experience sleep problems which are long-lasting and more complex than typically developing children. These sleep problems impact their families and there is little guidance for management specifically for sleep for families of children with neurodevelopmental conditions. The present study aims to use parental report to evaluate sleep disturbances and sleep patterns in a large sample of children with NDC. We aim to identify associations with age, diagnosis, and medication groups. Methods: Data on 601 children aged between 2 and 17 years was analyzed from a UK non-profit service for sleep for families of children with NDC. Parents/carers completed the children's sleep habit questionnaire, a 7 day sleep diary, and information on child age, diagnosis, and medication. Parents also reported previous sleep management techniques they had tried. Results: Overall, we found differences between age, diagnosis, and medication use groups for sleep disturbances and sleep diary parameters in these populations. Sensory conditions were associated with high night time waking duration. Parents reported their child's short sleep duration was the most common problem for them. Conclusions: Key areas for further research are outlined including the long term considerations for parental presence at bedtime for sleep anxiety, melatonin use and efficacy, and consideration for interventions to reduce daytime fatigue in children aged 7–11 years old.",
+      "authors": [
+        "Elizabeth J. Halstead",
+        "Anna Joyce",
+        "Emma Caitlin Sullivan",
+        "Carwyn Tywyn",
+        "Kyle Davies",
+        "Alexandra Jones",
+        "Dagmara Dimitriou"
+      ],
+      "publication_year": 2021,
+      "doi": "https://doi.org/10.3389/fped.2021.637770",
+      "work_type": "article",
+      "cited_by_count": 57,
+      "relevance_score": 3,
+      "relevance_justification": "This study investigates sleep disturbances in children with neurodevelopmental conditions, which may provide insights into sleep patterns relevant to the 1-3 age group, though it does not focus specifically on typical sleeping patterns.",
+      "key_findings": [
+        "Identified differences in sleep disturbances based on age, diagnosis, and medication use in children with neurodevelopmental conditions.",
+        "Short sleep duration was reported as the most common problem by parents.",
+        "The study highlights the need for further research on parental presence at bedtime and interventions for sleep anxiety."
+      ],
+      "limitations": []
+    },
+    {
+      "publication_id": "https://openalex.org/W4389179686",
+      "title": "Sleep Patterns in Children With Blindness: A Comparison With Normally Sighted Peers",
+      "abstract": "Purpose: Studies showing problematic sleep patterns in blind and visually impaired children are often based on (parent) self-report. The purpose was to compare sleep patterns of blind children to normally sighted peers using objective measures. Methods: In this cross-sectional study, 100 blind (best-corrected visual acuity <3/60) and 100 age- and gender-matched normally sighted children aged 7 to 17 years wore a digital activity monitoring device for 1 week. Sleep quantity (i.e., total sleep time and total time in bed) and sleep quality (number of awakenings, latency, efficiency, wake after sleep onset [WASO], and sleep fragmentation index) were measured. Adjusted linear regression analyses were used to model group differences in sleep parameters. Results: Data of 163 children were included. Blind children spent significantly less total time in bed in minutes (β, -31; 95% confidence interval, -56 to -6) and had a lower total sleep time (-41; -66 to -17), smaller number of awakenings (-2.8; -4.5 to -1.0), a lower WASO (-10; -16 to -5), and a more efficient sleep pattern (1.5; 0.1 to 2.8) compared to normally sighted children. Conclusions: Although sleep quantity and recommended hours of sleep per night were lower among blind children than normally sighted children, their sleep quality was better. This contradicts findings of self-report studies and warrants further studies to measure sleep objectively. Further, the discrepancy between previous findings and our findings regarding sleep quality may be explained by the house rules of the boarding schools attended by blind children, which may facilitate improved sleep hygiene.",
+      "authors": [
+        "Srijana Adhikari",
+        "Ruth M. A. van Nispen",
+        "Manish P. Poudel",
+        "Fleur E. C. A. van Rens",
+        "Ellen B. M. Elsman",
+        "Ysbrand D. van der Werf",
+        "Ger H. M. B. van Rens"
+      ],
+      "publication_year": 2023,
+      "doi": "https://doi.org/10.1167/iovs.64.14.46",
+      "work_type": "article",
+      "cited_by_count": 6,
+      "relevance_score": 2,
+      "relevance_justification": "While this study compares sleep patterns in blind children to normally sighted peers, it focuses on children aged 7-17 and does not address the 1-3 age group or the specific research question.",
+      "key_findings": [
+        "Blind children had significantly less total time in bed and lower total sleep time compared to normally sighted children.",
+        "Despite lower sleep quantity, blind children exhibited better sleep quality than expected based on self-reports.",
+        "The study suggests that boarding school rules may improve sleep hygiene for blind children."
+      ],
+      "limitations": []
+    },
+    {
+      "publication_id": "https://openalex.org/W2606543422",
+      "title": "Daily touchscreen use in infants and toddlers is associated with reduced sleep and delayed sleep onset",
+      "abstract": "Traditional screen time (e.g. TV and videogaming) has been linked to sleep problems and poorer developmental outcomes in children. With the advent of portable touchscreen devices, this association may be extending down in age to disrupt the sleep of infants and toddlers, an age when sleep is essential for cognitive development. However, this association has not been demonstrated empirically. This study aims to examine whether frequency of touchscreen use is associated with sleep in infants and toddlers between 6 and 36 months of age. An online survey was administered to 715 parents reporting on child media use (daily exposure to TV and use of touchscreens), sleep patterns (night-time and daytime sleep duration, sleep onset - time to fall asleep, and frequencies of night awakenings). Structural equation models controlling for age, sex, TV exposure and maternal education indicated a significant association between touchscreen use and night-time sleep, daytime sleep and sleep onset. No significant effect was observed for the number of night awakenings. To our knowledge, this is the first report linking the use of touchscreen with sleep problems in infants and toddlers. Future longitudinal studies are needed to clarify the direction of effects and the mechanisms underlying these associations using detailed sleep tracking.",
+      "authors": [
+        "Celeste H. M. Cheung",
+        "Rachael Bedford",
+        "Irati R. Saez de Urabain",
+        "Annette Karmiloff‐Smith",
+        "Tim J. Smith"
+      ],
+      "publication_year": 2017,
+      "doi": "https://doi.org/10.1038/srep46104",
+      "work_type": "article",
+      "cited_by_count": 297,
+      "relevance_score": 4,
+      "relevance_justification": "This study directly investigates the association between touchscreen use and sleep in infants and toddlers aged 6-36 months, making it highly relevant to the research question about sleeping habits in children aged 1-3.",
+      "key_findings": [
+        "Daily touchscreen use is associated with reduced night-time and daytime sleep in infants and toddlers.",
+        "Touchscreen use is linked to delayed sleep onset, indicating potential sleep disruptions.",
+        "The study is the first to empirically link touchscreen use with sleep problems in this age group."
+      ],
+      "limitations": [
+        "The study relies on parent-reported data, which may introduce bias in sleep reporting.",
+        "Future longitudinal studies are needed to clarify the direction of effects and underlying mechanisms."
+      ]
+    },
+    {
+      "publication_id": "https://openalex.org/W2127785572",
+      "title": "Relations Between Toddler Sleep Characteristics, Sleep Problems, and Temperament",
+      "abstract": "Two sources of information (parent-reported sleep diaries and actigraph records) were used to investigate how toddler sleep characteristics (bed time/sleep onset, wake time/sleep offset, total nighttime sleep, and total sleep time) are related to sleep problems and temperament. There were 64 toddler participants in the study. Consistent with studies of older children, parent reports differed from actigraph-based records. The findings that parent-reported and actigraph-recorded sleep characteristics varied as a function of parent report of toddler sleep problems and temperament add needed information on toddler sleep. Such information may contribute to improving parents' awareness of their child's sleep characteristics and correlates of problem sleep.",
+      "authors": [
+        "Victoria J. Molfese",
+        "Kathleen Moritz Rudasill",
+        "Amanda Prokasky",
+        "Carly Champagne",
+        "Molly Holmes",
+        "Dennis L. Molfese",
+        "John E. Bates"
+      ],
+      "publication_year": 2015,
+      "doi": "https://doi.org/10.1080/87565641.2015.1028627",
+      "work_type": "article",
+      "cited_by_count": 49,
+      "relevance_score": 4,
+      "relevance_justification": "Directly investigates toddler sleep characteristics and their relationship with sleep problems and temperament, which are central aspects of the research question.",
+      "key_findings": [
+        "Parent-reported sleep characteristics differ from actigraph-based records.",
+        "Sleep characteristics vary based on parent-reported sleep problems and temperament.",
+        "The study provides insights that may improve parental awareness of toddler sleep issues."
+      ],
+      "limitations": []
+    },
+    {
+      "publication_id": "https://openalex.org/W3014850422",
+      "title": "Predictive Factors of Toddlers’ Sleep and Parental Stress",
+      "abstract": "BACKGROUND: Although most infants consolidate their sleep habits during the first year of life, for many children, sleep is described as disrupted during toddlerhood. Along with individual child variables such as temperamental characteristics, parenting behaviors play a key role in determining children's sleep-wake patterns. The aims of the current study were to evaluate the relationship among toddlers' sleep quality, emotion regulation, bedtime routines, parental bedtime involvement, parental perceived social support and stress, and to integrate a novel combination of the aforementioned dimensions into predictive models of toddlers' sleep quality and parental stress. METHODS: One hundred and sixty parents with 2-3-year-old children filled out the following self-report questionnaires: the Parent-Child Sleep Interaction Scale; the Emotion Regulation Checklist; the Social Provisions Scale; and an ad-hoc questionnaire to assess parental involvement in everyday and bedtime care for children. Three multiple regression analyses were conducted by regressing maternal and paternal parenting stress and infant's quality sleep onto the independent variables described above. RESULTS: Toddlers' emotion regulation and parental psychosocial functioning were related to parental stress. Toddlers' night awakenings and the time required by toddlers to fall asleep were related to parental distress. CONCLUSIONS: The findings evidenced the bidirectional associations among the studied variables, highlighting the protective role of social support in reducing parenting stress and of paternal bedtime involvement in improving toddlers' sleep quality.",
+      "authors": [
+        "Simona DE STASIO",
+        "Francesca Boldrini",
+        "Benedetta Ragni",
+        "Simonetta Gentile"
+      ],
+      "publication_year": 2020,
+      "doi": "https://doi.org/10.3390/ijerph17072494",
+      "work_type": "article",
+      "cited_by_count": 48,
+      "relevance_score": 4,
+      "relevance_justification": "Directly examines the relationship between parental involvement and toddlers' sleep quality, which is a central aspect of the research question.",
+      "key_findings": [
+        "Toddlers' emotion regulation and parental psychosocial functioning are related to parental stress.",
+        "Night awakenings and time to fall asleep are linked to parental distress.",
+        "Paternal bedtime involvement improves toddlers' sleep quality."
+      ],
+      "limitations": []
+    },
+    {
+      "publication_id": "https://openalex.org/W4396624343",
+      "title": "Sleep initiation patterns and sleep quality among toddlers in the southeast of China: initial study results",
+      "abstract": "BACKGROUND: A large number of psychological consequences including sleep health emerged during the 2019 Coronavirus disease (COVID-19) pandemic. Sleep patterns in toddlers are vulnerable to negative environmental exposures, however, very few studies on this topic have been published so far. OBJECTIVES: In this paper, we aimed to investigate the sleep patterns and associated factors in toddlers from China confined at home in the context of COVID-19 pandemic. METHODS: From April to November 2021, a convenience sample of 493 parents of young children aged (12-35 months) were surveyed from Fuzhou, Sanming, Quanzhou, Nanping, and Longyan cities in the Fujian Province, China. A cross-sectional survey was conducted via Electronic questionnaires to collect parent and child social-demographic characteristics. The Brief Infant Sleep Questionnaire (BISQ) was used to collect data on sleep practices, sleep duration and patterns, as well as the number of nocturnal awaking . RESULTS: The mean age of toddlers was 2.11 years old, and 52.54% (259/493) were males. Among the 493 toddlers' sleep patterns, 331(67.1%) initiated sleep accompanied by parents, 67(13.6%) slept independently, 59 (12.0%) were breast fed/bottle fed to initiate sleep, 27 (5.5%) were held and 9 (1.8%) rocked. The clear longitudinal association between the duration of night-time sleep, the frequency of nighttime awakenings, and various sleep patterns remains clear (p < 0.05). Multiple linear regression analysis indicated that sleep initiation with bottle-feeding/breast-feeding and rocked significantly increased the frequency of nighttime awakenings and reduced the duration of nighttime sleep (p < 0.05), as held was dramatically only for increasing the number of nighttime awakenings (p < 0.05). Multi-variate logistic regression analysis demonstrated that toddlers with severe sleep difficulties had a higher probability of being rocked to initiate sleep (p < 0.05). Conversely, young children with minor sleep problems were more apt to be in bed alone to initiate sleep (p [Truncated]",
+      "authors": [
+        "Xiaoxia Lin",
+        "Xianrui Chen",
+        "Yanhui Chen",
+        "Ping Xu",
+        "Shan Chen"
+      ],
+      "publication_year": 2024,
+      "doi": "https://doi.org/10.1186/s12887-024-04786-z",
+      "work_type": "article",
+      "cited_by_count": 6,
+      "relevance_score": 4,
+      "relevance_justification": "This study directly investigates sleep initiation patterns and quality among toddlers, providing strong evidence about central aspects of sleeping habits in children aged 1-3.",
+      "key_findings": [
+        "67.1% of toddlers initiated sleep accompanied by parents, indicating a common sleep initiation pattern.",
+        "Sleep initiation methods significantly influenced the frequency of nighttime awakenings and duration of sleep.",
+        "Toddlers with severe sleep difficulties were more likely to be rocked to sleep."
+      ],
+      "limitations": [
+        "The study is limited to a specific geographic area (southeast China), which may affect generalizability.",
+        "The sample is based on a convenience sample, which may introduce bias."
+      ]
+    },
+    {
+      "publication_id": "https://openalex.org/W4308016813",
+      "title": "Dietary intake of yogurt and cheese in children at age 1 year and sleep duration at age 1 and 3 years: the Japan Environment and Children’s Study",
+      "abstract": "BACKGROUND: We previously reported that 1-year-old infants born to mothers who regularly consumed fermented food during pregnancy had a lower risk of sleep deprivation. However, it is not known if these positive effects are enhanced when infants themselves eat fermented foods or the long-term effects of such consumption. In this study, we examined the association between the frequency of fermented food intake during the child's weaning period and sleep deprivation at age 1 and 3 years. METHODS: This birth cohort study used data from a nationwide, government-funded study called the Japan Environment and Children's Study (JECS), covering 65,210 mother-child pairs. We examined the association between infants' consumption of fermented foods at 1 year of age and sleep deprivation at 1 and 3 years of age. RESULTS: There was no association between yogurt or cheese intake and sleep duration at age 1; at age 3, there was no group difference, although a trend test showed that yogurt intake at age 1 was significantly associated with sleep duration at age 3. There was also no association between the frequency of cheese intake and inadequate sleep duration at age 3. CONCLUSION: Frequency of children's yogurt and cheese intake at age 1 was not associated with sleep duration at age 1 or 3. However, a trend test showed a significant association between the frequency of yogurt intake at age 1 and sleep duration at age 3.",
+      "authors": [
+        "Mariko Inoue",
+        "Kenta Matsumura",
+        "Narumi Sugimori",
+        "Kei Hamazaki",
+        "Akiko Tsuchida",
+        "Hidekuni Inadera",
+        "The Japan Environment and Children’s Study (JECS) Group"
+      ],
+      "publication_year": 2022,
+      "doi": "https://doi.org/10.1186/s12887-022-03633-3",
+      "work_type": "article",
+      "cited_by_count": 12,
+      "relevance_score": 3,
+      "relevance_justification": "This study examines the association between dietary intake of fermented foods and sleep duration in children, offering potentially transferable insights into factors affecting sleep habits.",
+      "key_findings": [
+        "No association was found between yogurt or cheese intake and sleep duration at age 1.",
+        "At age 3, yogurt intake at age 1 showed a significant association with sleep duration, indicating a potential long-term effect.",
+        "The study suggests that dietary habits during infancy may influence sleep patterns later on."
+      ],
+      "limitations": []
+    },
+    {
+      "publication_id": "https://openalex.org/W4220962805",
+      "title": "Effects of Screen Viewing Time on Sleep Duration and Bedtime in Children Aged 1 and 3 Years: Japan Environment and Children’s Study",
+      "abstract": "This study aimed to clarify the effects of television/digital versatile disc (TV/DVD) viewing time and portable electronic device (PED) usage time on sleep duration and bedtime and the difference between the effects of TV/DVD and PED on sleep. The effect of TV/DVD viewing time or PED usage time on sleep duration and bedtime was analyzed using a multiple logistic regression analysis adjusted for covariates. A total of 74,525 participants were included in the analysis, using data from Japan Environment and Children's Study. TV/DVD viewing was not associated with short sleep duration, but PED usage was associated with short sleep duration. In addition, the risk of short sleep duration increased as PED usage time increased. We also investigated the effects of sleep habits at age 1 year on sleep at age 3 years. This study showed that late bedtime at age 1 year posed a significant risk of late bedtime at age 3 years. In summary, particular caution should be paid to PED use from a child's health perspective, and sleep habits should be focused on bedtime from the age of 1 year.",
+      "authors": [
+        "Takafumi Nishioka",
+        "Hideki Hasunuma",
+        "Masumi Okuda",
+        "Naoko Taniguchi",
+        "Tetsuro Fujino",
+        "Hideki Shimomura",
+        "Yasuhiko Tanaka",
+        "Masayuki Shima",
+        "Yasuhiro Takeshima",
+        "Japan Environment and Children’s Study Group"
+      ],
+      "publication_year": 2022,
+      "doi": "https://doi.org/10.3390/ijerph19073914",
+      "work_type": "article",
+      "cited_by_count": 23,
+      "relevance_score": 4,
+      "relevance_justification": "This study directly investigates the effects of screen time on sleep duration and bedtime in children aged 1 and 3 years, addressing a central aspect of sleeping habits.",
+      "key_findings": [
+        "PED usage was associated with short sleep duration, with increased usage correlating to shorter sleep.",
+        "TV/DVD viewing was not associated with short sleep duration, highlighting differences in media impact.",
+        "Late bedtime at age 1 significantly predicted late bedtime at age 3, indicating continuity in sleep habits."
+      ],
+      "limitations": []
+    },
+    {
+      "publication_id": "https://openalex.org/W4320718482",
+      "title": "Experiences of Using Weighted Blankets among Children with ADHD and Sleeping Difficulties",
+      "abstract": "Introduction: Sleeping difficulties are common in children with attention deficit hyperactivity disorder (ADHD). A sleep intervention with weighted blankets was designed to increase current understanding of using weighted blankets to target children's individual needs in connection with sleep and daytime functioning. Aim: To explore how children with ADHD and sleeping difficulties experience the use of weighted blankets. Methods: An explorative qualitative design in which 26 children with ADHD and sleeping difficulties, 6-15 years old, were interviewed about a sleep intervention with weighted blankets. Four categories emerged from qualitative content analysis. Results: Children's experiences revealed that the use of weighted blankets 1) requires a commitment, by adjusting according to needs and preferences and adapting to the environment; 2) improves emotional regulation by feeling calm and feeling safe; 3) changes sleeping patterns by creating new routines for sleep and improving sleep quality; and 4) promotes everyday participation by promoting daily function and balancing activity and sleep. Conclusions: Using weighted blankets promoted children's management of daily life with ADHD and sleeping difficulties. Occupational therapists can improve the assessment and delivery of weighted blankets tailored to individual needs based on increased knowledge from the children themselves.",
+      "authors": [
+        "Maria Elisabet Lönn",
+        "Katarina Aili",
+        "Petra Svedberg",
+        "Jens Nygren",
+        "Håkan Jarbin",
+        "Ingrid Larsson"
+      ],
+      "publication_year": 2023,
+      "doi": "https://doi.org/10.1155/2023/1945290",
+      "work_type": "article",
+      "cited_by_count": 94,
+      "relevance_score": 2,
+      "relevance_justification": "While this study explores sleep difficulties in children with ADHD, it does not focus specifically on the age group of 1-3 years or directly address the overall research question.",
+      "key_findings": [
+        "Weighted blankets improved emotional regulation and sleep quality for children with ADHD.",
+        "Children reported needing to adjust the use of weighted blankets according to their individual needs.",
+        "The intervention promoted new sleep routines and improved daily functioning."
+      ],
+      "limitations": []
+    },
+    {
+      "publication_id": "https://openalex.org/W3163853441",
+      "title": "Sleep problems in children with cerebral palsy and their parents",
+      "abstract": "AIM: To describe: (1) the frequency and types of sleep problems, (2) parent-rated satisfaction with their child's and their own sleep, and (3) child factors related to the occurrence of sleep problems in children with cerebral palsy (CP) and their parents. The secondary objective was to compare the sleep outcomes of children with CP with those from typically developing children and their parents. METHOD: The Sleep section of the 24-hour activity checklist was used to assess the sleep of children with CP and their parents and the sleep of typically developing children and their parents. RESULTS: The sleep outcomes of 90 children with CP (median age 5y, range 0-11y, 53 males, 37 females, 84.4% ambulatory) and 157 typically developing peers (median age 5y, range 0-12y; 79 males, 78 females) and their parents were collected. Children with CP were more likely to have a sleep problem than typically developing children. Non-ambulatory children with CP were more severely affected by sleep problems than ambulatory children. The parents of non-ambulatory children were less satisfied about their child's and their own sleep. Waking up during the night, pain/discomfort in bed, and daytime fatigue were more common in children with CP and more prevalent in children who were non-ambulatory. INTERPRETATION: These findings highlight the need to integrate sleep assessment into routine paediatric health care practice. What this paper adds Children with cerebral palsy (CP) are more likely to have a sleep problem than typically developing peers. Non-ambulatory children with CP are more severely affected by sleep problems. One-third of parents of children with CP report feeling sleep-deprived often or always compared to a quarter of parents of typically developing children.",
+      "authors": [
+        "Raquel Y. Hulst",
+        "Jan Willem Gorter",
+        "Jeanine M. Voorman",
+        "Eveline Kolk",
+        "Sanne Van Der Vossen",
+        "Johanna M. A. Visser‐Meily",
+        "Marjolijn Ketelaar",
+        "Sigrid Pillen",
+        "Olaf W. Verschuren"
+      ],
+      "publication_year": 2021,
+      "doi": "https://doi.org/10.1111/dmcn.14920",
+      "work_type": "article",
+      "cited_by_count": 65,
+      "relevance_score": 3,
+      "relevance_justification": "The study investigates sleep problems in children with cerebral palsy, providing insights into sleep disturbances that may be relevant to understanding sleep patterns in young children, though it does not focus specifically on the 1-3 age range.",
+      "key_findings": [
+        "Children with cerebral palsy (CP) are more likely to have sleep problems than typically developing peers.",
+        "Non-ambulatory children with CP experience more severe sleep problems.",
+        "Parents of non-ambulatory children report lower satisfaction with their sleep."
+      ],
+      "limitations": []
+    },
+    {
+      "publication_id": "https://openalex.org/W4306990478",
+      "title": "Adherence to 24-hour movement guidelines among rural Brazalian preschool children: associations with parenting practices",
+      "abstract": "BACKGROUND: Young children residing in rural areas of low-and-middle income countries (LMICs) such as Brazil are at greater risk of obesity and related chronic health conditions. Yet, the extent to which rural preschool children from Brazil aged 3- to 6-years meet the World Health Organisation (WHO) 24-hour movement guidelines is unknown. Parents play a central role in the development of children's movement behaviors with logistic support, co-participation, modelling, and setting rules and limits recognized as influential parenting practices. However, the bulk of parenting research has been conducted in families from high income countries (HICs) and little is known about the relationship between parenting practices and children's movement behaviors in LMIC communities. Therefore, the aims of this study were two-fold: (1) report the proportion of preschool children from low-income families in rural Brazil meeting the WHO 24-hour movement guidelines; and (2) determine associations with theory-based parenting practices related to physical activity, screen time, and sleep. METHODS: A representative sample of 324 families from a rural district in north-eastern Brazil completed a validated, culturally adapted interviewer-administered survey assessing child physical activity, screen time and sleep, and associated parenting practices. The proportion of children meeting the physical activity, screen time, and sleep recommendations and all combinations of these recommendations was calculated. Forward selection logistic regression was used to determine which parenting practices were associated with meeting the individual recommendations and the 24-hour movement guidelines. RESULTS: Less than half of the children (47.5%) met the physical activity recommendation, 22% met the screen time recommendation, 62% met the sleep recommendation, with just over 10% meeting all three recommendations in the 24-h movement guidelines. Having fewer rules and restrictions around indoor and outdoor play, limiting, or monitoring screen time, and maintaining a consistent bedtime routine were key parenting practices associated with children´s adherence to the 24-hour [Truncated]",
+      "authors": [
+        "Widjane Sheila Ferreira Gonçalves",
+        "Rebecca Byrne",
+        "Pedro Israel Cabral de Lira",
+        "Marcelo Tavares Viana",
+        "Stewart Graeme Trost"
+      ],
+      "publication_year": 2022,
+      "doi": "https://doi.org/10.1186/s12966-022-01369-y",
+      "work_type": "article",
+      "cited_by_count": 33,
+      "relevance_score": 2,
+      "relevance_justification": "The study examines parenting practices and their influence on movement behaviors, including sleep, in preschool children aged 3-6, which is somewhat relevant but does not directly address the 1-3 age range or typical sleeping patterns.",
+      "key_findings": [
+        "Less than half of the children met the physical activity recommendation; 62% met the sleep recommendation.",
+        "Key parenting practices associated with adherence to sleep recommendations include maintaining a consistent bedtime routine.",
+        "The study highlights the need for understanding parenting practices in relation to children's sleep."
+      ],
+      "limitations": []
+    },
+    {
+      "publication_id": "https://openalex.org/W4288038922",
+      "title": "Effects of a Sleep Health Education Program for Children and Parents on Child Sleep Duration and Difficulties",
+      "abstract": "Importance: Preschool-aged children often lack sufficient sleep and experience sleep difficulties. A consistent bedtime routine, falling asleep alone, and other sleep practices reduce difficulties and increase sleep duration. Objective: To evaluate the effects of a preschool-based sleep health literacy program on children's sleep duration and difficulties and on parent sleep knowledge, attitudes, self-efficacy, and beliefs 9 and 12 months after the program. Design, Setting, and Participants: This stepped-wedge cluster randomized clinical trial was implemented across the 2018-2019 school year. Head Start preschool personnel delivered interventions and collected outcomes data at baseline and 4 follow-ups. Seven Head Start agencies across New York State were randomized to implement interventions in either fall 2018 or winter and spring 2019. Outcomes were ascertained at 9- and 12-month follow-up. From March 19 through September 28, 2018, Head Start staff recruited (a) English- or Spanish-speaking parents (b) of children 3 years of age on or about September 2018 (c) who planned to remain at the site through the school year. Altogether, 519 parent-child (aged 3 years) dyads completed baseline and (any) follow-up data. Interventions: A 2-week classroom curriculum for children, a 1-hour parent workshop, and 1-on-1 parent discussions at home or school. Main Outcomes and Measures: Outcomes were the pre- vs postintervention differences measured at baseline and 9-month follow-up for parent-reported child school-night sleep duration per sleep logs, mild or moderate sleep difficulties per a validated questionnaire, and the total and domain scores for parent sleep knowledge, attitudes, self-efficacy, and beliefs. A modified intention-to-treat analysis excluding participants with only baseline data was used. Results: The mean (SD) age at enrollment of 519 children was 2.7 (0.1) years, 264 (50.9%) were girls, 196 (37.8%) lived in Spanish-speaking households, and 5 (0.9%) identified as Alaskan Native or American Indian, 17 (3.2%) as Asian American or Pacific Islander, 57 [Truncated]",
+      "authors": [
+        "Karen A. Bonuck",
+        "Akilah Collins-Anderson",
+        "Clyde B. Schechter",
+        "Barbara True Felt",
+        "Ronald David Chervin"
+      ],
+      "publication_year": 2022,
+      "doi": "https://doi.org/10.1001/jamanetworkopen.2022.23692",
+      "work_type": "article",
+      "cited_by_count": 22,
+      "relevance_score": 4,
+      "relevance_justification": "This study directly evaluates the effects of a sleep health education program on sleep duration and difficulties in preschool-aged children, making it highly relevant to understanding sleeping habits in children aged 1-3.",
+      "key_findings": [
+        "The sleep health literacy program improved children's sleep duration and reduced sleep difficulties.",
+        "A consistent bedtime routine and falling asleep alone were emphasized as effective practices.",
+        "The program also enhanced parent sleep knowledge and self-efficacy regarding sleep management."
+      ],
+      "limitations": []
+    }
+  ],
+  "publication_mappings": {
+    "SQ1": [
+      "https://openalex.org/W2127785572",
+      "https://openalex.org/W4396624343",
+      "https://openalex.org/W4288038922"
+    ],
+    "SQ2": [
+      "https://openalex.org/W4396624343"
+    ],
+    "SQ3": [
+      "https://openalex.org/W3014850422"
+    ],
+    "SQ4": [
+      "https://openalex.org/W4308016813"
+    ],
+    "SQ5": [
+      "https://openalex.org/W2606543422",
+      "https://openalex.org/W4220962805"
+    ],
+    "SQ6": [
+      "https://openalex.org/W3134217089",
+      "https://openalex.org/W3163853441"
+    ],
+    "SQ7": [
+      "https://openalex.org/W4308016813"
+    ],
+    "SQ8": [
+      "https://openalex.org/W3134217089"
+    ],
+    "SQ9": [
+      "https://openalex.org/W4396624343",
+      "https://openalex.org/W4288038922"
+    ],
+    "SQ10": [
+      "https://openalex.org/W4308016813"
+    ],
+    "SQ11": [
+      "https://openalex.org/W2606543422",
+      "https://openalex.org/W4220962805"
+    ]
+  },
+  "coverage_percentage": 45.45,
+  "assessment_results": {
+    "decision": "revise_plan",
+    "justification": "The existing subquestions cover various aspects of sleeping habits in children aged 1-3, but there are additional research directions identified in the literature that warrant further exploration. These include the impact of parental presence at bedtime on sleep disturbances, the relationship between dietary habits and sleep patterns, and the effects of screen time on sleep quality, which are not fully addressed by the current subquestions.",
+    "coverage_counts": {
+      "SQ1": 3,
+      "SQ2": 1,
+      "SQ3": 1,
+      "SQ4": 1,
+      "SQ5": 2,
+      "SQ6": 2,
+      "SQ7": 1,
+      "SQ8": 1
+    },
+    "subquestions_needing_search": [
+      "SQ2",
+      "SQ3",
+      "SQ4",
+      "SQ7",
+      "SQ8"
+    ],
+    "suggested_search_queries": [
+      {
+        "subquestion_id": "SQ2",
+        "suggested_search_queries": [
+          "impact of environmental factors on toddler sleep quality",
+          "environmental influences on sleep patterns in early childhood",
+          "how room temperature affects sleep in toddlers"
+        ]
+      },
+      {
+        "subquestion_id": "SQ3",
+        "suggested_search_queries": [
+          "parental bedtime practices and toddler sleep",
+          "effects of parental involvement on sleep quality in toddlers",
+          "role of fathers in toddler sleep habits"
+        ]
+      },
+      {
+        "subquestion_id": "SQ4",
+        "suggested_search_queries": [
+          "long-term effects of early sleep habits on child development",
+          "sleep patterns in early childhood and academic performance",
+          "relationship between sleep quality in toddlers and later behavioral outcomes"
+        ]
+      },
+      {
+        "subquestion_id": "SQ7",
+        "suggested_search_queries": [
+          "infant dietary habits and sleep quality",
+          "impact of nutrition on toddler sleep patterns",
+          "how diet influences sleep in early childhood"
+        ]
+      },
+      {
+        "subquestion_id": "SQ8",
+        "suggested_search_queries": [
+          "parental presence at bedtime and sleep disturbances",
+          "effects of parental involvement on sleep in neurotypical children",
+          "bedtime routines and sleep quality in toddlers"
+        ]
+      }
+    ],
+    "proposed_subquestions": [
+      {
+        "question": "What is the impact of parental presence at bedtime on sleep disturbances in typically developing children aged 1-3?",
+        "justification": "While SQ8 addresses parental presence in the context of neurodevelopmental conditions, there is a need to explore its effects on typically developing children as well, as highlighted by findings from W4396624343 and W3014850422.",
+        "supporting_publication_ids": [
+          "https://openalex.org/W4396624343",
+          "https://openalex.org/W3014850422"
+        ]
+      },
+      {
+        "question": "How do dietary habits in infancy influence sleep patterns in typically developing children aged 1-3?",
+        "justification": "SQ7 focuses on dietary habits but does not differentiate between typically developing children and those with neurodevelopmental conditions. The findings from W4308016813 suggest a potential long-term influence of dietary habits on sleep patterns that should be explored further in a broader context.",
+        "supporting_publication_ids": [
+          "https://openalex.org/W4308016813"
+        ]
+      },
+      {
+        "question": "What are the effects of screen time on sleep quality in children aged 1-3?",
+        "justification": "While SQ5 addresses touchscreen use, there is a broader need to understand the overall impact of screen time, including TV and other media, on sleep quality in this age group, as indicated by findings from W4220962805.",
+        "supporting_publication_ids": [
+          "https://openalex.org/W4220962805"
+        ]
+      }
+    ]
+  },
+  "draft_report": "# Preliminary Literature Exploration Report\n\n> Draft generated from retrieved metadata; this is not a verified systematic review or full-text synthesis.\n\n## Research Question\n\nSleeping habits on children aged 1-3.\n\n## Research Plan\n\n- SQ1: What are the typical sleeping patterns observed in children aged 1-3?\n- SQ2: How do environmental factors influence the sleeping habits of children aged 1-3?\n- SQ3: What role does parental involvement play in the sleeping habits of children aged 1-3?\n- SQ4: How do sleeping habits in early childhood affect later developmental outcomes?\n- SQ5: How does daily touchscreen use affect the sleep patterns of children aged 1-3?\n- SQ6: What are the sleep disturbances experienced by children with neurodevelopmental conditions aged 1-3?\n- SQ7: How do dietary habits in infancy influence sleep patterns in early childhood?\n- SQ8: What is the impact of parental presence at bedtime on sleep disturbances in children with neurodevelopmental conditions?\n- SQ9: What is the impact of parental presence at bedtime on sleep disturbances in typically developing children aged 1-3?\n- SQ10: How do dietary habits in infancy influence sleep patterns in typically developing children aged 1-3?\n- SQ11: What are the effects of screen time on sleep quality in children aged 1-3?\n\n## Retrieved Publications\n\n### Sleep Patterns and Myopia Among School-Aged Children in Singapore (https://openalex.org/W4220716613)\n\nPurpose To evaluate the associations of sleep factors with myopia, spherical equivalent (SE), and axial length (AL) in elementary school-aged children from the Growing Up in Singapore Towards healthy Outcomes (GUSTO) birth cohort. Methods This cross-sectional study included multi-ethnic children who participated in the GUSTO prospective birth cohort and were delivered in two major tertiary hospitals in Singapore (2009–2010). Sleep factors and myopia outcomes were assessed at the 8- and 9-year study visits, respectively. Parent-reported sleep quality was assessed with the Children's Sleep Habits Questionnaire (CSHQ) total scores. Additionally, each child's sleep duration, timing (bedtime; waketime), and the consistency of sleep duration or timing (i.e., the difference between weekends and weekdays) were parent-reported. Outcomes included cycloplegic SE, myopia (SE ≤ −0.5 D) and AL. Eye measurements from both eyes were included in the analyses. Multivariable linear or logistic regression with Generalized Estimating Equations were used to account for the correlation between paired eyes and confounders in the associations of sleep factors at age 8 and myopia at age 9. Results A total of 572 multi-ethnic children (49.5% boys; 56.1% Chinese) aged 9 years were included in the analyses. Overall, 37.3% of eyes were myopic. Children reported a mean total CSHQ score of 46 [standard deviation (SD) = 6]. The mean duration of sleep was 9.2 (SD= 1.0) hours per day (h/day), with 59.9% of children reporting sufficient sleep (≥9 h/day) based on guidelines recommended by the National Sleep Foundation, USA. The mean bedtime and wake time were 22:00 (SD= 00:53) and 07:08 (SD= 00:55), respectively. In multivariable regression models, total CSHQ scores, the duration of sleep, bedtime and wake time were not significantly associated with myopia, SE, or AL (p≥ 0.05 for all), adjusting for gender, ethnicity, time outdoors, near-work, parental myopia, maternal education levels (and additionally the child's height [Truncated]\n\nYear: 2022; Type: article; Citations: 47; Relevance score: 2\n\n### Sleep Disturbances and Patterns in Children With Neurodevelopmental Conditions (https://openalex.org/W3134217089)\n\nBackground: Children with neurodevelopmental conditions (NDC) often experience sleep problems which are long-lasting and more complex than typically developing children. These sleep problems impact their families and there is little guidance for management specifically for sleep for families of children with neurodevelopmental conditions. The present study aims to use parental report to evaluate sleep disturbances and sleep patterns in a large sample of children with NDC. We aim to identify associations with age, diagnosis, and medication groups. Methods: Data on 601 children aged between 2 and 17 years was analyzed from a UK non-profit service for sleep for families of children with NDC. Parents/carers completed the children's sleep habit questionnaire, a 7 day sleep diary, and information on child age, diagnosis, and medication. Parents also reported previous sleep management techniques they had tried. Results: Overall, we found differences between age, diagnosis, and medication use groups for sleep disturbances and sleep diary parameters in these populations. Sensory conditions were associated with high night time waking duration. Parents reported their child's short sleep duration was the most common problem for them. Conclusions: Key areas for further research are outlined including the long term considerations for parental presence at bedtime for sleep anxiety, melatonin use and efficacy, and consideration for interventions to reduce daytime fatigue in children aged 7–11 years old.\n\nYear: 2021; Type: article; Citations: 57; Relevance score: 3\n\n### Sleep Patterns in Children With Blindness: A Comparison With Normally Sighted Peers (https://openalex.org/W4389179686)\n\nPurpose: Studies showing problematic sleep patterns in blind and visually impaired children are often based on (parent) self-report. The purpose was to compare sleep patterns of blind children to normally sighted peers using objective measures. Methods: In this cross-sectional study, 100 blind (best-corrected visual acuity <3/60) and 100 age- and gender-matched normally sighted children aged 7 to 17 years wore a digital activity monitoring device for 1 week. Sleep quantity (i.e., total sleep time and total time in bed) and sleep quality (number of awakenings, latency, efficiency, wake after sleep onset [WASO], and sleep fragmentation index) were measured. Adjusted linear regression analyses were used to model group differences in sleep parameters. Results: Data of 163 children were included. Blind children spent significantly less total time in bed in minutes (β, -31; 95% confidence interval, -56 to -6) and had a lower total sleep time (-41; -66 to -17), smaller number of awakenings (-2.8; -4.5 to -1.0), a lower WASO (-10; -16 to -5), and a more efficient sleep pattern (1.5; 0.1 to 2.8) compared to normally sighted children. Conclusions: Although sleep quantity and recommended hours of sleep per night were lower among blind children than normally sighted children, their sleep quality was better. This contradicts findings of self-report studies and warrants further studies to measure sleep objectively. Further, the discrepancy between previous findings and our findings regarding sleep quality may be explained by the house rules of the boarding schools attended by blind children, which may facilitate improved sleep hygiene.\n\nYear: 2023; Type: article; Citations: 6; Relevance score: 2\n\n### Daily touchscreen use in infants and toddlers is associated with reduced sleep and delayed sleep onset (https://openalex.org/W2606543422)\n\nTraditional screen time (e.g. TV and videogaming) has been linked to sleep problems and poorer developmental outcomes in children. With the advent of portable touchscreen devices, this association may be extending down in age to disrupt the sleep of infants and toddlers, an age when sleep is essential for cognitive development. However, this association has not been demonstrated empirically. This study aims to examine whether frequency of touchscreen use is associated with sleep in infants and toddlers between 6 and 36 months of age. An online survey was administered to 715 parents reporting on child media use (daily exposure to TV and use of touchscreens), sleep patterns (night-time and daytime sleep duration, sleep onset - time to fall asleep, and frequencies of night awakenings). Structural equation models controlling for age, sex, TV exposure and maternal education indicated a significant association between touchscreen use and night-time sleep, daytime sleep and sleep onset. No significant effect was observed for the number of night awakenings. To our knowledge, this is the first report linking the use of touchscreen with sleep problems in infants and toddlers. Future longitudinal studies are needed to clarify the direction of effects and the mechanisms underlying these associations using detailed sleep tracking.\n\nYear: 2017; Type: article; Citations: 297; Relevance score: 4\n\n### Relations Between Toddler Sleep Characteristics, Sleep Problems, and Temperament (https://openalex.org/W2127785572)\n\nTwo sources of information (parent-reported sleep diaries and actigraph records) were used to investigate how toddler sleep characteristics (bed time/sleep onset, wake time/sleep offset, total nighttime sleep, and total sleep time) are related to sleep problems and temperament. There were 64 toddler participants in the study. Consistent with studies of older children, parent reports differed from actigraph-based records. The findings that parent-reported and actigraph-recorded sleep characteristics varied as a function of parent report of toddler sleep problems and temperament add needed information on toddler sleep. Such information may contribute to improving parents' awareness of their child's sleep characteristics and correlates of problem sleep.\n\nYear: 2015; Type: article; Citations: 49; Relevance score: 4\n\n### Predictive Factors of Toddlers’ Sleep and Parental Stress (https://openalex.org/W3014850422)\n\nBACKGROUND: Although most infants consolidate their sleep habits during the first year of life, for many children, sleep is described as disrupted during toddlerhood. Along with individual child variables such as temperamental characteristics, parenting behaviors play a key role in determining children's sleep-wake patterns. The aims of the current study were to evaluate the relationship among toddlers' sleep quality, emotion regulation, bedtime routines, parental bedtime involvement, parental perceived social support and stress, and to integrate a novel combination of the aforementioned dimensions into predictive models of toddlers' sleep quality and parental stress. METHODS: One hundred and sixty parents with 2-3-year-old children filled out the following self-report questionnaires: the Parent-Child Sleep Interaction Scale; the Emotion Regulation Checklist; the Social Provisions Scale; and an ad-hoc questionnaire to assess parental involvement in everyday and bedtime care for children. Three multiple regression analyses were conducted by regressing maternal and paternal parenting stress and infant's quality sleep onto the independent variables described above. RESULTS: Toddlers' emotion regulation and parental psychosocial functioning were related to parental stress. Toddlers' night awakenings and the time required by toddlers to fall asleep were related to parental distress. CONCLUSIONS: The findings evidenced the bidirectional associations among the studied variables, highlighting the protective role of social support in reducing parenting stress and of paternal bedtime involvement in improving toddlers' sleep quality.\n\nYear: 2020; Type: article; Citations: 48; Relevance score: 4\n\n### Sleep initiation patterns and sleep quality among toddlers in the southeast of China: initial study results (https://openalex.org/W4396624343)\n\nBACKGROUND: A large number of psychological consequences including sleep health emerged during the 2019 Coronavirus disease (COVID-19) pandemic. Sleep patterns in toddlers are vulnerable to negative environmental exposures, however, very few studies on this topic have been published so far. OBJECTIVES: In this paper, we aimed to investigate the sleep patterns and associated factors in toddlers from China confined at home in the context of COVID-19 pandemic. METHODS: From April to November 2021, a convenience sample of 493 parents of young children aged (12-35 months) were surveyed from Fuzhou, Sanming, Quanzhou, Nanping, and Longyan cities in the Fujian Province, China. A cross-sectional survey was conducted via Electronic questionnaires to collect parent and child social-demographic characteristics. The Brief Infant Sleep Questionnaire (BISQ) was used to collect data on sleep practices, sleep duration and patterns, as well as the number of nocturnal awaking . RESULTS: The mean age of toddlers was 2.11 years old, and 52.54% (259/493) were males. Among the 493 toddlers' sleep patterns, 331(67.1%) initiated sleep accompanied by parents, 67(13.6%) slept independently, 59 (12.0%) were breast fed/bottle fed to initiate sleep, 27 (5.5%) were held and 9 (1.8%) rocked. The clear longitudinal association between the duration of night-time sleep, the frequency of nighttime awakenings, and various sleep patterns remains clear (p < 0.05). Multiple linear regression analysis indicated that sleep initiation with bottle-feeding/breast-feeding and rocked significantly increased the frequency of nighttime awakenings and reduced the duration of nighttime sleep (p < 0.05), as held was dramatically only for increasing the number of nighttime awakenings (p < 0.05). Multi-variate logistic regression analysis demonstrated that toddlers with severe sleep difficulties had a higher probability of being rocked to initiate sleep (p < 0.05). Conversely, young children with minor sleep problems were more apt to be in bed alone to initiate sleep (p [Truncated]\n\nYear: 2024; Type: article; Citations: 6; Relevance score: 4\n\n### Dietary intake of yogurt and cheese in children at age 1 year and sleep duration at age 1 and 3 years: the Japan Environment and Children’s Study (https://openalex.org/W4308016813)\n\nBACKGROUND: We previously reported that 1-year-old infants born to mothers who regularly consumed fermented food during pregnancy had a lower risk of sleep deprivation. However, it is not known if these positive effects are enhanced when infants themselves eat fermented foods or the long-term effects of such consumption. In this study, we examined the association between the frequency of fermented food intake during the child's weaning period and sleep deprivation at age 1 and 3 years. METHODS: This birth cohort study used data from a nationwide, government-funded study called the Japan Environment and Children's Study (JECS), covering 65,210 mother-child pairs. We examined the association between infants' consumption of fermented foods at 1 year of age and sleep deprivation at 1 and 3 years of age. RESULTS: There was no association between yogurt or cheese intake and sleep duration at age 1; at age 3, there was no group difference, although a trend test showed that yogurt intake at age 1 was significantly associated with sleep duration at age 3. There was also no association between the frequency of cheese intake and inadequate sleep duration at age 3. CONCLUSION: Frequency of children's yogurt and cheese intake at age 1 was not associated with sleep duration at age 1 or 3. However, a trend test showed a significant association between the frequency of yogurt intake at age 1 and sleep duration at age 3.\n\nYear: 2022; Type: article; Citations: 12; Relevance score: 3\n\n### Effects of Screen Viewing Time on Sleep Duration and Bedtime in Children Aged 1 and 3 Years: Japan Environment and Children’s Study (https://openalex.org/W4220962805)\n\nThis study aimed to clarify the effects of television/digital versatile disc (TV/DVD) viewing time and portable electronic device (PED) usage time on sleep duration and bedtime and the difference between the effects of TV/DVD and PED on sleep. The effect of TV/DVD viewing time or PED usage time on sleep duration and bedtime was analyzed using a multiple logistic regression analysis adjusted for covariates. A total of 74,525 participants were included in the analysis, using data from Japan Environment and Children's Study. TV/DVD viewing was not associated with short sleep duration, but PED usage was associated with short sleep duration. In addition, the risk of short sleep duration increased as PED usage time increased. We also investigated the effects of sleep habits at age 1 year on sleep at age 3 years. This study showed that late bedtime at age 1 year posed a significant risk of late bedtime at age 3 years. In summary, particular caution should be paid to PED use from a child's health perspective, and sleep habits should be focused on bedtime from the age of 1 year.\n\nYear: 2022; Type: article; Citations: 23; Relevance score: 4\n\n### Experiences of Using Weighted Blankets among Children with ADHD and Sleeping Difficulties (https://openalex.org/W4320718482)\n\nIntroduction: Sleeping difficulties are common in children with attention deficit hyperactivity disorder (ADHD). A sleep intervention with weighted blankets was designed to increase current understanding of using weighted blankets to target children's individual needs in connection with sleep and daytime functioning. Aim: To explore how children with ADHD and sleeping difficulties experience the use of weighted blankets. Methods: An explorative qualitative design in which 26 children with ADHD and sleeping difficulties, 6-15 years old, were interviewed about a sleep intervention with weighted blankets. Four categories emerged from qualitative content analysis. Results: Children's experiences revealed that the use of weighted blankets 1) requires a commitment, by adjusting according to needs and preferences and adapting to the environment; 2) improves emotional regulation by feeling calm and feeling safe; 3) changes sleeping patterns by creating new routines for sleep and improving sleep quality; and 4) promotes everyday participation by promoting daily function and balancing activity and sleep. Conclusions: Using weighted blankets promoted children's management of daily life with ADHD and sleeping difficulties. Occupational therapists can improve the assessment and delivery of weighted blankets tailored to individual needs based on increased knowledge from the children themselves.\n\nYear: 2023; Type: article; Citations: 94; Relevance score: 2\n\n### Sleep problems in children with cerebral palsy and their parents (https://openalex.org/W3163853441)\n\nAIM: To describe: (1) the frequency and types of sleep problems, (2) parent-rated satisfaction with their child's and their own sleep, and (3) child factors related to the occurrence of sleep problems in children with cerebral palsy (CP) and their parents. The secondary objective was to compare the sleep outcomes of children with CP with those from typically developing children and their parents. METHOD: The Sleep section of the 24-hour activity checklist was used to assess the sleep of children with CP and their parents and the sleep of typically developing children and their parents. RESULTS: The sleep outcomes of 90 children with CP (median age 5y, range 0-11y, 53 males, 37 females, 84.4% ambulatory) and 157 typically developing peers (median age 5y, range 0-12y; 79 males, 78 females) and their parents were collected. Children with CP were more likely to have a sleep problem than typically developing children. Non-ambulatory children with CP were more severely affected by sleep problems than ambulatory children. The parents of non-ambulatory children were less satisfied about their child's and their own sleep. Waking up during the night, pain/discomfort in bed, and daytime fatigue were more common in children with CP and more prevalent in children who were non-ambulatory. INTERPRETATION: These findings highlight the need to integrate sleep assessment into routine paediatric health care practice. What this paper adds Children with cerebral palsy (CP) are more likely to have a sleep problem than typically developing peers. Non-ambulatory children with CP are more severely affected by sleep problems. One-third of parents of children with CP report feeling sleep-deprived often or always compared to a quarter of parents of typically developing children.\n\nYear: 2021; Type: article; Citations: 65; Relevance score: 3\n\n### Adherence to 24-hour movement guidelines among rural Brazalian preschool children: associations with parenting practices (https://openalex.org/W4306990478)\n\nBACKGROUND: Young children residing in rural areas of low-and-middle income countries (LMICs) such as Brazil are at greater risk of obesity and related chronic health conditions. Yet, the extent to which rural preschool children from Brazil aged 3- to 6-years meet the World Health Organisation (WHO) 24-hour movement guidelines is unknown. Parents play a central role in the development of children's movement behaviors with logistic support, co-participation, modelling, and setting rules and limits recognized as influential parenting practices. However, the bulk of parenting research has been conducted in families from high income countries (HICs) and little is known about the relationship between parenting practices and children's movement behaviors in LMIC communities. Therefore, the aims of this study were two-fold: (1) report the proportion of preschool children from low-income families in rural Brazil meeting the WHO 24-hour movement guidelines; and (2) determine associations with theory-based parenting practices related to physical activity, screen time, and sleep. METHODS: A representative sample of 324 families from a rural district in north-eastern Brazil completed a validated, culturally adapted interviewer-administered survey assessing child physical activity, screen time and sleep, and associated parenting practices. The proportion of children meeting the physical activity, screen time, and sleep recommendations and all combinations of these recommendations was calculated. Forward selection logistic regression was used to determine which parenting practices were associated with meeting the individual recommendations and the 24-hour movement guidelines. RESULTS: Less than half of the children (47.5%) met the physical activity recommendation, 22% met the screen time recommendation, 62% met the sleep recommendation, with just over 10% meeting all three recommendations in the 24-h movement guidelines. Having fewer rules and restrictions around indoor and outdoor play, limiting, or monitoring screen time, and maintaining a consistent bedtime routine were key parenting practices associated with children´s adherence to the 24-hour [Truncated]\n\nYear: 2022; Type: article; Citations: 33; Relevance score: 2\n\n### Effects of a Sleep Health Education Program for Children and Parents on Child Sleep Duration and Difficulties (https://openalex.org/W4288038922)\n\nImportance: Preschool-aged children often lack sufficient sleep and experience sleep difficulties. A consistent bedtime routine, falling asleep alone, and other sleep practices reduce difficulties and increase sleep duration. Objective: To evaluate the effects of a preschool-based sleep health literacy program on children's sleep duration and difficulties and on parent sleep knowledge, attitudes, self-efficacy, and beliefs 9 and 12 months after the program. Design, Setting, and Participants: This stepped-wedge cluster randomized clinical trial was implemented across the 2018-2019 school year. Head Start preschool personnel delivered interventions and collected outcomes data at baseline and 4 follow-ups. Seven Head Start agencies across New York State were randomized to implement interventions in either fall 2018 or winter and spring 2019. Outcomes were ascertained at 9- and 12-month follow-up. From March 19 through September 28, 2018, Head Start staff recruited (a) English- or Spanish-speaking parents (b) of children 3 years of age on or about September 2018 (c) who planned to remain at the site through the school year. Altogether, 519 parent-child (aged 3 years) dyads completed baseline and (any) follow-up data. Interventions: A 2-week classroom curriculum for children, a 1-hour parent workshop, and 1-on-1 parent discussions at home or school. Main Outcomes and Measures: Outcomes were the pre- vs postintervention differences measured at baseline and 9-month follow-up for parent-reported child school-night sleep duration per sleep logs, mild or moderate sleep difficulties per a validated questionnaire, and the total and domain scores for parent sleep knowledge, attitudes, self-efficacy, and beliefs. A modified intention-to-treat analysis excluding participants with only baseline data was used. Results: The mean (SD) age at enrollment of 519 children was 2.7 (0.1) years, 264 (50.9%) were girls, 196 (37.8%) lived in Spanish-speaking households, and 5 (0.9%) identified as Alaskan Native or American Indian, 17 (3.2%) as Asian American or Pacific Islander, 57 [Truncated]\n\nYear: 2022; Type: article; Citations: 22; Relevance score: 4\n\n## Search History\n\n- sleep patterns children aged 1-3 (results: 3)\n- toddler sleep habits research (results: 3)\n- environmental factors toddler sleep (results: 3)\n- sleep environment children 1-3 years (results: 3)\n- parental influence toddler sleep (results: 3)\n- parenting practices sleep children 1-3 (results: 3)\n\n## Evidence Sufficiency Assessments\n\nNo evidence sufficiency assessments recorded.\n\n## Research Plan Assessment\n\nNo research plan assessment recorded.\n\n\n## Execution\n\n- Status: operational_limit_reached\n- Iterations: 3\n- API calls: 23\n- Tokens used: 53632\n- Runtime in seconds: 156.74\n",
+  "verification_results": null,
+  "final_report": null,
+  "execution": {
+    "iteration": 3,
+    "api_calls": 23,
+    "tokens_used": 53632,
+    "runtime_seconds": 156.74,
+    "status": "operational_limit_reached"
+  },
+  "mapping_assessed_ids": [
+    "https://openalex.org/W2127785572",
+    "https://openalex.org/W2606543422",
+    "https://openalex.org/W3014850422",
+    "https://openalex.org/W3134217089",
+    "https://openalex.org/W3163853441",
+    "https://openalex.org/W4220716613",
+    "https://openalex.org/W4220962805",
+    "https://openalex.org/W4288038922",
+    "https://openalex.org/W4306990478",
+    "https://openalex.org/W4308016813",
+    "https://openalex.org/W4320718482",
+    "https://openalex.org/W4389179686",
+    "https://openalex.org/W4396624343"
+  ]
+}

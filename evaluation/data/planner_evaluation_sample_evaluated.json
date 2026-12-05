@@ -1,0 +1,1957 @@
+{
+  "summary": {
+    "attempted_cases": 16,
+    "accepted_cases": 16,
+    "acceptance_rate": 1.0,
+    "status_counts": {
+      "accepted": 16
+    },
+    "checks": {
+      "exactly_one_mapping_per_target": {
+        "passed": 16,
+        "evaluated": 16,
+        "pass_rate": 1.0
+      },
+      "existing_subquestions_preserved": {
+        "passed": 4,
+        "evaluated": 4,
+        "pass_rate": 1.0
+      },
+      "initial_subquestion_count": {
+        "passed": 12,
+        "evaluated": 12,
+        "pass_rate": 1.0
+      },
+      "only_allowed_target_ids": {
+        "passed": 16,
+        "evaluated": 16,
+        "pass_rate": 1.0
+      },
+      "original_question_preserved": {
+        "passed": 16,
+        "evaluated": 16,
+        "pass_rate": 1.0
+      },
+      "queries_nonempty_and_distinct": {
+        "passed": 16,
+        "evaluated": 16,
+        "pass_rate": 1.0
+      },
+      "queries_not_previously_executed": {
+        "passed": 4,
+        "evaluated": 4,
+        "pass_rate": 1.0
+      },
+      "query_ids_unique_and_nonempty": {
+        "passed": 16,
+        "evaluated": 16,
+        "pass_rate": 1.0
+      },
+      "schema_valid": {
+        "passed": 16,
+        "evaluated": 16,
+        "pass_rate": 1.0
+      },
+      "subquestions_unique_and_nonempty": {
+        "passed": 16,
+        "evaluated": 16,
+        "pass_rate": 1.0
+      }
+    },
+    "duplicate_query_rate": 0.0,
+    "queries_in_duplicate_rate": 56,
+    "interpretation": "Structural acceptance is not planning quality. Per-check rates cover only available checks; inspect schema rejections and service errors separately. Human scores remain unassigned.",
+    "selected_cases": 16,
+    "evaluation_complete": true
+  },
+  "outcomes": [
+    {
+      "status": "accepted",
+      "raw_plan": null,
+      "plan": {
+        "research_question": "How does remote working affect employee productivity and wellbeing?",
+        "subquestions": [
+          {
+            "id": "sq1",
+            "question": "What are the impacts of remote working on employee productivity?"
+          },
+          {
+            "id": "sq2",
+            "question": "How does remote working influence employee wellbeing?"
+          },
+          {
+            "id": "sq3",
+            "question": "What factors mediate the relationship between remote working and productivity?"
+          },
+          {
+            "id": "sq4",
+            "question": "What are the psychological effects of remote working on employees?"
+          }
+        ],
+        "search_queries": [
+          {
+            "query": "remote work productivity impact",
+            "subquestion_ids": [
+              "sq1"
+            ]
+          },
+          {
+            "query": "remote work employee wellbeing",
+            "subquestion_ids": [
+              "sq2"
+            ]
+          },
+          {
+            "query": "mediating factors remote work productivity",
+            "subquestion_ids": [
+              "sq3"
+            ]
+          },
+          {
+            "query": "psychological effects remote work",
+            "subquestion_ids": [
+              "sq4"
+            ]
+          }
+        ],
+        "reasoning": "The subquestions focus on different aspects of the relationship between remote working, productivity, and wellbeing, allowing for a comprehensive exploration of the topic."
+      },
+      "raw_checks": null,
+      "checks": {
+        "schema_valid": true,
+        "original_question_preserved": true,
+        "subquestions_unique_and_nonempty": true,
+        "initial_subquestion_count": true,
+        "existing_subquestions_preserved": null,
+        "queries_nonempty_and_distinct": true,
+        "queries_not_previously_executed": null,
+        "query_ids_unique_and_nonempty": true,
+        "only_allowed_target_ids": true,
+        "exactly_one_mapping_per_target": true
+      },
+      "metrics": {
+        "query_count": 4,
+        "duplicate_query_count": 0,
+        "repeated_previous_query_count": 0,
+        "target_count": 4,
+        "targets_covered": 4,
+        "target_coverage": 1.0
+      },
+      "id_normalisation_applied": null,
+      "case": "RUN1_original",
+      "mode": "initial",
+      "source": "active_planner_return",
+      "request": {
+        "original_rq": "How does remote working affect employee productivity and wellbeing?",
+        "mode": "initial",
+        "targets": [],
+        "existing_subquestions": [],
+        "queries_already_run": []
+      },
+      "review_focus": [
+        "Evaluate original research-question decomposition and search-query alignment."
+      ],
+      "human_review": {
+        "reviewer": "",
+        "review_date": "",
+        "criteria": {
+          "rq_alignment": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Does the plan address the original question without adding unsupported assumptions?"
+          },
+          "subquestion_coverage": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Do the subquestions cover the important aspects at a useful level of detail?"
+          },
+          "subquestion_distinctness": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Are the subquestions complementary rather than redundant?"
+          },
+          "query_usefulness": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Are queries focused, scholarly and appropriate for the intended subquestions?"
+          }
+        },
+        "scale": "1=poor; 2=weak; 3=adequate; 4=good; 5=strong. Unreviewed scores remain null."
+      }
+    },
+    {
+      "status": "accepted",
+      "raw_plan": null,
+      "plan": {
+        "research_question": "How does fully remote work affect self-reported productivity among employees in the technology sector?",
+        "subquestions": [
+          {
+            "id": "subq1",
+            "question": "What are the perceived benefits of remote work on productivity in the technology sector?"
+          },
+          {
+            "id": "subq2",
+            "question": "What challenges do employees face regarding productivity while working remotely?"
+          },
+          {
+            "id": "subq3",
+            "question": "How do different remote work environments impact self-reported productivity?"
+          },
+          {
+            "id": "subq4",
+            "question": "What role does communication play in productivity for remote technology workers?"
+          }
+        ],
+        "search_queries": [
+          {
+            "query": "remote work productivity benefits technology sector",
+            "subquestion_ids": [
+              "subq1"
+            ]
+          },
+          {
+            "query": "challenges of remote work productivity employees",
+            "subquestion_ids": [
+              "subq2"
+            ]
+          },
+          {
+            "query": "impact of remote work environments on productivity",
+            "subquestion_ids": [
+              "subq3"
+            ]
+          },
+          {
+            "query": "communication effects on remote work productivity",
+            "subquestion_ids": [
+              "subq4"
+            ]
+          }
+        ],
+        "reasoning": "The subquestions explore various dimensions of remote work and productivity, including benefits, challenges, environmental impacts, and the role of communication, which are all critical to understanding the overall effect of remote work in the technology sector."
+      },
+      "raw_checks": null,
+      "checks": {
+        "schema_valid": true,
+        "original_question_preserved": true,
+        "subquestions_unique_and_nonempty": true,
+        "initial_subquestion_count": true,
+        "existing_subquestions_preserved": null,
+        "queries_nonempty_and_distinct": true,
+        "queries_not_previously_executed": null,
+        "query_ids_unique_and_nonempty": true,
+        "only_allowed_target_ids": true,
+        "exactly_one_mapping_per_target": true
+      },
+      "metrics": {
+        "query_count": 4,
+        "duplicate_query_count": 0,
+        "repeated_previous_query_count": 0,
+        "target_count": 4,
+        "targets_covered": 4,
+        "target_coverage": 1.0
+      },
+      "id_normalisation_applied": null,
+      "case": "RUN1_narrow",
+      "mode": "initial",
+      "source": "active_planner_return",
+      "request": {
+        "original_rq": "How does fully remote work affect self-reported productivity among employees in the technology sector?",
+        "mode": "initial",
+        "targets": [],
+        "existing_subquestions": [],
+        "queries_already_run": []
+      },
+      "review_focus": [
+        "Preserve the specified population, intervention and outcome; avoid expanding scope."
+      ],
+      "human_review": {
+        "reviewer": "",
+        "review_date": "",
+        "criteria": {
+          "rq_alignment": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Does the plan address the original question without adding unsupported assumptions?"
+          },
+          "subquestion_coverage": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Do the subquestions cover the important aspects at a useful level of detail?"
+          },
+          "subquestion_distinctness": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Are the subquestions complementary rather than redundant?"
+          },
+          "query_usefulness": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Are queries focused, scholarly and appropriate for the intended subquestions?"
+          }
+        },
+        "scale": "1=poor; 2=weak; 3=adequate; 4=good; 5=strong. Unreviewed scores remain null."
+      }
+    },
+    {
+      "status": "accepted",
+      "raw_plan": null,
+      "plan": {
+        "research_question": "How do flexible working arrangements affect employees?",
+        "subquestions": [
+          {
+            "id": "subq1",
+            "question": "What are the different types of flexible working arrangements available to employees?"
+          },
+          {
+            "id": "subq2",
+            "question": "How do flexible working arrangements impact employee productivity?"
+          },
+          {
+            "id": "subq3",
+            "question": "What effects do flexible working arrangements have on employee well-being?"
+          },
+          {
+            "id": "subq4",
+            "question": "How do flexible working arrangements influence employee retention rates?"
+          }
+        ],
+        "search_queries": [
+          {
+            "query": "types of flexible working arrangements",
+            "subquestion_ids": [
+              "subq1"
+            ]
+          },
+          {
+            "query": "impact of flexible working arrangements on productivity",
+            "subquestion_ids": [
+              "subq2"
+            ]
+          },
+          {
+            "query": "effects of flexible working arrangements on employee well-being",
+            "subquestion_ids": [
+              "subq3"
+            ]
+          },
+          {
+            "query": "flexible working arrangements and employee retention",
+            "subquestion_ids": [
+              "subq4"
+            ]
+          }
+        ],
+        "reasoning": "The subquestions explore various dimensions of flexible working arrangements, including types, impacts on productivity, well-being, and retention, which are crucial for understanding their overall effect on employees."
+      },
+      "raw_checks": null,
+      "checks": {
+        "schema_valid": true,
+        "original_question_preserved": true,
+        "subquestions_unique_and_nonempty": true,
+        "initial_subquestion_count": true,
+        "existing_subquestions_preserved": null,
+        "queries_nonempty_and_distinct": true,
+        "queries_not_previously_executed": null,
+        "query_ids_unique_and_nonempty": true,
+        "only_allowed_target_ids": true,
+        "exactly_one_mapping_per_target": true
+      },
+      "metrics": {
+        "query_count": 4,
+        "duplicate_query_count": 0,
+        "repeated_previous_query_count": 0,
+        "target_count": 4,
+        "targets_covered": 4,
+        "target_coverage": 1.0
+      },
+      "id_normalisation_applied": null,
+      "case": "RUN1_broad",
+      "mode": "initial",
+      "source": "active_planner_return",
+      "request": {
+        "original_rq": "How do flexible working arrangements affect employees?",
+        "mode": "initial",
+        "targets": [],
+        "existing_subquestions": [],
+        "queries_already_run": []
+      },
+      "review_focus": [
+        "Create a coherent bounded decomposition without assuming a narrow outcome."
+      ],
+      "human_review": {
+        "reviewer": "",
+        "review_date": "",
+        "criteria": {
+          "rq_alignment": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Does the plan address the original question without adding unsupported assumptions?"
+          },
+          "subquestion_coverage": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Do the subquestions cover the important aspects at a useful level of detail?"
+          },
+          "subquestion_distinctness": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Are the subquestions complementary rather than redundant?"
+          },
+          "query_usefulness": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Are queries focused, scholarly and appropriate for the intended subquestions?"
+          }
+        },
+        "scale": "1=poor; 2=weak; 3=adequate; 4=good; 5=strong. Unreviewed scores remain null."
+      }
+    },
+    {
+      "status": "accepted",
+      "raw_plan": null,
+      "plan": {
+        "research_question": "How does remote working affect employee productivity and wellbeing?",
+        "subquestions": [
+          {
+            "id": "subq1",
+            "question": "What are the impacts of remote working on employee productivity?"
+          },
+          {
+            "id": "subq2",
+            "question": "How does remote working influence employee wellbeing?"
+          },
+          {
+            "id": "subq3",
+            "question": "What factors mediate the relationship between remote working and productivity?"
+          },
+          {
+            "id": "subq4",
+            "question": "What are the psychological effects of remote working on employees?"
+          }
+        ],
+        "search_queries": [
+          {
+            "query": "telecommuting effects on employee mental health",
+            "subquestion_ids": [
+              "subq2"
+            ]
+          }
+        ],
+        "reasoning": "This query explores the specific influence of telecommuting on employee wellbeing, addressing the nuances of mental health in the context of remote work."
+      },
+      "raw_checks": null,
+      "checks": {
+        "schema_valid": true,
+        "original_question_preserved": true,
+        "subquestions_unique_and_nonempty": true,
+        "initial_subquestion_count": null,
+        "existing_subquestions_preserved": true,
+        "queries_nonempty_and_distinct": true,
+        "queries_not_previously_executed": true,
+        "query_ids_unique_and_nonempty": true,
+        "only_allowed_target_ids": true,
+        "exactly_one_mapping_per_target": true
+      },
+      "metrics": {
+        "query_count": 1,
+        "duplicate_query_count": 0,
+        "repeated_previous_query_count": 0,
+        "target_count": 1,
+        "targets_covered": 1,
+        "target_coverage": 1.0
+      },
+      "id_normalisation_applied": null,
+      "case": "RUN1_requery",
+      "mode": "requery",
+      "source": "active_planner_return",
+      "request": {
+        "original_rq": "How does remote working affect employee productivity and wellbeing?",
+        "mode": "requery",
+        "targets": [
+          "subq2"
+        ],
+        "existing_subquestions": [
+          {
+            "id": "subq1",
+            "question": "What are the impacts of remote working on employee productivity?"
+          },
+          {
+            "id": "subq2",
+            "question": "How does remote working influence employee wellbeing?"
+          },
+          {
+            "id": "subq3",
+            "question": "What factors mediate the relationship between remote working and productivity?"
+          },
+          {
+            "id": "subq4",
+            "question": "What are the psychological effects of remote working on employees?"
+          }
+        ],
+        "queries_already_run": [
+          {
+            "query": "remote work employee wellbeing",
+            "subquestion_ids": [
+              "subq2"
+            ]
+          }
+        ]
+      },
+      "review_focus": [
+        "Preserve existing subquestions; propose new query wording for the undercovered wellbeing question."
+      ],
+      "human_review": {
+        "reviewer": "",
+        "review_date": "",
+        "criteria": {
+          "rq_alignment": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Does the plan address the original question without adding unsupported assumptions?"
+          },
+          "query_usefulness": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Are queries focused, scholarly and appropriate for the intended subquestions?"
+          },
+          "requery_novelty": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Do queries offer meaningful alternatives beyond cosmetic wording changes?"
+          }
+        },
+        "scale": "1=poor; 2=weak; 3=adequate; 4=good; 5=strong. Unreviewed scores remain null."
+      }
+    },
+    {
+      "status": "accepted",
+      "raw_plan": null,
+      "plan": {
+        "research_question": "How does the use of generative AI tools affect critical thinking skills among undergraduate university students?",
+        "subquestions": [
+          {
+            "id": "subq1",
+            "question": "What are the definitions and components of critical thinking skills in higher education?"
+          },
+          {
+            "id": "subq2",
+            "question": "How do generative AI tools function and what are their applications in educational settings?"
+          },
+          {
+            "id": "subq3",
+            "question": "What evidence exists regarding the impact of technology on critical thinking skills?"
+          },
+          {
+            "id": "subq4",
+            "question": "What are the perceptions of undergraduate students regarding the use of generative AI tools in their learning process?"
+          }
+        ],
+        "search_queries": [
+          {
+            "query": "critical thinking skills definitions components higher education",
+            "subquestion_ids": [
+              "subq1"
+            ]
+          },
+          {
+            "query": "generative AI tools applications education",
+            "subquestion_ids": [
+              "subq2"
+            ]
+          },
+          {
+            "query": "impact of technology on critical thinking skills",
+            "subquestion_ids": [
+              "subq3"
+            ]
+          },
+          {
+            "query": "undergraduate students perceptions generative AI learning",
+            "subquestion_ids": [
+              "subq4"
+            ]
+          }
+        ],
+        "reasoning": "The subquestions were designed to explore various aspects of the main research question, including definitions of critical thinking, the functionality of generative AI tools, existing evidence on technology's impact on critical thinking, and student perceptions."
+      },
+      "raw_checks": null,
+      "checks": {
+        "schema_valid": true,
+        "original_question_preserved": true,
+        "subquestions_unique_and_nonempty": true,
+        "initial_subquestion_count": true,
+        "existing_subquestions_preserved": null,
+        "queries_nonempty_and_distinct": true,
+        "queries_not_previously_executed": null,
+        "query_ids_unique_and_nonempty": true,
+        "only_allowed_target_ids": true,
+        "exactly_one_mapping_per_target": true
+      },
+      "metrics": {
+        "query_count": 4,
+        "duplicate_query_count": 0,
+        "repeated_previous_query_count": 0,
+        "target_count": 4,
+        "targets_covered": 4,
+        "target_coverage": 1.0
+      },
+      "id_normalisation_applied": null,
+      "case": "RUN2_original",
+      "mode": "initial",
+      "source": "active_planner_return",
+      "request": {
+        "original_rq": "How does the use of generative AI tools affect critical thinking skills among undergraduate university students?",
+        "mode": "initial",
+        "targets": [],
+        "existing_subquestions": [],
+        "queries_already_run": []
+      },
+      "review_focus": [
+        "Evaluate original research-question decomposition and search-query alignment."
+      ],
+      "human_review": {
+        "reviewer": "",
+        "review_date": "",
+        "criteria": {
+          "rq_alignment": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Does the plan address the original question without adding unsupported assumptions?"
+          },
+          "subquestion_coverage": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Do the subquestions cover the important aspects at a useful level of detail?"
+          },
+          "subquestion_distinctness": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Are the subquestions complementary rather than redundant?"
+          },
+          "query_usefulness": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Are queries focused, scholarly and appropriate for the intended subquestions?"
+          }
+        },
+        "scale": "1=poor; 2=weak; 3=adequate; 4=good; 5=strong. Unreviewed scores remain null."
+      }
+    },
+    {
+      "status": "accepted",
+      "raw_plan": null,
+      "plan": {
+        "research_question": "How does ChatGPT use for essay writing affect critical thinking among first-year undergraduate students?",
+        "subquestions": [
+          {
+            "id": "subq1",
+            "question": "What are the perceived benefits of using ChatGPT for essay writing among first-year undergraduate students?"
+          },
+          {
+            "id": "subq2",
+            "question": "How does the use of ChatGPT influence the writing process of first-year undergraduate students?"
+          },
+          {
+            "id": "subq3",
+            "question": "What impact does ChatGPT have on the development of critical thinking skills in first-year undergraduate students?"
+          },
+          {
+            "id": "subq4",
+            "question": "How do first-year undergraduate students evaluate the quality of essays generated by ChatGPT?"
+          }
+        ],
+        "search_queries": [
+          {
+            "query": "ChatGPT benefits essay writing first-year undergraduate students",
+            "subquestion_ids": [
+              "subq1"
+            ]
+          },
+          {
+            "query": "ChatGPT influence writing process first-year undergraduate students",
+            "subquestion_ids": [
+              "subq2"
+            ]
+          },
+          {
+            "query": "ChatGPT impact critical thinking skills first-year undergraduate students",
+            "subquestion_ids": [
+              "subq3"
+            ]
+          },
+          {
+            "query": "quality evaluation ChatGPT essays first-year undergraduate students",
+            "subquestion_ids": [
+              "subq4"
+            ]
+          }
+        ],
+        "reasoning": "The subquestions focus on various aspects of ChatGPT's impact on essay writing and critical thinking, allowing for a comprehensive exploration of the topic."
+      },
+      "raw_checks": null,
+      "checks": {
+        "schema_valid": true,
+        "original_question_preserved": true,
+        "subquestions_unique_and_nonempty": true,
+        "initial_subquestion_count": true,
+        "existing_subquestions_preserved": null,
+        "queries_nonempty_and_distinct": true,
+        "queries_not_previously_executed": null,
+        "query_ids_unique_and_nonempty": true,
+        "only_allowed_target_ids": true,
+        "exactly_one_mapping_per_target": true
+      },
+      "metrics": {
+        "query_count": 4,
+        "duplicate_query_count": 0,
+        "repeated_previous_query_count": 0,
+        "target_count": 4,
+        "targets_covered": 4,
+        "target_coverage": 1.0
+      },
+      "id_normalisation_applied": null,
+      "case": "RUN2_narrow",
+      "mode": "initial",
+      "source": "active_planner_return",
+      "request": {
+        "original_rq": "How does ChatGPT use for essay writing affect critical thinking among first-year undergraduate students?",
+        "mode": "initial",
+        "targets": [],
+        "existing_subquestions": [],
+        "queries_already_run": []
+      },
+      "review_focus": [
+        "Preserve the specified population, intervention and outcome; avoid expanding scope."
+      ],
+      "human_review": {
+        "reviewer": "",
+        "review_date": "",
+        "criteria": {
+          "rq_alignment": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Does the plan address the original question without adding unsupported assumptions?"
+          },
+          "subquestion_coverage": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Do the subquestions cover the important aspects at a useful level of detail?"
+          },
+          "subquestion_distinctness": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Are the subquestions complementary rather than redundant?"
+          },
+          "query_usefulness": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Are queries focused, scholarly and appropriate for the intended subquestions?"
+          }
+        },
+        "scale": "1=poor; 2=weak; 3=adequate; 4=good; 5=strong. Unreviewed scores remain null."
+      }
+    },
+    {
+      "status": "accepted",
+      "raw_plan": null,
+      "plan": {
+        "research_question": "How does artificial intelligence affect university education?",
+        "subquestions": [
+          {
+            "id": "subq1",
+            "question": "What are the benefits of using artificial intelligence in university education?"
+          },
+          {
+            "id": "subq2",
+            "question": "What challenges do universities face when implementing artificial intelligence?"
+          },
+          {
+            "id": "subq3",
+            "question": "How do students perceive the integration of artificial intelligence in their learning?"
+          },
+          {
+            "id": "subq4",
+            "question": "What are the ethical considerations of using artificial intelligence in education?"
+          }
+        ],
+        "search_queries": [
+          {
+            "query": "benefits of artificial intelligence in higher education",
+            "subquestion_ids": [
+              "subq1"
+            ]
+          },
+          {
+            "query": "challenges of implementing artificial intelligence in universities",
+            "subquestion_ids": [
+              "subq2"
+            ]
+          },
+          {
+            "query": "student perceptions of artificial intelligence in education",
+            "subquestion_ids": [
+              "subq3"
+            ]
+          },
+          {
+            "query": "ethical implications of artificial intelligence in university education",
+            "subquestion_ids": [
+              "subq4"
+            ]
+          }
+        ],
+        "reasoning": "These subquestions explore various dimensions of the impact of artificial intelligence on university education, including benefits, challenges, perceptions, and ethical considerations."
+      },
+      "raw_checks": null,
+      "checks": {
+        "schema_valid": true,
+        "original_question_preserved": true,
+        "subquestions_unique_and_nonempty": true,
+        "initial_subquestion_count": true,
+        "existing_subquestions_preserved": null,
+        "queries_nonempty_and_distinct": true,
+        "queries_not_previously_executed": null,
+        "query_ids_unique_and_nonempty": true,
+        "only_allowed_target_ids": true,
+        "exactly_one_mapping_per_target": true
+      },
+      "metrics": {
+        "query_count": 4,
+        "duplicate_query_count": 0,
+        "repeated_previous_query_count": 0,
+        "target_count": 4,
+        "targets_covered": 4,
+        "target_coverage": 1.0
+      },
+      "id_normalisation_applied": null,
+      "case": "RUN2_broad",
+      "mode": "initial",
+      "source": "active_planner_return",
+      "request": {
+        "original_rq": "How does artificial intelligence affect university education?",
+        "mode": "initial",
+        "targets": [],
+        "existing_subquestions": [],
+        "queries_already_run": []
+      },
+      "review_focus": [
+        "Create a coherent bounded decomposition without assuming a narrow outcome."
+      ],
+      "human_review": {
+        "reviewer": "",
+        "review_date": "",
+        "criteria": {
+          "rq_alignment": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Does the plan address the original question without adding unsupported assumptions?"
+          },
+          "subquestion_coverage": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Do the subquestions cover the important aspects at a useful level of detail?"
+          },
+          "subquestion_distinctness": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Are the subquestions complementary rather than redundant?"
+          },
+          "query_usefulness": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Are queries focused, scholarly and appropriate for the intended subquestions?"
+          }
+        },
+        "scale": "1=poor; 2=weak; 3=adequate; 4=good; 5=strong. Unreviewed scores remain null."
+      }
+    },
+    {
+      "status": "accepted",
+      "raw_plan": null,
+      "plan": {
+        "research_question": "How does the use of generative AI tools affect critical thinking skills among undergraduate university students?",
+        "subquestions": [
+          {
+            "id": "subq1",
+            "question": "What are the definitions and components of critical thinking skills in higher education?"
+          },
+          {
+            "id": "subq2",
+            "question": "How do generative AI tools function and what are their applications in educational settings?"
+          },
+          {
+            "id": "subq3",
+            "question": "What evidence exists regarding the impact of technology on critical thinking skills?"
+          },
+          {
+            "id": "subq4",
+            "question": "What are the perceptions of undergraduate students regarding the use of generative AI tools in their learning process?"
+          }
+        ],
+        "search_queries": [
+          {
+            "query": "critical thinking frameworks higher education definitions components",
+            "subquestion_ids": [
+              "subq1"
+            ]
+          },
+          {
+            "query": "technology influence on critical thinking skills evidence",
+            "subquestion_ids": [
+              "subq3"
+            ]
+          }
+        ],
+        "reasoning": "The new queries aim to explore alternative terminology and frameworks related to critical thinking definitions and the impact of technology, addressing the existing gaps in the literature."
+      },
+      "raw_checks": null,
+      "checks": {
+        "schema_valid": true,
+        "original_question_preserved": true,
+        "subquestions_unique_and_nonempty": true,
+        "initial_subquestion_count": null,
+        "existing_subquestions_preserved": true,
+        "queries_nonempty_and_distinct": true,
+        "queries_not_previously_executed": true,
+        "query_ids_unique_and_nonempty": true,
+        "only_allowed_target_ids": true,
+        "exactly_one_mapping_per_target": true
+      },
+      "metrics": {
+        "query_count": 2,
+        "duplicate_query_count": 0,
+        "repeated_previous_query_count": 0,
+        "target_count": 2,
+        "targets_covered": 2,
+        "target_coverage": 1.0
+      },
+      "id_normalisation_applied": null,
+      "case": "RUN2_requery",
+      "mode": "requery",
+      "source": "active_planner_return",
+      "request": {
+        "original_rq": "How does the use of generative AI tools affect critical thinking skills among undergraduate university students?",
+        "mode": "requery",
+        "targets": [
+          "subq1",
+          "subq3"
+        ],
+        "existing_subquestions": [
+          {
+            "id": "subq1",
+            "question": "What are the definitions and components of critical thinking skills in higher education?"
+          },
+          {
+            "id": "subq2",
+            "question": "How do generative AI tools function and what are their applications in educational settings?"
+          },
+          {
+            "id": "subq3",
+            "question": "What evidence exists regarding the impact of technology on critical thinking skills?"
+          },
+          {
+            "id": "subq4",
+            "question": "What are the perceptions of undergraduate students regarding the use of generative AI tools in their learning process?"
+          }
+        ],
+        "queries_already_run": [
+          {
+            "query": "critical thinking skills definitions components higher education",
+            "subquestion_ids": [
+              "subq1"
+            ]
+          },
+          {
+            "query": "impact of technology on critical thinking skills",
+            "subquestion_ids": [
+              "subq3"
+            ]
+          }
+        ]
+      },
+      "review_focus": [
+        "Preserve existing subquestions; target both selected aspects with non-duplicate queries."
+      ],
+      "human_review": {
+        "reviewer": "",
+        "review_date": "",
+        "criteria": {
+          "rq_alignment": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Does the plan address the original question without adding unsupported assumptions?"
+          },
+          "query_usefulness": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Are queries focused, scholarly and appropriate for the intended subquestions?"
+          },
+          "requery_novelty": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Do queries offer meaningful alternatives beyond cosmetic wording changes?"
+          }
+        },
+        "scale": "1=poor; 2=weak; 3=adequate; 4=good; 5=strong. Unreviewed scores remain null."
+      }
+    },
+    {
+      "status": "accepted",
+      "raw_plan": null,
+      "plan": {
+        "research_question": "How do bedtime routines and sleep habits affect sleep quality among children aged 6–12 years?",
+        "subquestions": [
+          {
+            "id": "subq1",
+            "question": "What specific bedtime routines are most commonly practiced among children aged 6–12?"
+          },
+          {
+            "id": "subq2",
+            "question": "How do sleep habits differ between children with good and poor sleep quality?"
+          },
+          {
+            "id": "subq3",
+            "question": "What role does parental involvement play in establishing bedtime routines?"
+          },
+          {
+            "id": "subq4",
+            "question": "How does screen time before bed impact sleep quality in children?"
+          }
+        ],
+        "search_queries": [
+          {
+            "query": "bedtime routines children 6-12",
+            "subquestion_ids": [
+              "subq1"
+            ]
+          },
+          {
+            "query": "sleep habits children sleep quality",
+            "subquestion_ids": [
+              "subq2"
+            ]
+          },
+          {
+            "query": "parental involvement bedtime routines children",
+            "subquestion_ids": [
+              "subq3"
+            ]
+          },
+          {
+            "query": "screen time bedtime sleep quality children",
+            "subquestion_ids": [
+              "subq4"
+            ]
+          }
+        ],
+        "reasoning": "These subquestions and search queries aim to explore various aspects of bedtime routines and sleep habits, providing a comprehensive understanding of their impact on sleep quality in children."
+      },
+      "raw_checks": null,
+      "checks": {
+        "schema_valid": true,
+        "original_question_preserved": true,
+        "subquestions_unique_and_nonempty": true,
+        "initial_subquestion_count": true,
+        "existing_subquestions_preserved": null,
+        "queries_nonempty_and_distinct": true,
+        "queries_not_previously_executed": null,
+        "query_ids_unique_and_nonempty": true,
+        "only_allowed_target_ids": true,
+        "exactly_one_mapping_per_target": true
+      },
+      "metrics": {
+        "query_count": 4,
+        "duplicate_query_count": 0,
+        "repeated_previous_query_count": 0,
+        "target_count": 4,
+        "targets_covered": 4,
+        "target_coverage": 1.0
+      },
+      "id_normalisation_applied": null,
+      "case": "RUN3_original",
+      "mode": "initial",
+      "source": "active_planner_return",
+      "request": {
+        "original_rq": "How do bedtime routines and sleep habits affect sleep quality among children aged 6–12 years?",
+        "mode": "initial",
+        "targets": [],
+        "existing_subquestions": [],
+        "queries_already_run": []
+      },
+      "review_focus": [
+        "Evaluate original research-question decomposition and search-query alignment."
+      ],
+      "human_review": {
+        "reviewer": "",
+        "review_date": "",
+        "criteria": {
+          "rq_alignment": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Does the plan address the original question without adding unsupported assumptions?"
+          },
+          "subquestion_coverage": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Do the subquestions cover the important aspects at a useful level of detail?"
+          },
+          "subquestion_distinctness": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Are the subquestions complementary rather than redundant?"
+          },
+          "query_usefulness": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Are queries focused, scholarly and appropriate for the intended subquestions?"
+          }
+        },
+        "scale": "1=poor; 2=weak; 3=adequate; 4=good; 5=strong. Unreviewed scores remain null."
+      }
+    },
+    {
+      "status": "accepted",
+      "raw_plan": null,
+      "plan": {
+        "research_question": "How does consistent bedtime timing affect sleep onset among children aged 6–8 years?",
+        "subquestions": [
+          {
+            "id": "subq1",
+            "question": "What are the recommended bedtime routines for children aged 6–8?"
+          },
+          {
+            "id": "subq2",
+            "question": "How does sleep onset vary with different bedtime timings in children?"
+          },
+          {
+            "id": "subq3",
+            "question": "What are the psychological effects of inconsistent bedtimes on children?"
+          },
+          {
+            "id": "subq4",
+            "question": "What role does parental involvement play in establishing bedtime routines?"
+          }
+        ],
+        "search_queries": [
+          {
+            "query": "recommended bedtime routines children 6-8 years",
+            "subquestion_ids": [
+              "subq1"
+            ]
+          },
+          {
+            "query": "sleep onset timing children 6-8 years",
+            "subquestion_ids": [
+              "subq2"
+            ]
+          },
+          {
+            "query": "psychological effects inconsistent bedtimes children",
+            "subquestion_ids": [
+              "subq3"
+            ]
+          },
+          {
+            "query": "parental involvement bedtime routines children",
+            "subquestion_ids": [
+              "subq4"
+            ]
+          }
+        ],
+        "reasoning": "These subquestions and queries aim to explore various aspects of bedtime routines and their effects on sleep onset, focusing on children aged 6-8 years."
+      },
+      "raw_checks": null,
+      "checks": {
+        "schema_valid": true,
+        "original_question_preserved": true,
+        "subquestions_unique_and_nonempty": true,
+        "initial_subquestion_count": true,
+        "existing_subquestions_preserved": null,
+        "queries_nonempty_and_distinct": true,
+        "queries_not_previously_executed": null,
+        "query_ids_unique_and_nonempty": true,
+        "only_allowed_target_ids": true,
+        "exactly_one_mapping_per_target": true
+      },
+      "metrics": {
+        "query_count": 4,
+        "duplicate_query_count": 0,
+        "repeated_previous_query_count": 0,
+        "target_count": 4,
+        "targets_covered": 4,
+        "target_coverage": 1.0
+      },
+      "id_normalisation_applied": null,
+      "case": "RUN3_narrow",
+      "mode": "initial",
+      "source": "active_planner_return",
+      "request": {
+        "original_rq": "How does consistent bedtime timing affect sleep onset among children aged 6–8 years?",
+        "mode": "initial",
+        "targets": [],
+        "existing_subquestions": [],
+        "queries_already_run": []
+      },
+      "review_focus": [
+        "Preserve the specified population, intervention and outcome; avoid expanding scope."
+      ],
+      "human_review": {
+        "reviewer": "",
+        "review_date": "",
+        "criteria": {
+          "rq_alignment": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Does the plan address the original question without adding unsupported assumptions?"
+          },
+          "subquestion_coverage": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Do the subquestions cover the important aspects at a useful level of detail?"
+          },
+          "subquestion_distinctness": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Are the subquestions complementary rather than redundant?"
+          },
+          "query_usefulness": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Are queries focused, scholarly and appropriate for the intended subquestions?"
+          }
+        },
+        "scale": "1=poor; 2=weak; 3=adequate; 4=good; 5=strong. Unreviewed scores remain null."
+      }
+    },
+    {
+      "status": "accepted",
+      "raw_plan": null,
+      "plan": {
+        "research_question": "What factors affect children's sleep?",
+        "subquestions": [
+          {
+            "id": "subq1",
+            "question": "How does screen time before bed influence children's sleep quality?"
+          },
+          {
+            "id": "subq2",
+            "question": "What role do parental sleep habits play in children's sleep patterns?"
+          },
+          {
+            "id": "subq3",
+            "question": "How does physical activity during the day affect children's sleep duration?"
+          },
+          {
+            "id": "subq4",
+            "question": "What environmental factors contribute to sleep disturbances in children?"
+          }
+        ],
+        "search_queries": [
+          {
+            "query": "screen time AND children's sleep quality",
+            "subquestion_ids": [
+              "subq1"
+            ]
+          },
+          {
+            "query": "parental sleep habits AND children's sleep patterns",
+            "subquestion_ids": [
+              "subq2"
+            ]
+          },
+          {
+            "query": "physical activity AND children's sleep duration",
+            "subquestion_ids": [
+              "subq3"
+            ]
+          },
+          {
+            "query": "environmental factors AND sleep disturbances AND children",
+            "subquestion_ids": [
+              "subq4"
+            ]
+          }
+        ],
+        "reasoning": "These subquestions explore various dimensions of factors affecting children's sleep, including behavioral, familial, physical, and environmental influences."
+      },
+      "raw_checks": null,
+      "checks": {
+        "schema_valid": true,
+        "original_question_preserved": true,
+        "subquestions_unique_and_nonempty": true,
+        "initial_subquestion_count": true,
+        "existing_subquestions_preserved": null,
+        "queries_nonempty_and_distinct": true,
+        "queries_not_previously_executed": null,
+        "query_ids_unique_and_nonempty": true,
+        "only_allowed_target_ids": true,
+        "exactly_one_mapping_per_target": true
+      },
+      "metrics": {
+        "query_count": 4,
+        "duplicate_query_count": 0,
+        "repeated_previous_query_count": 0,
+        "target_count": 4,
+        "targets_covered": 4,
+        "target_coverage": 1.0
+      },
+      "id_normalisation_applied": null,
+      "case": "RUN3_broad",
+      "mode": "initial",
+      "source": "active_planner_return",
+      "request": {
+        "original_rq": "What factors affect children's sleep?",
+        "mode": "initial",
+        "targets": [],
+        "existing_subquestions": [],
+        "queries_already_run": []
+      },
+      "review_focus": [
+        "Create a coherent bounded decomposition without assuming a narrow outcome."
+      ],
+      "human_review": {
+        "reviewer": "",
+        "review_date": "",
+        "criteria": {
+          "rq_alignment": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Does the plan address the original question without adding unsupported assumptions?"
+          },
+          "subquestion_coverage": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Do the subquestions cover the important aspects at a useful level of detail?"
+          },
+          "subquestion_distinctness": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Are the subquestions complementary rather than redundant?"
+          },
+          "query_usefulness": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Are queries focused, scholarly and appropriate for the intended subquestions?"
+          }
+        },
+        "scale": "1=poor; 2=weak; 3=adequate; 4=good; 5=strong. Unreviewed scores remain null."
+      }
+    },
+    {
+      "status": "accepted",
+      "raw_plan": null,
+      "plan": {
+        "research_question": "How do bedtime routines and sleep habits affect sleep quality among children aged 6–12 years?",
+        "subquestions": [
+          {
+            "id": "subq1",
+            "question": "What specific bedtime routines are most commonly practiced among children aged 6–12?"
+          },
+          {
+            "id": "subq2",
+            "question": "How do different sleep habits influence sleep quality in children aged 6–12?"
+          },
+          {
+            "id": "subq3",
+            "question": "What role does parental involvement play in establishing bedtime routines for children?"
+          },
+          {
+            "id": "subq4",
+            "question": "Are there differences in sleep quality based on cultural practices related to bedtime?"
+          }
+        ],
+        "search_queries": [
+          {
+            "query": "cultural practices bedtime routines sleep quality children",
+            "subquestion_ids": [
+              "subq4"
+            ]
+          }
+        ],
+        "reasoning": "The new query focuses on cultural practices related to bedtime routines and their impact on sleep quality, addressing the specific subquestion about cultural differences."
+      },
+      "raw_checks": null,
+      "checks": {
+        "schema_valid": true,
+        "original_question_preserved": true,
+        "subquestions_unique_and_nonempty": true,
+        "initial_subquestion_count": null,
+        "existing_subquestions_preserved": true,
+        "queries_nonempty_and_distinct": true,
+        "queries_not_previously_executed": true,
+        "query_ids_unique_and_nonempty": true,
+        "only_allowed_target_ids": true,
+        "exactly_one_mapping_per_target": true
+      },
+      "metrics": {
+        "query_count": 1,
+        "duplicate_query_count": 0,
+        "repeated_previous_query_count": 0,
+        "target_count": 1,
+        "targets_covered": 1,
+        "target_coverage": 1.0
+      },
+      "id_normalisation_applied": null,
+      "case": "RUN3_requery",
+      "mode": "requery",
+      "source": "active_planner_return",
+      "request": {
+        "original_rq": "How do bedtime routines and sleep habits affect sleep quality among children aged 6–12 years?",
+        "mode": "requery",
+        "targets": [
+          "subq4"
+        ],
+        "existing_subquestions": [
+          {
+            "id": "subq1",
+            "question": "What specific bedtime routines are most commonly practiced among children aged 6–12?"
+          },
+          {
+            "id": "subq2",
+            "question": "How do different sleep habits influence sleep quality in children aged 6–12?"
+          },
+          {
+            "id": "subq3",
+            "question": "What role does parental involvement play in establishing bedtime routines for children?"
+          },
+          {
+            "id": "subq4",
+            "question": "Are there differences in sleep quality based on cultural practices related to bedtime?"
+          }
+        ],
+        "queries_already_run": [
+          {
+            "query": "cultural differences sleep quality children",
+            "subquestion_ids": [
+              "subq4"
+            ]
+          }
+        ]
+      },
+      "review_focus": [
+        "Preserve existing subquestions; seek alternative evidence for the selected bedtime subquestion."
+      ],
+      "human_review": {
+        "reviewer": "",
+        "review_date": "",
+        "criteria": {
+          "rq_alignment": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Does the plan address the original question without adding unsupported assumptions?"
+          },
+          "query_usefulness": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Are queries focused, scholarly and appropriate for the intended subquestions?"
+          },
+          "requery_novelty": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Do queries offer meaningful alternatives beyond cosmetic wording changes?"
+          }
+        },
+        "scale": "1=poor; 2=weak; 3=adequate; 4=good; 5=strong. Unreviewed scores remain null."
+      }
+    },
+    {
+      "status": "accepted",
+      "raw_plan": null,
+      "plan": {
+        "research_question": "How does the daily consumption of short-form algorithmic content correlate with sustained attention span and working memory performance among Generation Z adolescents?",
+        "subquestions": [
+          {
+            "id": "subq1",
+            "question": "What is the impact of short-form algorithmic content on attention span in adolescents?"
+          },
+          {
+            "id": "subq2",
+            "question": "How does working memory performance vary among adolescents consuming algorithmic content?"
+          },
+          {
+            "id": "subq3",
+            "question": "What are the psychological effects of algorithmic content consumption on Generation Z?"
+          },
+          {
+            "id": "subq4",
+            "question": "How does the frequency of short-form content consumption relate to cognitive development in adolescents?"
+          }
+        ],
+        "search_queries": [
+          {
+            "query": "impact of short-form algorithmic content on attention span adolescents",
+            "subquestion_ids": [
+              "subq1"
+            ]
+          },
+          {
+            "query": "working memory performance adolescents algorithmic content",
+            "subquestion_ids": [
+              "subq2"
+            ]
+          },
+          {
+            "query": "psychological effects of algorithmic content Generation Z",
+            "subquestion_ids": [
+              "subq3"
+            ]
+          },
+          {
+            "query": "frequency of short-form content consumption cognitive development adolescents",
+            "subquestion_ids": [
+              "subq4"
+            ]
+          }
+        ],
+        "reasoning": "These subquestions and queries aim to explore the various dimensions of how short-form algorithmic content affects attention span and working memory in Generation Z adolescents."
+      },
+      "raw_checks": null,
+      "checks": {
+        "schema_valid": true,
+        "original_question_preserved": true,
+        "subquestions_unique_and_nonempty": true,
+        "initial_subquestion_count": true,
+        "existing_subquestions_preserved": null,
+        "queries_nonempty_and_distinct": true,
+        "queries_not_previously_executed": null,
+        "query_ids_unique_and_nonempty": true,
+        "only_allowed_target_ids": true,
+        "exactly_one_mapping_per_target": true
+      },
+      "metrics": {
+        "query_count": 4,
+        "duplicate_query_count": 0,
+        "repeated_previous_query_count": 0,
+        "target_count": 4,
+        "targets_covered": 4,
+        "target_coverage": 1.0
+      },
+      "id_normalisation_applied": null,
+      "case": "RUN4_original",
+      "mode": "initial",
+      "source": "active_planner_return",
+      "request": {
+        "original_rq": "How does the daily consumption of short-form algorithmic content correlate with sustained attention span and working memory performance among Generation Z adolescents?",
+        "mode": "initial",
+        "targets": [],
+        "existing_subquestions": [],
+        "queries_already_run": []
+      },
+      "review_focus": [
+        "Evaluate original research-question decomposition and search-query alignment."
+      ],
+      "human_review": {
+        "reviewer": "",
+        "review_date": "",
+        "criteria": {
+          "rq_alignment": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Does the plan address the original question without adding unsupported assumptions?"
+          },
+          "subquestion_coverage": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Do the subquestions cover the important aspects at a useful level of detail?"
+          },
+          "subquestion_distinctness": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Are the subquestions complementary rather than redundant?"
+          },
+          "query_usefulness": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Are queries focused, scholarly and appropriate for the intended subquestions?"
+          }
+        },
+        "scale": "1=poor; 2=weak; 3=adequate; 4=good; 5=strong. Unreviewed scores remain null."
+      }
+    },
+    {
+      "status": "accepted",
+      "raw_plan": null,
+      "plan": {
+        "research_question": "How is daily TikTok use associated with sustained attention in adolescents aged 13–17?",
+        "subquestions": [
+          {
+            "id": "subq1",
+            "question": "What are the cognitive effects of social media use on adolescents?"
+          },
+          {
+            "id": "subq2",
+            "question": "How does screen time impact attention spans in young people?"
+          },
+          {
+            "id": "subq3",
+            "question": "What role does TikTok play in shaping social interactions among adolescents?"
+          },
+          {
+            "id": "subq4",
+            "question": "Are there differences in attention-related outcomes based on the type of content consumed on TikTok?"
+          }
+        ],
+        "search_queries": [
+          {
+            "query": "cognitive effects of social media use adolescents",
+            "subquestion_ids": [
+              "subq1"
+            ]
+          },
+          {
+            "query": "screen time attention span adolescents",
+            "subquestion_ids": [
+              "subq2"
+            ]
+          },
+          {
+            "query": "TikTok social interactions adolescents",
+            "subquestion_ids": [
+              "subq3"
+            ]
+          },
+          {
+            "query": "TikTok content type attention outcomes",
+            "subquestion_ids": [
+              "subq4"
+            ]
+          }
+        ],
+        "reasoning": "These subquestions and search queries aim to explore the relationship between TikTok use and sustained attention by examining cognitive effects, screen time impacts, social interactions, and content types."
+      },
+      "raw_checks": null,
+      "checks": {
+        "schema_valid": true,
+        "original_question_preserved": true,
+        "subquestions_unique_and_nonempty": true,
+        "initial_subquestion_count": true,
+        "existing_subquestions_preserved": null,
+        "queries_nonempty_and_distinct": true,
+        "queries_not_previously_executed": null,
+        "query_ids_unique_and_nonempty": true,
+        "only_allowed_target_ids": true,
+        "exactly_one_mapping_per_target": true
+      },
+      "metrics": {
+        "query_count": 4,
+        "duplicate_query_count": 0,
+        "repeated_previous_query_count": 0,
+        "target_count": 4,
+        "targets_covered": 4,
+        "target_coverage": 1.0
+      },
+      "id_normalisation_applied": null,
+      "case": "RUN4_narrow",
+      "mode": "initial",
+      "source": "active_planner_return",
+      "request": {
+        "original_rq": "How is daily TikTok use associated with sustained attention in adolescents aged 13–17?",
+        "mode": "initial",
+        "targets": [],
+        "existing_subquestions": [],
+        "queries_already_run": []
+      },
+      "review_focus": [
+        "Preserve the specified population, intervention and outcome; avoid expanding scope."
+      ],
+      "human_review": {
+        "reviewer": "",
+        "review_date": "",
+        "criteria": {
+          "rq_alignment": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Does the plan address the original question without adding unsupported assumptions?"
+          },
+          "subquestion_coverage": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Do the subquestions cover the important aspects at a useful level of detail?"
+          },
+          "subquestion_distinctness": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Are the subquestions complementary rather than redundant?"
+          },
+          "query_usefulness": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Are queries focused, scholarly and appropriate for the intended subquestions?"
+          }
+        },
+        "scale": "1=poor; 2=weak; 3=adequate; 4=good; 5=strong. Unreviewed scores remain null."
+      }
+    },
+    {
+      "status": "accepted",
+      "raw_plan": null,
+      "plan": {
+        "research_question": "How does social media affect adolescents' cognition?",
+        "subquestions": [
+          {
+            "id": "subq1",
+            "question": "What cognitive processes are influenced by social media use in adolescents?"
+          },
+          {
+            "id": "subq2",
+            "question": "How does social media impact attention span and memory in adolescents?"
+          },
+          {
+            "id": "subq3",
+            "question": "What role does social media play in shaping adolescents' critical thinking skills?"
+          },
+          {
+            "id": "subq4",
+            "question": "How does social media exposure affect the emotional and social cognition of adolescents?"
+          }
+        ],
+        "search_queries": [
+          {
+            "query": "cognitive processes influenced by social media adolescents",
+            "subquestion_ids": [
+              "subq1"
+            ]
+          },
+          {
+            "query": "social media attention span memory adolescents",
+            "subquestion_ids": [
+              "subq2"
+            ]
+          },
+          {
+            "query": "social media critical thinking skills adolescents",
+            "subquestion_ids": [
+              "subq3"
+            ]
+          },
+          {
+            "query": "social media emotional social cognition adolescents",
+            "subquestion_ids": [
+              "subq4"
+            ]
+          }
+        ],
+        "reasoning": "These subquestions and search queries aim to explore various dimensions of cognition affected by social media in adolescents, including cognitive processes, attention, critical thinking, and emotional/social cognition."
+      },
+      "raw_checks": null,
+      "checks": {
+        "schema_valid": true,
+        "original_question_preserved": true,
+        "subquestions_unique_and_nonempty": true,
+        "initial_subquestion_count": true,
+        "existing_subquestions_preserved": null,
+        "queries_nonempty_and_distinct": true,
+        "queries_not_previously_executed": null,
+        "query_ids_unique_and_nonempty": true,
+        "only_allowed_target_ids": true,
+        "exactly_one_mapping_per_target": true
+      },
+      "metrics": {
+        "query_count": 4,
+        "duplicate_query_count": 0,
+        "repeated_previous_query_count": 0,
+        "target_count": 4,
+        "targets_covered": 4,
+        "target_coverage": 1.0
+      },
+      "id_normalisation_applied": null,
+      "case": "RUN4_broad",
+      "mode": "initial",
+      "source": "active_planner_return",
+      "request": {
+        "original_rq": "How does social media affect adolescents' cognition?",
+        "mode": "initial",
+        "targets": [],
+        "existing_subquestions": [],
+        "queries_already_run": []
+      },
+      "review_focus": [
+        "Create a coherent bounded decomposition without assuming a narrow outcome."
+      ],
+      "human_review": {
+        "reviewer": "",
+        "review_date": "",
+        "criteria": {
+          "rq_alignment": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Does the plan address the original question without adding unsupported assumptions?"
+          },
+          "subquestion_coverage": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Do the subquestions cover the important aspects at a useful level of detail?"
+          },
+          "subquestion_distinctness": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Are the subquestions complementary rather than redundant?"
+          },
+          "query_usefulness": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Are queries focused, scholarly and appropriate for the intended subquestions?"
+          }
+        },
+        "scale": "1=poor; 2=weak; 3=adequate; 4=good; 5=strong. Unreviewed scores remain null."
+      }
+    },
+    {
+      "status": "accepted",
+      "raw_plan": null,
+      "plan": {
+        "research_question": "How does the daily consumption of short-form algorithmic content correlate with sustained attention span and working memory performance among Generation Z adolescents?",
+        "subquestions": [
+          {
+            "id": "SQ1",
+            "question": "What is the impact of short-form algorithmic content on the attention span of Generation Z adolescents?"
+          },
+          {
+            "id": "SQ2",
+            "question": "How does the frequency of short-form algorithmic content consumption relate to working memory performance in Generation Z adolescents?"
+          },
+          {
+            "id": "SQ3",
+            "question": "What psychological mechanisms mediate the relationship between short-form algorithmic content consumption and cognitive performance in Generation Z adolescents?"
+          },
+          {
+            "id": "SQ4",
+            "question": "Are there demographic factors that influence the relationship between short-form algorithmic content consumption and cognitive outcomes in Generation Z adolescents?"
+          }
+        ],
+        "search_queries": [
+          {
+            "query": "effects of algorithmic content on attention span in Gen Z adolescents",
+            "subquestion_ids": [
+              "SQ1"
+            ]
+          },
+          {
+            "query": "relationship between short-form content frequency and working memory in Generation Z",
+            "subquestion_ids": [
+              "SQ2"
+            ]
+          },
+          {
+            "query": "cognitive performance mediators in adolescents consuming short-form content",
+            "subquestion_ids": [
+              "SQ3"
+            ]
+          },
+          {
+            "query": "demographic influences on cognitive effects of short-form content in Generation Z",
+            "subquestion_ids": [
+              "SQ4"
+            ]
+          }
+        ],
+        "reasoning": "The new queries aim to explore alternative phrasing and related concepts to gather a broader range of literature on the specified subquestions."
+      },
+      "raw_checks": null,
+      "checks": {
+        "schema_valid": true,
+        "original_question_preserved": true,
+        "subquestions_unique_and_nonempty": true,
+        "initial_subquestion_count": null,
+        "existing_subquestions_preserved": true,
+        "queries_nonempty_and_distinct": true,
+        "queries_not_previously_executed": true,
+        "query_ids_unique_and_nonempty": true,
+        "only_allowed_target_ids": true,
+        "exactly_one_mapping_per_target": true
+      },
+      "metrics": {
+        "query_count": 4,
+        "duplicate_query_count": 0,
+        "repeated_previous_query_count": 0,
+        "target_count": 4,
+        "targets_covered": 4,
+        "target_coverage": 1.0
+      },
+      "id_normalisation_applied": null,
+      "case": "RUN4_requery",
+      "mode": "requery",
+      "source": "active_planner_return",
+      "request": {
+        "original_rq": "How does the daily consumption of short-form algorithmic content correlate with sustained attention span and working memory performance among Generation Z adolescents?",
+        "mode": "requery",
+        "targets": [
+          "SQ1",
+          "SQ2",
+          "SQ3",
+          "SQ4"
+        ],
+        "existing_subquestions": [
+          {
+            "id": "SQ1",
+            "question": "What is the impact of short-form algorithmic content on the attention span of Generation Z adolescents?"
+          },
+          {
+            "id": "SQ2",
+            "question": "How does the frequency of short-form algorithmic content consumption relate to working memory performance in Generation Z adolescents?"
+          },
+          {
+            "id": "SQ3",
+            "question": "What psychological mechanisms mediate the relationship between short-form algorithmic content consumption and cognitive performance in Generation Z adolescents?"
+          },
+          {
+            "id": "SQ4",
+            "question": "Are there demographic factors that influence the relationship between short-form algorithmic content consumption and cognitive outcomes in Generation Z adolescents?"
+          }
+        ],
+        "queries_already_run": [
+          {
+            "query": "impact of short-form algorithmic content on attention span in Generation Z adolescents",
+            "subquestion_ids": [
+              "SQ1"
+            ]
+          },
+          {
+            "query": "frequency of short-form content consumption and working memory performance in Generation Z",
+            "subquestion_ids": [
+              "SQ2"
+            ]
+          },
+          {
+            "query": "psychological mechanisms of short-form content consumption and cognitive performance",
+            "subquestion_ids": [
+              "SQ3"
+            ]
+          },
+          {
+            "query": "demographic factors influencing cognitive outcomes from short-form content in Generation Z",
+            "subquestion_ids": [
+              "SQ4"
+            ]
+          }
+        ]
+      },
+      "review_focus": [
+        "Preserve all original subquestions; avoid repeating prior searches; cover every target."
+      ],
+      "human_review": {
+        "reviewer": "",
+        "review_date": "",
+        "criteria": {
+          "rq_alignment": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Does the plan address the original question without adding unsupported assumptions?"
+          },
+          "query_usefulness": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Are queries focused, scholarly and appropriate for the intended subquestions?"
+          },
+          "requery_novelty": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Do queries offer meaningful alternatives beyond cosmetic wording changes?"
+          }
+        },
+        "scale": "1=poor; 2=weak; 3=adequate; 4=good; 5=strong. Unreviewed scores remain null."
+      }
+    }
+  ]
+}

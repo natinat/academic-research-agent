@@ -1,0 +1,167 @@
+{
+  "description": "Synthetic extracted evidence for the current semantic Assessment Judge. Labels are evaluation hypotheses, not ground truth. No controller actions are predicted.",
+  "cases": [
+    {
+      "name": "coverage_with_evidence_gaps",
+      "research_question": "How do agents affect academic retrieval accuracy?",
+      "subquestions": [
+        {
+          "id": "subq1",
+          "question": "What evidence compares agent-assisted and conventional retrieval accuracy?"
+        }
+      ],
+      "publications": [
+        {
+          "publication_id": "P1",
+          "title": "Synthetic study 1",
+          "relevance_score": 4,
+          "key_findings": [
+            "A small uncontrolled study reports faster retrieval."
+          ],
+          "gaps_by_subquestion": {
+            "subq1": [
+              "Limited comparative evidence from small studies."
+            ]
+          }
+        },
+        {
+          "publication_id": "P2",
+          "title": "Synthetic study 2",
+          "relevance_score": 4,
+          "key_findings": [
+            "A second pilot reports improved retrieval without measuring accuracy."
+          ],
+          "gaps_by_subquestion": {
+            "subq1": [
+              "Limited comparative evidence from small studies."
+            ]
+          }
+        }
+      ],
+      "publication_mappings": {
+        "subq1": [
+          "P1",
+          "P2"
+        ]
+      },
+      "execution_status": "evaluation_scenario",
+      "expected_evidence_sufficient": false
+    },
+    {
+      "name": "no_evidence",
+      "research_question": "How do agents affect academic retrieval accuracy?",
+      "subquestions": [
+        {
+          "id": "subq1",
+          "question": "What evidence compares agent-assisted and conventional retrieval accuracy?"
+        }
+      ],
+      "publications": [],
+      "publication_mappings": {
+        "subq1": []
+      },
+      "execution_status": "evaluation_scenario",
+      "expected_evidence_sufficient": false
+    },
+    {
+      "name": "conflicting_evidence",
+      "research_question": "How do agents affect academic retrieval accuracy?",
+      "subquestions": [
+        {
+          "id": "subq1",
+          "question": "What evidence compares agent-assisted and conventional retrieval accuracy?"
+        }
+      ],
+      "publications": [
+        {
+          "publication_id": "P1",
+          "title": "Synthetic study 1",
+          "relevance_score": 4,
+          "key_findings": [
+            "Agent assistance improved retrieval accuracy in one small study."
+          ],
+          "gaps_by_subquestion": {
+            "subq1": [
+              "Limited comparative evidence from small studies."
+            ]
+          }
+        },
+        {
+          "publication_id": "P2",
+          "title": "Synthetic study 2",
+          "relevance_score": 4,
+          "key_findings": [
+            "Agent assistance reduced retrieval accuracy in a second small study."
+          ],
+          "gaps_by_subquestion": {
+            "subq1": [
+              "Limited comparative evidence from small studies."
+            ]
+          }
+        }
+      ],
+      "publication_mappings": {
+        "subq1": [
+          "P1",
+          "P2"
+        ]
+      },
+      "execution_status": "evaluation_scenario",
+      "expected_evidence_sufficient": false
+    },
+    {
+      "name": "complementary_comparative_evidence",
+      "research_question": "Does agent assistance improve retrieval accuracy in the evaluated academic search benchmarks?",
+      "subquestions": [
+        {
+          "id": "subq1",
+          "question": "How does accuracy compare with conventional retrieval in these benchmarks?"
+        }
+      ],
+      "publications": [
+        {
+          "publication_id": "P1",
+          "title": "Synthetic controlled comparison 1",
+          "relevance_score": 4,
+          "key_findings": [
+            "A controlled scholarly retrieval benchmark found higher precision and recall with agent assistance than the same conventional baseline."
+          ],
+          "gaps_by_subquestion": {
+            "subq1": []
+          }
+        },
+        {
+          "publication_id": "P2",
+          "title": "Synthetic controlled comparison 2",
+          "relevance_score": 4,
+          "key_findings": [
+            "An independent controlled replication found the same precision and recall improvements in a second academic domain."
+          ],
+          "gaps_by_subquestion": {
+            "subq1": []
+          }
+        },
+        {
+          "publication_id": "P3",
+          "title": "Synthetic controlled comparison 3",
+          "relevance_score": 4,
+          "key_findings": [
+            "A third benchmark replicated the accuracy improvements with a held-out query set and reported uncertainty intervals excluding no improvement."
+          ],
+          "gaps_by_subquestion": {
+            "subq1": []
+          }
+        }
+      ],
+      "publication_mappings": {
+        "subq1": [
+          "P1",
+          "P2",
+          "P3"
+        ]
+      },
+      "execution_status": "evaluation_scenario",
+      "expected_evidence_sufficient": true
+    }
+  ]
+}

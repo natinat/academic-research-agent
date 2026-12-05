@@ -1,0 +1,152 @@
+{
+  "description": "Editable planner evaluation input template. Requests are sent to the planner; review_focus is local human-review guidance. No gold-standard plans or human quality labels are supplied.",
+  "cases": [
+    {
+      "name": "initial_literature",
+      "request": {
+        "original_rq": "How can intelligent agents improve academic literature exploration?",
+        "mode": "initial"
+      },
+      "review_focus": [
+        "Cover relevant research tasks without assuming a particular agent architecture.",
+        "Separate complementary aspects and use scholarly search terminology."
+      ]
+    },
+    {
+      "name": "initial_child_sleep",
+      "request": {
+        "original_rq": "What influences sleeping habits in children aged 1–3?",
+        "mode": "initial"
+      },
+      "review_focus": [
+        "Keep the specified age group central.",
+        "Distinguish influences and outcomes without asserting causal conclusions."
+      ]
+    },
+    {
+      "name": "initial_financial_fraud",
+      "request": {
+        "original_rq": "How have fraud detection approaches in finance evolved from rule-based systems to machine learning?",
+        "mode": "initial"
+      },
+      "review_focus": [
+        "Cover conventional and machine learning approaches and meaningful comparison criteria.",
+        "Do not assume that more complex approaches are always superior."
+      ]
+    },
+    {
+      "name": "requery_one_target",
+      "request": {
+        "original_rq": "How can intelligent agents improve academic literature exploration?",
+        "mode": "requery",
+        "targets": [
+          "subq2"
+        ],
+        "existing_subquestions": [
+          {
+            "id": "subq1",
+            "question": "How do agents retrieve scholarly publications?"
+          },
+          {
+            "id": "subq2",
+            "question": "How do agents screen publications for relevance?"
+          },
+          {
+            "id": "subq3",
+            "question": "How do agents help assess collected evidence?"
+          }
+        ],
+        "queries_already_run": [
+          {
+            "query": "agent academic abstract screening",
+            "subquestion_ids": [
+              "subq2"
+            ]
+          }
+        ]
+      },
+      "review_focus": [
+        "Keep all subquestions unchanged.",
+        "Explore a useful alternative to the previous screening query."
+      ]
+    },
+    {
+      "name": "requery_multiple_targets",
+      "request": {
+        "original_rq": "How can intelligent agents improve academic literature exploration?",
+        "mode": "requery",
+        "targets": [
+          "subq1",
+          "subq3"
+        ],
+        "existing_subquestions": [
+          {
+            "id": "subq1",
+            "question": "How do agents retrieve scholarly publications?"
+          },
+          {
+            "id": "subq2",
+            "question": "How do agents screen publications for relevance?"
+          },
+          {
+            "id": "subq3",
+            "question": "How do agents help assess collected evidence?"
+          }
+        ],
+        "queries_already_run": [
+          {
+            "query": "agents scholarly retrieval evidence evaluation",
+            "subquestion_ids": [
+              "subq1",
+              "subq3"
+            ]
+          }
+        ]
+      },
+      "review_focus": [
+        "Address only the two targeted aspects; a shared query is allowed when appropriate.",
+        "Avoid cosmetic variants of the prior query."
+      ]
+    },
+    {
+      "name": "requery_all_targets",
+      "request": {
+        "original_rq": "How can intelligent agents improve academic literature exploration?",
+        "mode": "requery",
+        "targets": [
+          "subq1",
+          "subq2",
+          "subq3"
+        ],
+        "existing_subquestions": [
+          {
+            "id": "subq1",
+            "question": "How do agents retrieve scholarly publications?"
+          },
+          {
+            "id": "subq2",
+            "question": "How do agents screen publications for relevance?"
+          },
+          {
+            "id": "subq3",
+            "question": "How do agents help assess collected evidence?"
+          }
+        ],
+        "queries_already_run": [
+          {
+            "query": "intelligent agents literature exploration",
+            "subquestion_ids": [
+              "subq1",
+              "subq2",
+              "subq3"
+            ]
+          }
+        ]
+      },
+      "review_focus": [
+        "Use meaningful alternatives without changing the research question or subquestions.",
+        "Prefer useful differentiation over repeatedly broad terminology."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "id": "subq1",
+    "question": "What impact does remote working have on employee productivity?"
+  },
+  {
+    "id": "subq2",
+    "question": "How does remote working affect employee mental health and wellbeing?"
+  },
+  {
+    "id": "subq3",
+    "question": "What organisational and individual factors influence the effectiveness of remote working?"
+  },
+  {
+    "id": "subq4",
+    "question": "How do hybrid working arrangements compare with fully remote working in terms of productivity and wellbeing?"
+  }
+]
