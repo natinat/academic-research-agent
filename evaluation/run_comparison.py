@@ -7,17 +7,22 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
+from agent.api_usage import UsageLimits
 from agent.baseline import BaselineConfig, implementation_version, run_baseline
+from agent.controller import resolve_run_configuration
 from agent.fixed_search import prepare_queries
 from agent.input_parser import ResearchInput
 from agent.baseline_report import save_adaptive_human_review
+from agent.report_write import write_report
+from agent.shared_state import CollectionSettings, DEFAULT_OPENALEX_PAGE_SIZE, RunConfiguration
 
 
-def run_adaptive(arguments):
-    # Defer imports that construct judge SDK clients until a run is requested.
+def run_adaptive(arguments, *, configuration: RunConfiguration | None = None):
     from agent.main import main
 
-    return main(arguments)
+    if configuration is None:
+        return main(arguments)
+    return main(arguments, configuration=configuration)
 
 
 def build_parser():
@@ -28,14 +33,15 @@ def build_parser():
     parser.add_argument('--min-citations', type=int, default=0)
     parser.add_argument('--year-from', type=int)
     parser.add_argument('--year-to', type=int)
-    parser.add_argument('--max-api-calls', type=int, default=20, help='Allowance per workflow.')
-    parser.add_argument('--max-tokens', type=int, default=15000, help='Allowance per workflow.')
-    parser.add_argument('--max-results-per-query', type=int, default=3)
-    parser.add_argument('--max-iterations', type=int, default=1, help='Adaptive only.')
+    parser.add_argument('--max-api-calls', type=int, default=UsageLimits.max_api_calls, help='Allowance per workflow.')
+    parser.add_argument('--max-tokens', type=int, default=UsageLimits.max_tokens, help='Allowance per workflow.')
+    parser.add_argument('--openalex-page-size', '--max-results-per-query', type=int, default=DEFAULT_OPENALEX_PAGE_SIZE)
+    parser.add_argument('--max-iterations', type=int, default=UsageLimits.max_iterations, help='Adaptive only.')
     parser.add_argument('--query', action='append', help='Repeat for predefined baseline queries.')
-    parser.add_argument('--max-queries', type=int, default=4, help='Baseline only.')
-    parser.add_argument('--max-selected', type=int, default=8, help='Baseline only.')
-    parser.add_argument('--max-output-tokens', type=int, default=2000, help='Baseline synthesis only.')
+    parser.add_argument('--max-queries', type=int, default=BaselineConfig.model_fields['max_queries'].default, help='Baseline only.')
+    parser.add_argument('--max-selected', type=int, default=BaselineConfig.model_fields['max_selected'].default, help='Baseline only.')
+    parser.add_argument('--max-output-tokens', type=int, default=BaselineConfig.model_fields['max_output_tokens'].default,
+                        help='Baseline synthesis only.')
     return parser
 
 
@@ -52,11 +58,19 @@ def _adaptive_outputs(directory):
     state = payload.get('state', payload)
     result = {'status': state.get('execution', {}).get('status', 'unknown'),
               'execution': state.get('execution', {}), 'state_path': str(state_path)}
+    assessment = state.get('assessment_results') or {}
+    if 'status' in assessment:
+        result['assessment_status'] = assessment['status']
+        if assessment.get('model'):
+            result['assessment_model'] = assessment['model']
     if payload.get('failure'):
         result['failure'] = payload['failure']
     if state.get('draft_report'):
-        report_path = directory / 'report.txt'
-        report_path.write_text(state['draft_report'], encoding='utf-8')
+        report_path = directory / 'report.md'
+        if 'status' in assessment:
+            write_report(state, report_path, publication_data_path=state_path)
+        else:
+            report_path.write_text(state['draft_report'], encoding='utf-8')
         result['report_path'] = str(report_path)
     review_path = directory / 'human_review.csv'
     if not review_path.exists():
@@ -72,15 +86,21 @@ def main(argv=None):
         request = ResearchInput(research_question=args.question.strip(),
                                 min_citations=args.min_citations,
                                 year_from=args.year_from, year_to=args.year_to)
+        filters = request.model_dump(exclude={'research_question'})
+        budget = UsageLimits(max_iterations=args.max_iterations, max_api_calls=args.max_api_calls, max_tokens=args.max_tokens)
+        adaptive_config = resolve_run_configuration(
+            budget, CollectionSettings(), openalex_page_size=args.openalex_page_size, **filters,
+        )
+        shared_limits = {
+            'max_api_calls': adaptive_config.usage_limits.max_api_calls,
+            'max_tokens': adaptive_config.usage_limits.max_tokens,
+            'openalex_page_size': adaptive_config.retrieval_settings.openalex_page_size,
+        }
         config = BaselineConfig(
-            **request.model_dump(exclude={'research_question'}),
-            max_api_calls=args.max_api_calls, max_tokens=args.max_tokens,
-            max_results_per_query=args.max_results_per_query,
+            **filters, **shared_limits,
             max_queries=args.max_queries, max_selected=args.max_selected,
             max_output_tokens=args.max_output_tokens)
         queries = prepare_queries(request.research_question, args.query, config.max_queries)
-        if args.max_iterations < 1:
-            raise ValueError('--max-iterations must be at least 1')
     except ValueError as error:
         parser.error(str(error))
 
@@ -91,23 +111,21 @@ def main(argv=None):
         parser.error('Output directory already exists; choose a new comparison directory.')
     manifest_path = destination / 'comparison.json'
     adaptive_dir, baseline_dir = destination / 'adaptive', destination / 'baseline'
-    shared = {**request.model_dump(), 'max_api_calls': args.max_api_calls,
-              'max_tokens': args.max_tokens, 'max_results_per_query': args.max_results_per_query}
+    shared = {**request.model_dump(), **shared_limits}
+    max_iterations = adaptive_config.usage_limits.max_iterations
     manifest = {
         'schema_version': 1, 'started_at': datetime.now(timezone.utc).isoformat(),
         'implementation_version': implementation_version(), 'shared_inputs': shared,
-        'adaptive_settings': {'max_iterations': args.max_iterations, 'structured_input': True},
+        'adaptive_settings': {
+            'max_iterations': max_iterations, 'structured_input': True, **adaptive_config.model_dump(mode='json'),
+        },
         'baseline_settings': {**config.model_dump(), 'queries': queries},
         'comparison_scope': 'Complete workflows; evidence selection and synthesis differ.',
         'runs': {'adaptive': {'status': 'pending'}, 'baseline': {'status': 'pending'}},
     }
     _write_json(manifest_path, manifest)
     adaptive_args = ['--structured-input', '--question', request.research_question,
-                     '--reports-dir', str(adaptive_dir), '--max-iterations', str(args.max_iterations)]
-    for name in ('min_citations', 'year_from', 'year_to', 'max_api_calls',
-                 'max_tokens', 'max_results_per_query'):
-        if shared[name] is not None:
-            adaptive_args.extend(['--' + name.replace('_', '-'), str(shared[name])])
+                     '--reports-dir', str(adaptive_dir)]
 
     interrupted = False
     try:
@@ -117,8 +135,15 @@ def main(argv=None):
             _write_json(manifest_path, manifest)
             try:
                 if system == 'adaptive':
-                    record['exit_code'] = run_adaptive(adaptive_args)
+                    record['exit_code'] = run_adaptive(adaptive_args, configuration=adaptive_config)
                     record.update(_adaptive_outputs(adaptive_dir))
+                    if record['exit_code'] == 130:
+                        record['status'] = 'interrupted'
+                        manifest['runs']['baseline'] = {
+                            'status': 'skipped', 'reason': 'Comparison interrupted during adaptive run',
+                        }
+                        interrupted = True
+                        break
                     if record['status'] == 'running':
                         raise ValueError('Adaptive run produced no saved state')
                 else:

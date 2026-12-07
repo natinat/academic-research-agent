@@ -1,0 +1,1001 @@
+question_id,research_question,original_subject_label,academic_domain,query_intent,source_row_id,dataset_split
+OSQ-00045,why it is important  that the alignment of magnetic field with NV center's defect axis?,physics,Natural sciences,Literature Understanding,45,training
+OSQ-00133,Has anyone explored papers that try to decompose steering vectors into SAE features?,computer science,Computer science and engineering,Paper Finding,133,training
+OSQ-00145,Can acceleration be used to measure agility?,sports science,Medicine and health,Literature Understanding,145,training
+OSQ-00156,What types of underwater robots require high-performance heat sinks with extremely high heat transfer capabilities?,robotics,Computer science and engineering,Literature Understanding,156,training
+OSQ-00169,Which paper derives the sensitivity of the resistance distance between a source and target from the local resistance or conductivity for an electrical network?,engineering,Computer science and engineering,Paper Finding,169,training
+OSQ-00216,Is it true the every continuous infinite powerset contains all other continous infinite sets of a lower order?,math,Other disciplines,Literature Understanding,216,training
+OSQ-00316,How to improve the glass transition temperature and mechanical properties of polyimide?,engineering,Computer science and engineering,Literature Understanding,316,training
+OSQ-00390,"What happens on the cells when defined reprogramming factors, Oct4, Sox2, Klf4 and c-Myc, are introduced to express in gastric cancer cells?",biology,Natural sciences,Literature Understanding,390,training
+OSQ-00446,can you suggest 10 papers which discusses the use of AI in content moderation and its implications for freedom of expression?,computer science,Computer science and engineering,Paper Finding,446,training
+OSQ-00461,What is the energetic cost or physiological demand associated with using prosthetics during sports participation in Paralympic athletes?,sports science,Medicine and health,Literature Understanding,461,training
+OSQ-00482,Were Kazakh people allowed to leave during Holodomor?,social sciences,Psychology and social sciences,Literature Understanding,482,training
+OSQ-00585,What factors allowed LNPs to be utilized quickly as COVID-19 vaccine compared to other drug modalities?,medicine,Medicine and health,Literature Understanding,585,training
+OSQ-00602,how is our gut affected by the ingestion of selenium biofortified crops?,nutrition science,Medicine and health,Literature Understanding,602,training
+OSQ-00634,does carbohydrate mouth rinse improve high intensity interval training performance?,sports science,Medicine and health,Literature Understanding,634,training
+OSQ-00647,"How can technology help reduce social isolation and loneliness among the elderly, and what are the potential implications of addressing these significant social issues?",gerontology,Medicine and health,Literature Understanding,647,training
+OSQ-00712,What is the relationship between power and false discovery rate?,math,Other disciplines,Literature Understanding,712,training
+OSQ-00718,What are the key factors that influence research productivity among early-career researchers?,research methodology,Other disciplines,Literature Understanding,718,training
+OSQ-00749,Where is plane (110) in the HCP unit crystal structure?,engineering,Computer science and engineering,Literature Understanding,749,training
+OSQ-00756,Can you suggest papers that show how to compute p-values in Mixture Models?,math,Other disciplines,Paper Finding,756,training
+OSQ-00793,What challenges exist in detecting and preventing attacks that leverage zero-day vulnerabilities in health internet of things?,computer science,Computer science and engineering,Literature Understanding,793,training
+OSQ-00906,Are there any studies or papers on the implementation of CLIL or EMI in Higher Education IN PORTUGAL?,education,Education and humanities,Paper Finding,906,training
+OSQ-00921,"How to vertically self-assemble gold nanorods with CTAB as ligands, major diameter of 80 nm and minor diameter of 8 nm on a glass substrate?",engineering,Computer science and engineering,Literature Understanding,921,training
+OSQ-01014,How to involve parents in secondary schools according Joyce Epstein theory?,education,Education and humanities,Literature Understanding,1014,training
+OSQ-01049,How can the information about the local chemical environment and intermolecular interactions encoded in SMILES strings be effectively transformed into features that machine learning models can understand to improve the accuracy of predicting absorption frequency bands?,chemistry,Natural sciences,Literature Understanding,1049,training
+OSQ-01073,What is the seventh smallest prime number?,math,Other disciplines,Literature Understanding,1073,training
+OSQ-01077,What works use video diffusion models in robotics?,robotics,Computer science and engineering,Paper Finding,1077,training
+OSQ-01283,Does zinc silicate really promote nerve regeneration?,medicine,Medicine and health,Literature Understanding,1283,training
+OSQ-01473,what dietary patterns in children are associated with increased risk of cognitive decline in adulthood?,nutrition,Medicine and health,Literature Understanding,1473,training
+OSQ-01562,Can you explain hempseed's impact on insulin sensitivity and glucose metabolism?,nutrition,Medicine and health,Literature Understanding,1562,training
+OSQ-01581,Are there any papers out there that try to use one model's keys and values and inject them into anothers attention network?,computer science,Computer science and engineering,Paper Finding,1581,training
+OSQ-01623,Can you suggest 3 papers on Client relationship Management  and Causal Inference ?,business,Economics and business,Paper Finding,1623,training
+OSQ-01677,How to evaluate a how much single data contribute to training of deep learning model efifciently?,computer science,Computer science and engineering,Literature Understanding,1677,training
+OSQ-01687,How many treatments should a physiotherapy patient need?,medicine,Medicine and health,Literature Understanding,1687,training
+OSQ-01701,what scientific literature explores the role of Area LIP in the rhesus monkey in covert attention vs. saccade intention?,neuroscience,Natural sciences,Paper Finding,1701,training
+OSQ-01712,What is the duration of treatment after undergoing Motivational Enhancement Therapy and Cognitive Behavioral Therapy for an adolescent diagnosed with Major Depressive Disorder?,psychology,Psychology and social sciences,Literature Understanding,1712,training
+OSQ-01780,Why do chefs need to be professional?,business,Economics and business,Literature Understanding,1780,training
+OSQ-01859,Can you help me write the introduction with a reference to the effect of folic acid on growth performance and liver index in rats?,nutrition science,Medicine and health,Literature Understanding,1859,training
+OSQ-01899,Is the influence of confirmation bias more pronounced when sharing Disinformation than when sharing normal information?,psychology,Psychology and social sciences,Literature Understanding,1899,training
+OSQ-01900,can we relate luhmann`s system theory with complexity theory?,social sciences,Psychology and social sciences,Literature Understanding,1900,training
+OSQ-02006,Can you provide me with 8-10 articles published within the past 4 years that investigate relations between social determinants of health and kidney functioning?,medicine,Medicine and health,Paper Finding,2006,training
+OSQ-02015,Does user involvement help in project management and product development?,business,Economics and business,Literature Understanding,2015,training
+OSQ-02028,What is the difference between method and framework?,research methodology,Other disciplines,Literature Understanding,2028,training
+OSQ-02034,can you produce a map of the philanthropic ecosystem of science?,science policy,Other disciplines,Literature Understanding,2034,training
+OSQ-02035,What are the latest research on international capital flows?,finance,Economics and business,Literature Understanding,2035,training
+OSQ-02055,What research has been done on why it is important to ask caregivers of children involved in or entitled to child protection on their perspectives (of child protection services)?,social sciences,Psychology and social sciences,Literature Understanding,2055,training
+OSQ-02086,how does the usage of ontologies in an AI app limit the types of reasoning it can do?,computer science,Computer science and engineering,Literature Understanding,2086,training
+OSQ-02162,What kind of professional development works with veteran teachers?,education,Education and humanities,Literature Understanding,2162,training
+OSQ-02165,How can visualizations support better communication and collaborations?,social sciences,Psychology and social sciences,Literature Understanding,2165,training
+OSQ-02168,Can you give examples of two stage regressions?,math,Other disciplines,Literature Understanding,2168,training
+OSQ-02181,What types of data are kriging usually used for?,math,Other disciplines,Literature Understanding,2181,training
+OSQ-02254,Have the causes of the declining birthrate been identified?,social sciences,Psychology and social sciences,Literature Understanding,2254,training
+OSQ-02295,Does vitamin D supplementation improve physical function in generally healthy adults?,nutrition science,Medicine and health,Literature Understanding,2295,training
+OSQ-02427,How percieved value of ai can lead to tASK PERFORMANCE EFFICIENCY?,business,Economics and business,Literature Understanding,2427,training
+OSQ-02443,How to detect fatigue in recreational runners?,sports science,Medicine and health,Literature Understanding,2443,training
+OSQ-02504,Is there research on student test retakes?,education,Education and humanities,Paper Finding,2504,training
+OSQ-02588,How does wind direction affect cooling efficiency and dust accumulation on solar arrays?,engineering,Computer science and engineering,Literature Understanding,2588,training
+OSQ-02863,can virtual reality be used in the treatment of dementia?,medicine,Medicine and health,Literature Understanding,2863,training
+OSQ-02872,Can you provide some publications about the role of microRNAs in Alzheimer's disease through analyzing the microRNA knockout mice?,neuroscience,Natural sciences,Paper Finding,2872,training
+OSQ-03067,what prior human studies have been done to determine the health benefits of grape juice?,nutrition science,Medicine and health,Literature Understanding,3067,training
+OSQ-03220,"what is the average temperature difference change in Ontario, Canada over the past 100 years?",environmental science,Natural sciences,Literature Understanding,3220,training
+OSQ-03269,Has anyone tried to predict future demand or purchasing behavior for consumer products from data of disposals?,marketing,Economics and business,Literature Understanding,3269,training
+OSQ-03390,Can you have a reaction-diffusion model with logistic growth and a phase change without knowing the carrying capacity beforehand?,math,Other disciplines,Literature Understanding,3390,training
+OSQ-03410,"What are the most advanced methods or models for medical image registration, specifically for registering HE (Hematoxylin and Eosin) stained images to IHC (Immunohistochemistry) images?",computer science,Computer science and engineering,Literature Understanding,3410,training
+OSQ-03580,How many electric cars are expected to be manufactured in 2030 and 2040?,finance,Economics and business,Literature Understanding,3580,training
+OSQ-03654,What is the benefit of smaller semiconductor process nodes?,engineering,Computer science and engineering,Literature Understanding,3654,training
+OSQ-03697,How many subgenes does fish tcf3 have and what are the differences in their functions?,biology,Natural sciences,Literature Understanding,3697,training
+OSQ-03728,Are there any papers showing that C57BL/6J mice were subjected to a procedure to induce hypertension and their blood pressure actually increased?,medicine,Medicine and health,Paper Finding,3728,training
+OSQ-03775,Has anyone tried to develop a consulting product for implementing carbon footprint tracking tools and CO2 reduction strategies using cloud technologies?,environmental science,Natural sciences,Literature Understanding,3775,training
+OSQ-03965,What values of skewness and kurtosis reflect a normal distribution?,math,Other disciplines,Literature Understanding,3965,training
+OSQ-04081,Could you suggest me some papers on digital twin in the field of Earth Science?,earth sciences,Natural sciences,Paper Finding,4081,training
+OSQ-04140,What evidence is there that beta oscillations cause the motor symptoms seen in Parkinon's disease?,neuroscience,Natural sciences,Literature Understanding,4140,training
+OSQ-04191,how to analyze where to insert pipeline in fpga design?,engineering,Computer science and engineering,Literature Understanding,4191,training
+OSQ-04215,Have hydrogen hydrogen bonds been observed in atomic force microscopy?,chemistry,Natural sciences,Literature Understanding,4215,training
+OSQ-04255,Why have conceptual knowledge or background knowledge help reading comprehension?,psychology,Psychology and social sciences,Literature Understanding,4255,training
+OSQ-04258,How does remote work behavior changed after the pandemic?,business,Economics and business,Literature Understanding,4258,training
+OSQ-04337,"Do Maslow's Hierarchy of Needs, Herzberg's Motivation-Hygiene theory, McGregor's Theory X &Y, Vroom's Performance Expectation Theory, Skinner's Behavior Modification/Reinforcement Theory, and Mayo's Hawthorne Effect theory emphasize the importance of intrinsic motivation ?",psychology,Psychology and social sciences,Literature Understanding,4337,training
+OSQ-04373,How to efficiently reduce the number of tokens in Vision Transformers while preserving or even improving their performance by addressing the semantic limitations of patch-based tokenization?,computer science,Computer science and engineering,Literature Understanding,4373,training
+OSQ-04441,Can you recommend 3 new advances in the study of orbital pseudotumours?,medicine,Medicine and health,Literature Understanding,4441,training
+OSQ-04455,How doea self efficact affect maths achievement in teenagers?,psychology,Psychology and social sciences,Literature Understanding,4455,training
+OSQ-04467,what is the effect of gender on second language acquisition?,applied linguistics,Education and humanities,Literature Understanding,4467,training
+OSQ-04490,how do you interpret the alpha of MK test?,math,Other disciplines,Literature Understanding,4490,training
+OSQ-04518,How to design metasurface for antenna design?,engineering,Computer science and engineering,Literature Understanding,4518,training
+OSQ-04646,Why the wavelength tunability in single photon emitters is important?,physics,Natural sciences,Literature Understanding,4646,training
+OSQ-04673,"Does drinking coffee, tea or chocolate reduce vitamin B1 levels?",nutrition science,Medicine and health,Literature Understanding,4673,training
+OSQ-04710,"Have authors done something on Federated learning and D2D Communication, being used to solve the centralised nature of Near RT RIC?",computer science,Computer science and engineering,Paper Finding,4710,training
+OSQ-04723,Who originated Social Cognitive Theory and how was it originally defined?,psychology,Psychology and social sciences,Literature Understanding,4723,training
+OSQ-04728,"Which should I use first, a toothbrush or dental floss?",medicine,Medicine and health,Literature Understanding,4728,training
+OSQ-04794,"Is there a version of Grubb's test that is multivariate, e.g., identifying outlying responses on a set of test items?",math,Other disciplines,Literature Understanding,4794,training
+OSQ-04936,How can I work on event data using SSM?,math,Other disciplines,Literature Understanding,4936,training
+OSQ-05072,has there been any papers in trying to understand the reason between users' feedbacks in LLM alignment or RLHF?,computer science,Computer science and engineering,Paper Finding,5072,training
+OSQ-05074,How to get rigorous lower eigenvalue bounds by  numerical schemes for general domain?,math,Other disciplines,Literature Understanding,5074,training
+OSQ-05087,"How does consent for smartwatch heart rate monitoring differ from consent for sharing that data with researchers, especially for elderly individuals who need to provide separate consent?",bioethics,Other disciplines,Literature Understanding,5087,training
+OSQ-05157,What factors contribute to the successful adoption of Enterprise Systems in small and medium-sized enterprises (SMEs)?,computer science,Computer science and engineering,Literature Understanding,5157,training
+OSQ-05248,Which papers utilizing ENAS to search optimal network architecture for integrated circuit modeling?,computer science,Computer science and engineering,Paper Finding,5248,training
+OSQ-05264,Are their some applications using quantum zeno effect to stabilize the states of quantum computers?,physics,Natural sciences,Literature Understanding,5264,training
+OSQ-05288,What is the best way to improve confidence in estimates of a student's growth when the pre and post scores have measurement error?,education,Education and humanities,Literature Understanding,5288,training
+OSQ-05414,"what are mining industry global greenhouse gas emissions by scope1, 2, and 3 per year?",environmental science,Natural sciences,Literature Understanding,5414,training
+OSQ-05431,What do you think is the difference of Raman spectra of glass with different Fe impurities?,engineering,Computer science and engineering,Literature Understanding,5431,training
+OSQ-05527,do they exist recent works (within last 3 years) that discuss how to implement generalizable reinforcement learning solutions?,computer science,Computer science and engineering,Paper Finding,5527,training
+OSQ-05542,how can I calculate the training errors for Holt-Winter's exponential smoothing?,math,Other disciplines,Literature Understanding,5542,training
+OSQ-05582,what happened to the incidence of schistosomiasis in egypt after the building of the Aswan dam?,medicine,Medicine and health,Literature Understanding,5582,training
+OSQ-05591,are games done on touch displays more addictive than keyboard or controller games?,psychology,Psychology and social sciences,Literature Understanding,5591,training
+OSQ-05694,Could you suggest three papers that show the result about the relationship between PM2.5 and cardiovascular events?,medicine,Medicine and health,Paper Finding,5694,training
+OSQ-05703,"Is the density and molecular weight of graphene oxide higher than that of agar environments, and does it hinder the dispersion of graphene oxide particles in agar-containing environments?",engineering,Computer science and engineering,Literature Understanding,5703,training
+OSQ-05751,Has any article treated how to obtain a Moiré pattern between grids or gratings such that  the deformation when grids (or gratings) are moved relative to each other is designed ?,physics,Natural sciences,Paper Finding,5751,training
+OSQ-05757,Does the carboxylic acid group have weaker antioxidant activity than the carboxyl group?,chemistry,Natural sciences,Literature Understanding,5757,training
+OSQ-05818,Is force control associated with physical performance?,sports science,Medicine and health,Literature Understanding,5818,training
+OSQ-06041,What pancreatic diseases are not associated with pancreatic insufficiency of secretion?,medicine,Medicine and health,Literature Understanding,6041,training
+OSQ-06079,What skills do communications professionals need to develop in order to stay relevant in the age of AI?,communications,Psychology and social sciences,Literature Understanding,6079,training
+OSQ-06133,"What scope boundaries should be included to ensure compliance with French regulations (Scope 1, 2, and 3 emissions)?",environmental science,Natural sciences,Literature Understanding,6133,training
+OSQ-06189,"Can chronic burn wounds, due to impaired microvascularization, lead to a reduced immune system function and quickly progress into a chronic phase, significantly slowing their healing process?",medicine,Medicine and health,Literature Understanding,6189,training
+OSQ-06214,is there any evidence biased competition model for multimodal attention?,neuroscience,Natural sciences,Literature Understanding,6214,training
+OSQ-06218,how to give an upper bound for the orbit of mobius transform?,math,Other disciplines,Literature Understanding,6218,training
+OSQ-06246,what's the related work working on the concept of perception and learning?,psychology,Psychology and social sciences,Literature Understanding,6246,training
+OSQ-06398,What are the differences between Bhaskar's critical realism and Campbell's critical realism?,social sciences,Psychology and social sciences,Literature Understanding,6398,training
+OSQ-06469,What are the challenges and benefits of having a maker-space based learning community of 12-18year olds?,education,Education and humanities,Literature Understanding,6469,training
+OSQ-06540,"Is it recommended to combine endocrine therapy with S-1 as adjuvant therapy for hormone receptor-positive, HER2-negative breast cancer?",medicine,Medicine and health,Literature Understanding,6540,training
+OSQ-06546,Can ground temperature reflect the influence of water in permafrost on thermokarst lakes?,earth sciences,Natural sciences,Literature Understanding,6546,training
+OSQ-06618,Do lower year levels in college exert more attention span in classes?,psychology,Psychology and social sciences,Literature Understanding,6618,training
+OSQ-06622,are biofortified crops with selenium approved for nutraceutics?,food science,Natural sciences,Literature Understanding,6622,training
+OSQ-06664,"does mumbai resident well being struggles with over wrowding, pollution and traffic congestion, limited infrastructure, stressfull living condition?",urban studies,Psychology and social sciences,Literature Understanding,6664,training
+OSQ-06777,Do ASIC architectures have potential for highest energy efficiency?,engineering,Computer science and engineering,Literature Understanding,6777,training
+OSQ-06787,What accessory minerals do best indicate gold deposits?,earth sciences,Natural sciences,Literature Understanding,6787,training
+OSQ-06894,How do coffee grounds work as fertilizer for peonies?,agriculture,Natural sciences,Literature Understanding,6894,training
+OSQ-06952,Will AI replace teachers in the next 5-10 years?,education,Education and humanities,Literature Understanding,6952,training
+OSQ-07037,How do diffusion ODEs dampen error components and guide trajectories to high-density regions?,math,Other disciplines,Literature Understanding,7037,training
+OSQ-07102,Does backbending stimulate the sympathetic nervous system?,physiology,Medicine and health,Literature Understanding,7102,training
+OSQ-07162,Do random effects negatively affect goodness-of-fit in hierarchical models?,math,Other disciplines,Literature Understanding,7162,training
+OSQ-07240,What is the difference between Causal analysis as developed by Pearl and Rubin?,math,Other disciplines,Literature Understanding,7240,training
+OSQ-07242,Has anyone tried to use importance mechanism on embeddings using trainable threshold and residual weighjt for faster training and better score?,computer science,Computer science and engineering,Literature Understanding,7242,training
+OSQ-07275,Are there psychological factors and methods that enable debunker with vested interests to enhance their debunking messages ?,psychology,Psychology and social sciences,Literature Understanding,7275,training
+OSQ-07288,"What is the role of magnesium, potassium, and arginine in hempseed on vasodilation?",nutrition science,Medicine and health,Literature Understanding,7288,training
+OSQ-07319,how TOE frameworks dimensions can impact perceived usefulness which in turn lead to the adoption of cloud computing technology in governemnt organizations in developing countries?,computer science,Computer science and engineering,Literature Understanding,7319,training
+OSQ-07331,How do digital marketplace platforms influence the market participation and income of smallholder farmers in rural economies?,finance,Economics and business,Literature Understanding,7331,training
+OSQ-07432,Why are chefs obliged to take customer complaints and feedback into account?,business,Economics and business,Literature Understanding,7432,training
+OSQ-07535,"What are the challenges, obstacles, and advantages of integration AI in research methods?",research methodology,Other disciplines,Literature Understanding,7535,training
+OSQ-07665,can you find papers that says that stem cells respond to the niche to have their clinical effect?,biology,Natural sciences,Paper Finding,7665,training
+OSQ-07693,"Is there an approach where, based on the RAG framework, questions are classified according to their characteristics and difficulty, and then appropriate retrieval combinations are selected to execute RAG for different types of questions?",computer science,Computer science and engineering,Literature Understanding,7693,training
+OSQ-07801,Does the presence of bioluminescence in Vibrio harveyi and Vibrio campbellii correlate with their ability to infect marine organisms?,biology,Natural sciences,Literature Understanding,7801,training
+OSQ-07889,Are there any studies investigating the relationship between TFF3-induced mucus secretion and asthma?,medicine,Medicine and health,Paper Finding,7889,training
+OSQ-07919,Why do internet platforms open their data from the perspective of maximizing the internet platforms' own profits?,finance,Economics and business,Literature Understanding,7919,training
+OSQ-07920,how many seconds or minutes is ideal for a  flashing a list to memorize for a word recall test?,psychology,Psychology and social sciences,Literature Understanding,7920,training
+OSQ-07950,What is the difference between digital literacy and AI literacy?,education,Education and humanities,Literature Understanding,7950,training
+OSQ-07955,what is the effect of steroid therapy post Kasai procedure in Biliary Atresia babies?,medicine,Medicine and health,Literature Understanding,7955,training
+OSQ-08028,Is the employment of a region affected by its neighbouring regions?,finance,Economics and business,Literature Understanding,8028,training
+OSQ-08068,Does curcumin show promise in alleviating symptoms of IBS and inflammatory bowel likely through its ability to modulate oxidative and inflammatory pathways?,medicine,Medicine and health,Literature Understanding,8068,training
+OSQ-08133,what were the positive achievements of the addis ababa agreement of 1972?,social sciences,Psychology and social sciences,Literature Understanding,8133,training
+OSQ-08141,how does AFR impact performance and fuel consumption in gasoline engines with just gasoline?,engineering,Computer science and engineering,Literature Understanding,8141,training
+OSQ-08162,how to deal with inspection games with one inspector and several inspectees?,finance,Economics and business,Literature Understanding,8162,training
+OSQ-08268,what publications investigate the influence of using tabular data in retrieval augmented generation systems in contrast to only using textual one?,computer science,Computer science and engineering,Paper Finding,8268,training
+OSQ-08270,How should pediatric nursing be taught to generalist nursing students?,education,Education and humanities,Literature Understanding,8270,training
+OSQ-08376,are antagonists of 5-HT2A or D2 receptors  used in the treatment of schizophrenia?,medicine,Medicine and health,Literature Understanding,8376,training
+OSQ-08392,What is the impacts of climate change on agricultural production in Uganda and how irrigation may mitigate such impacts in Uganda?,agriculture,Natural sciences,Literature Understanding,8392,training
+OSQ-08444,Why is it important for the executive Chef de Cuisine to have sustainability skills in his/her profession?,business,Economics and business,Literature Understanding,8444,training
+OSQ-08446,Are there any papers evaluating ChatGPT’s code generation capabilities for each type of problem included in the benchmark in the past 5 years?,computer science,Computer science and engineering,Paper Finding,8446,training
+OSQ-08586,Has the number of AI incidents grown after the inception of ChatGPT and similar large AI models?,computer science,Computer science and engineering,Literature Understanding,8586,training
+OSQ-08612,does Anticipating Negative Emotions potentially discouraging physicians from initiating discussions about end of life care with their patients?,medicine,Medicine and health,Literature Understanding,8612,training
+OSQ-08618,Is it possible to find a Nash equilibrium in a monotone problem using just pseudogradient decent?,math,Other disciplines,Literature Understanding,8618,training
+OSQ-08677,How can personas be created using generative AI?,computer science,Computer science and engineering,Literature Understanding,8677,training
+OSQ-08782,Which fruits or herbs have the highest concentrations of ascorbic acid?,nutrition,Medicine and health,Literature Understanding,8782,training
+OSQ-08826,How can the LATP oxide solid-state electrolyte powder be modified to make it less hygroscopic?,engineering,Computer science and engineering,Literature Understanding,8826,training
+OSQ-08859,Are there any papers that discuss how vascular pathology in the tumor microenvironment changes in blood vessels smaller than 500 μm?,medicine,Medicine and health,Paper Finding,8859,training
+OSQ-08968,Have approaches been developed to access relational datasets of  (scientific) measurements as virtual knowledge graphs using semantic data dictionaries or linked code books?,computer science,Computer science and engineering,Literature Understanding,8968,training
+OSQ-08979,Does sodium bicarbonate supplementation improve serum bicarbonate levels and metabolic acidosis CKD stage 5 patients on maintenance hemodialysis using multiple-use dialyzers?,medicine,Medicine and health,Literature Understanding,8979,training
+OSQ-09191,"do Diverse teams bring together varied perspectives, experiences, and approaches, creating a possibility for leading to more creative solutions and innovative ideas?",psychology,Psychology and social sciences,Literature Understanding,9191,training
+OSQ-09238,How many EV batteries will become end-of-life between 2030 to 2050?,environmental science,Natural sciences,Literature Understanding,9238,training
+OSQ-09254,"how low was the sea level 30,000 years ago?",earth sciences,Natural sciences,Literature Understanding,9254,training
+OSQ-09353,Can you provide some references about hearing aid satisfaction and benefit in first-time hearing aid users?,medicine,Medicine and health,Paper Finding,9353,training
+OSQ-09664,"what is the best plate for resting T cells after stimulated by anti CD3 or anti CD28 antibodies, round plate or flasks?",immunology,Medicine and health,Literature Understanding,9664,training
+OSQ-09846,how to normalize data initially before using the data with patchTST or other tranformer based time series models?,computer science,Computer science and engineering,Literature Understanding,9846,training
+OSQ-09868,What do you think of post covid ME/CFS?,medicine,Medicine and health,Literature Understanding,9868,training
+OSQ-09878,"Has anyone done any research on which financial ratios, based on financial indicators, best reflect the true value of companies?",finance,Economics and business,Literature Understanding,9878,training
+OSQ-09998,How can tea bags be used other than the tea itself?,business,Economics and business,Literature Understanding,9998,training
+OSQ-10001,what will be the economic effect on the common laborer if project 2025 is fully implemented in its entirety?,finance,Economics and business,Literature Understanding,10001,training
+OSQ-10069,how DAGs help identify confounders and causal pathways?,math,Other disciplines,Literature Understanding,10069,training
+OSQ-10276,How do scholars typically measure or typologise identities?,social sciences,Psychology and social sciences,Literature Understanding,10276,training
+OSQ-10393,is black coffee more healthy than coffee with milk?,nutrition science,Medicine and health,Literature Understanding,10393,training
+OSQ-10453,can you give me more papers about impact of ad frequency in ad awareness/recall?,marketing,Economics and business,Paper Finding,10453,training
+OSQ-10495,How effective is storytelling for information recall in an undergraduate setting?,education,Education and humanities,Literature Understanding,10495,training
+OSQ-10525,"Why some composite materials have ""negative temperature coefficient (NTC)""?",engineering,Computer science and engineering,Literature Understanding,10525,training
+OSQ-10541,has anyone investigated the sizing of PEM electrolyzer and it is effect on the CI and cost of green hydrogen?,engineering,Computer science and engineering,Literature Understanding,10541,training
+OSQ-10549,Why is running fatigue important to predict/prevent running injuries?,sports science,Medicine and health,Literature Understanding,10549,training
+OSQ-10568,Could you look for human studies investigating how saffron extract affects blood (or plasma) melatonin concentrations?,medicine,Medicine and health,Paper Finding,10568,training
+OSQ-10573,What statistical analyses should be used for scale validation?,math,Other disciplines,Literature Understanding,10573,training
+OSQ-10598,"can you please find paper on agricultural tractor power train losses, motion resistance losses and travel reduction losses?",agriculture,Natural sciences,Paper Finding,10598,training
+OSQ-10666,How small can the linewidth of semiconductors theoretically be reduced?,physics,Natural sciences,Literature Understanding,10666,training
+OSQ-10770,what evidence is there on the health benefits of community swimming pools?,medicine,Medicine and health,Literature Understanding,10770,training
+OSQ-10772,How low can be pulse pressure to be considered normal?,medicine,Medicine and health,Literature Understanding,10772,training
+OSQ-10773,Why  schools need to keep the standardized tests and national curriculum?,education,Education and humanities,Literature Understanding,10773,training
+OSQ-10855,Can Google Forms help with bibliographic writing?,information science,Computer science and engineering,Literature Understanding,10855,training
+OSQ-10869,which learning method improve life long learning and long term memory?,psychology,Psychology and social sciences,Literature Understanding,10869,training
+OSQ-10932,Why does the bligh and dyer method of extracting lipids differ from hexane extraction methods?,chemistry,Natural sciences,Literature Understanding,10932,training
+OSQ-10956,What has motivation research in the field of intellectual disabilities revealed?,psychology,Psychology and social sciences,Literature Understanding,10956,training
+OSQ-11052,How to cope with HD patients unresponsive to ESA?,medicine,Medicine and health,Literature Understanding,11052,training
+OSQ-11128,What parameters are correlated with the polishing rate in the CMP process?,engineering,Computer science and engineering,Literature Understanding,11128,training
+OSQ-11174,"Is it true that stronger adherence to traditional beliefs about emotional expression, filial piety, and death  being taboo may potentially reduce self-efficacy for clinicians and in turn, increase distress intolerance when initiating end-of-life discussions with patients and their families?",psychology,Psychology and social sciences,Literature Understanding,11174,training
+OSQ-11321,How to design interventions/experiments for causal discovery?,math,Other disciplines,Literature Understanding,11321,training
+OSQ-11349,Could you please tell me about a study conducted to examine the effectiveness of social skills training for children with intellectual disabilities that has investigated the relationship with psychoeducation?,psychology,Psychology and social sciences,Paper Finding,11349,training
+OSQ-11377,How to suppress the volatilization of Mg in thermoelectric material Mg3Sb2?,engineering,Computer science and engineering,Literature Understanding,11377,training
+OSQ-11501,What do contemporary philosophers and technologists say about the potential for AI to redefine human identity and purpose?,social sciences,Psychology and social sciences,Literature Understanding,11501,training
+OSQ-11580,what is the cultural frame switching theory in the context of code switching and what evidence is there to be found?,social sciences,Psychology and social sciences,Literature Understanding,11580,training
+OSQ-11636,"Has there been a paper that has discovered common characteristic points in motion data from top athletes, eliminating individual differences in physique and flexibility, and using them for motor learning?",sports science,Medicine and health,Paper Finding,11636,training
+OSQ-11646,"what is impact on mental and physical health, and wellbeing from viewing public art or from existence of public art?",psychology,Psychology and social sciences,Literature Understanding,11646,training
+OSQ-11758,What recent papers have improved the Cannabis breed?,agriculture,Natural sciences,Paper Finding,11758,training
+OSQ-11770,What is the impact of homework on math literacy?,education,Education and humanities,Literature Understanding,11770,training
+OSQ-11777,"can static honeypot placement be effective in controlled environments but often lacks adaptability, making it easier for attackers to bypass once identified?",computer science,Computer science and engineering,Literature Understanding,11777,training
+OSQ-11805,Is there any papers related to this question :How much would it cost APC if all papers submitted by a researcher were made open access?,information science,Computer science and engineering,Paper Finding,11805,training
+OSQ-11841,How does open source work or come into existence?,computer science,Computer science and engineering,Literature Understanding,11841,training
+OSQ-11866,What do you know about doctoral students and stress during their phd studies?,psychology,Psychology and social sciences,Literature Understanding,11866,training
+OSQ-11893,Are differences in sports experience a factor influencing perceived motor competence?,psychology,Psychology and social sciences,Literature Understanding,11893,training
+OSQ-11894,Can L-carnitine lead to reduced weight?,nutrition,Medicine and health,Literature Understanding,11894,training
+OSQ-11897,Which papers use the satlas remote sensing dataset?,earth sciences,Natural sciences,Paper Finding,11897,training
+OSQ-11939,What is known about the characteristic gene expression pattern to identify follicurar helpee T cell in SLE?,immunology,Medicine and health,Literature Understanding,11939,training
+OSQ-12004,how do people classified as legislative in sternberg's thinking styles deal with problem solving?,psychology,Psychology and social sciences,Literature Understanding,12004,training
+OSQ-12065,Are there any papers that evaluate the negative impact of automation and convenience of using generative AI and other technologies on human intellectual capacity?,psychology,Psychology and social sciences,Paper Finding,12065,training
+OSQ-12292,Is the cooking water for pasta still useful for cleaning the dishes?,food science,Natural sciences,Literature Understanding,12292,training
+OSQ-12338,Has anyone explored framing the problem of directing the evolution of a population of organisms by sequentially modifying its environment as a markov decision process?,biology,Natural sciences,Paper Finding,12338,training
+OSQ-12342,What are the most promising approaches to development of agriculture in Kyrgyzstan?,agriculture,Natural sciences,Literature Understanding,12342,training
+OSQ-12379,"which state metabolize alcohol in the body faster, during sleep or during awake state?",biology,Natural sciences,Literature Understanding,12379,training
+OSQ-12401,how relevant is the Self-Determination Theory in project management?,business,Economics and business,Literature Understanding,12401,training
+OSQ-12526,what are the impact of blended learning on studemts mtivation and interest in nursing feild?,education,Education and humanities,Literature Understanding,12526,training
+OSQ-12553,Has any research been done on which of the 50 US states has made the most progress in digital transformation in manufacturing factories over the past three years?,engineering,Computer science and engineering,Paper Finding,12553,training
+OSQ-12805,can a person be trained to adapt to stress?,psychology,Psychology and social sciences,Literature Understanding,12805,training
+OSQ-12834,What is fair value write down value?,finance,Economics and business,Literature Understanding,12834,training
+OSQ-12836,Are there any research studies on the nozzles of dry shotcrete machines?,engineering,Computer science and engineering,Paper Finding,12836,training
+OSQ-12896,Is AI diagnosis better than that of doctors?,medicine,Medicine and health,Literature Understanding,12896,training
+OSQ-12921,Will chromium oxide and barium zirconate react at high temperatures?,chemistry,Natural sciences,Literature Understanding,12921,training
+OSQ-13164,what are emerging trends in machine learning and AI research in 2024?,computer science,Computer science and engineering,Literature Understanding,13164,training
+OSQ-13169,does fruit and vegetable intake in children reduce risk of cognitive decline in adulthood?,nutrition,Medicine and health,Literature Understanding,13169,training
+OSQ-13184,what are the most recent surveys and reviews on llms in marketing?,marketing,Economics and business,Literature Understanding,13184,training
+OSQ-13203,what is the current research in information literacy focused on?,education,Education and humanities,Literature Understanding,13203,training
+OSQ-13265,Can we observe attosecond pulses with high order harmonic generation in solids?,physics,Natural sciences,Literature Understanding,13265,training
+OSQ-13478,What are the benefits of messy gardens?,environmental science,Natural sciences,Literature Understanding,13478,training
+OSQ-13491,How does daily average rainfall influence panel cleanliness and incident irradiance levels?,engineering,Computer science and engineering,Literature Understanding,13491,training
+OSQ-13564,Has any one studied the effect of nucleon nucleon short range correlation on light nuclei production?,physics,Natural sciences,Paper Finding,13564,training
+OSQ-13583,what is known about melanin concentrating hormone (MCH) neurons?,neuroscience,Natural sciences,Literature Understanding,13583,training
+OSQ-13658,"How to synthesize a Tb-MOF material with terbium oxide as the starting material, and the ligands are oxalic acid and 2-nitro-m-phenylenediacid?",chemistry,Natural sciences,Literature Understanding,13658,training
+OSQ-13708,can an item load on a factor above 1 in oblique rotation?,math,Other disciplines,Literature Understanding,13708,training
+OSQ-13723,is breakfast the most important meal in the day?,nutrition,Medicine and health,Literature Understanding,13723,training
+OSQ-13764,Do social policies protect the economic risks after marriage?,finance,Economics and business,Literature Understanding,13764,training
+OSQ-13929,what is the importance of the companies focusing more on the ethic more than just focus on maximizing profit?,business,Economics and business,Literature Understanding,13929,training
+OSQ-13991,"Who are the major scholars working on understanding the adoption and utilization of AI (machine learning, foundation models, LLMs, etc.) across science?",science and technology studies,Other disciplines,Literature Understanding,13991,training
+OSQ-13997,how was the mean of electricity consumption in buildings in 2023?,environmental science,Natural sciences,Literature Understanding,13997,training
+OSQ-14086,How does viral gene therapy work in treating cystic fibrosis?,medicine,Medicine and health,Literature Understanding,14086,training
+OSQ-14195,what are the benefits to used lime mortar in the construction?,engineering,Computer science and engineering,Literature Understanding,14195,training
+OSQ-14258,can a Hilbert space of holomorphic functions have a boundary condtion?,math,Other disciplines,Literature Understanding,14258,training
+OSQ-14415,"Which group has a higher risk of mortality: people who are genetically predisposed to obesity or those who are not genetically predisposed but became obese due to lifestyle habits, compared to individuals with a normal weight?",medicine,Medicine and health,Literature Understanding,14415,training
+OSQ-14472,What is the most effective treatment for plantar warts based on empirical evidence?,medicine,Medicine and health,Literature Understanding,14472,training
+OSQ-14491,Why do non-state armed groups attack schools?,social sciences,Psychology and social sciences,Literature Understanding,14491,training
+OSQ-14542,"are there any works that tackle VRP with a method that uses ML or RL, and achieves better results than HGS?",math,Other disciplines,Paper Finding,14542,training
+OSQ-14583,What are the historical and cultural origins of the prohibition against doing laundry during Holy Week in different religious traditions?,social sciences,Psychology and social sciences,Literature Understanding,14583,training
+OSQ-14691,How can we strategically align our nonprofit's mission and programs with the United Nations' 17 Sustainable Development Goals (SDGs) to strengthen donor partnerships and attract values-aligned funding opportunities?,business,Economics and business,Literature Understanding,14691,training
+OSQ-14812,does picking words aligned with their emotional state during word recall indicate high memory recall?,psychology,Psychology and social sciences,Literature Understanding,14812,training
+OSQ-14813,"How to prepare ZrTe5 single crystals, especially when I want to dope it magnetically, such as with Cr?",engineering,Computer science and engineering,Literature Understanding,14813,training
+OSQ-14831,"Can you help me find some bionic design articles that cover various fields, such as design, robotics, architecture, materials, mechanics, control, agriculture, etc. I hope to find articles that are of a higher level, such as those published in Science, nature, sci 1, etc.?",engineering,Computer science and engineering,Paper Finding,14831,training
+OSQ-14868,what causes government ignoring criticism or suggestion?,social sciences,Psychology and social sciences,Literature Understanding,14868,training
+OSQ-14878,Can you point me to recent retrospective studies that have applied CDSS to psychiatric patients?,medicine,Medicine and health,Paper Finding,14878,training
+OSQ-14925,Does physical activity in childhood influence the development of physical function?,sports science,Medicine and health,Literature Understanding,14925,training
+OSQ-14968,What is more effective gathering consumers first impressions or asking for a consumers long evaluation of products?,marketing,Economics and business,Literature Understanding,14968,training
+OSQ-15070,is discussion about death taboo in african cultures?,social sciences,Psychology and social sciences,Literature Understanding,15070,training
+OSQ-15197,What materials are used for EO polymers?,engineering,Computer science and engineering,Literature Understanding,15197,training
+OSQ-15207,How does mining activity influence geothermal reservoir conditions and heat flow characteristics?,earth sciences,Natural sciences,Literature Understanding,15207,training
+OSQ-15306,what do we know about strategy tools using a strategy-as-practice perspective?,business,Economics and business,Literature Understanding,15306,training
+OSQ-15488,Does ischemic stroke treatment improve if neuroendvascular specialists are involved from the beginning of initial treatment(from ER)?,medicine,Medicine and health,Literature Understanding,15488,training
+OSQ-15551,What evaluation metrics are used to assess deep learning methods effectiveness in diagnosing or predicting Sjögren’s Syndrome?,computer science,Computer science and engineering,Literature Understanding,15551,training
+OSQ-15571,"What methods have been developed to forecast future market size over long periods, such as the next five years?",business,Economics and business,Literature Understanding,15571,training
+OSQ-15604,Can you tell me about state of the art for Krylov subspace method's convergence to eigenvectors?,math,Other disciplines,Literature Understanding,15604,training
+OSQ-15631,How should I distribute my training intensity if I want to increase my endurance for longer runs?,sports science,Medicine and health,Literature Understanding,15631,training
+OSQ-15713,Do students high school from federal education institutions enhance chances to acess higher education in Brazil?,education,Education and humanities,Literature Understanding,15713,training
+OSQ-15798,what is the best paper to start with to understand quantum field theory?,physics,Natural sciences,Paper Finding,15798,training
+OSQ-15828,which  previous work has tackled AGM belief change for paraconsistent logics?,social sciences,Psychology and social sciences,Paper Finding,15828,training
+OSQ-15984,What the effects of polypropylene fibers on durability ?,engineering,Computer science and engineering,Literature Understanding,15984,training
+OSQ-15989,is there academic research on public consultation in AI regulatory processes that involves industry academia and NGOs?,social sciences,Psychology and social sciences,Paper Finding,15989,training
+OSQ-16180,what are the best papers to understand surrogate methods in causal inference?,math,Other disciplines,Paper Finding,16180,training
+OSQ-16201,How does AI support personalized learning for students with diverse needs?,education,Education and humanities,Literature Understanding,16201,training
+OSQ-16245,is  there any rubric for performance exam in undergradute nursing program?,education,Education and humanities,Literature Understanding,16245,training
+OSQ-16266,How can machine learning techniques be integrated with remote sensing data to improve ndvi crop yield prediction and stress detection?,agriculture,Natural sciences,Literature Understanding,16266,training
+OSQ-16267,How does daily average rainfall impact subsurface thermal properties and geothermal energy extraction?,earth sciences,Natural sciences,Literature Understanding,16267,training
+OSQ-16328,What would be the standard way to teach a one semester course on complex variable?,education,Education and humanities,Literature Understanding,16328,training
+OSQ-16406,"Is there any American research that has shown that increasing motivation, such as through psychological education before a program, affects the effectiveness of learning to improve interpersonal skills for children with intellectual disabilities?",psychology,Psychology and social sciences,Paper Finding,16406,training
+OSQ-16413,How are companies applying AI to leverage circular business models?,business,Economics and business,Literature Understanding,16413,training
+OSQ-16544,how long can a Muslim man live away from his wife according to a Sharia law?,social sciences,Psychology and social sciences,Literature Understanding,16544,training
+OSQ-16659,Can you recommend 5 papers on the ability of control theory scholars to generate new research ideas on leadership following consensus in nonlinear multi-agent systems?,control theory,Computer science and engineering,Paper Finding,16659,training
+OSQ-16690,Are there any papers on the use of 6-axis sensors to determine in which direction forces are exerted during human mastication by the contact of teeth with teeth?,medicine,Medicine and health,Paper Finding,16690,training
+OSQ-16729,Do people with dichromacy see a colorful world?,psychology,Psychology and social sciences,Literature Understanding,16729,training
+OSQ-16731,Why does cascading overload failures happen in power systems?,engineering,Computer science and engineering,Literature Understanding,16731,training
+OSQ-16733,Can you find literature reviews for detection of running fatigue using wearable sensors and machine learning?,sports science,Medicine and health,Paper Finding,16733,training
+OSQ-16964,Is academic performance the sole criterion for determining a student's future?,education,Education and humanities,Literature Understanding,16964,training
+OSQ-16965,Can you provide a detailed description of the ahp methodology in business sciences?,business,Economics and business,Literature Understanding,16965,training
+OSQ-17000,What supports are provided to secondary level students who need Japanese language support in public education of Japan?,education,Education and humanities,Literature Understanding,17000,training
+OSQ-17084,Do you have papers about how to define safety in terms of traffic exposure?,engineering,Computer science and engineering,Paper Finding,17084,training
+OSQ-17107,how to filter AI generated results out of  search query results?,computer science,Computer science and engineering,Literature Understanding,17107,training
+OSQ-17143,what cognitive functions rely on the hippocampus?,neuroscience,Natural sciences,Literature Understanding,17143,training
+OSQ-17148,Is the drift-diffusion model suitable to model response time data when some of these response times are longer than 3 seconds?,psychology,Psychology and social sciences,Literature Understanding,17148,training
+OSQ-17207,What ethical considerations exist regarding prosthetic technology advancements in Paralympic sports?,social sciences,Psychology and social sciences,Literature Understanding,17207,training
+OSQ-17294,Are young people more susceptible to pneumoconiosis?,medicine,Medicine and health,Literature Understanding,17294,training
+OSQ-17351,what knowledge and skills do advanced care practitioners such as family nurse practitioners (FNPs) or physician assistants (PAs) need to improve patients mental health?,medicine,Medicine and health,Literature Understanding,17351,training
+OSQ-17422,What regulatory measures has the United States taken regarding the application of artificial intelligence in the financial sector?,social sciences,Psychology and social sciences,Literature Understanding,17422,training
+OSQ-17427,What kind of methods have been used for the mapping of land surface water or inundated water areas using optical and sar satellite data?,earth sciences,Natural sciences,Literature Understanding,17427,training
+OSQ-17451,Is there any research on whether technical signals work in day trading?,finance,Economics and business,Literature Understanding,17451,training
+OSQ-17558,"Are there papers that generalise doubly robust nonparametric causal inference methods (like TMLE or double/debiased ML) to the case where you have unobserved confounders, as is common in genomic data?",math,Other disciplines,Paper Finding,17558,training
+OSQ-17628,How to implement sampling rate converter with the highest throughput and the lowest resources?,engineering,Computer science and engineering,Literature Understanding,17628,training
+OSQ-17642,what solution to coagulation properties issues in milk?,food science,Natural sciences,Literature Understanding,17642,training
+OSQ-17708,"What is target market of Panasonic with 4 categories including geographic, demographic, psychographic, behavioral?",business,Economics and business,Literature Understanding,17708,training
+OSQ-17815,"How do the diagnostic accuracy metrics (sensitivity, specificity, and predictive values) of current endometrial cancer screening methods compare across different patient populations, and what factors influence their relative performance?",medicine,Medicine and health,Literature Understanding,17815,training
+OSQ-17861,Can you suggest 10 papers about the main signal processing methods used for the analysis of EEG signals and fMRI signals?,medicine,Medicine and health,Paper Finding,17861,training
+OSQ-17878,Is it important for AI explanations to help users verify the correctness of the AI system's answer ?,computer science,Computer science and engineering,Literature Understanding,17878,training
+OSQ-17881,How can V2X be integrated in a semantic communication ?,engineering,Computer science and engineering,Literature Understanding,17881,training
+OSQ-17882,What is the most widely accepted definiton of professional?,social sciences,Psychology and social sciences,Literature Understanding,17882,training
+OSQ-18043,What is the best test for weak instruments for overidentified linear estimation problems with more than one endogenous variable?,finance,Economics and business,Literature Understanding,18043,training
+OSQ-18058,How can I foster a culture of open communication and collaboration?,business,Economics and business,Literature Understanding,18058,training
+OSQ-18100,Which YouTube video production styles are the most widely shared and popular among viewers?,social sciences,Psychology and social sciences,Literature Understanding,18100,training
+OSQ-18130,How to curricularly integrate ICT and Artificial Intelligence in the university training of future teachers?,education,Education and humanities,Literature Understanding,18130,training
+OSQ-18131,How-to make fast check of potential prime number?,math,Other disciplines,Literature Understanding,18131,training
+OSQ-18228,can you suggest 10 papers about laws regarding content removal?,social sciences,Psychology and social sciences,Paper Finding,18228,training
+OSQ-18315,"Who invented ""close reading"" in literary studies?",literature,Education and humanities,Literature Understanding,18315,training
+OSQ-18319,Could you tell me about research on latent class analysis that considers both product information and purchasing information?,math,Other disciplines,Literature Understanding,18319,training
+OSQ-18333,can circular polarization lidar be used in ocean lidar?,earth sciences,Natural sciences,Literature Understanding,18333,training
+OSQ-18369,what percentage of CD45 positive cell in mouse lung single cells?,immunology,Medicine and health,Literature Understanding,18369,training
+OSQ-18406,What kind of research is being done on the differences in effect size in research on social skills training for people with intellectual disabilities?,psychology,Psychology and social sciences,Literature Understanding,18406,training
+OSQ-18483,"are there any researches were about AI, advice-taking, and Stereotype content model?",psychology,Psychology and social sciences,Paper Finding,18483,training
+OSQ-18536,Is there any research that estimates soil moisture content through numerical analysis and discusses the effectiveness of fertilizer application based on its distribution?,agriculture,Natural sciences,Paper Finding,18536,training
+OSQ-18587,Are there papers about the future of money and income?,finance,Economics and business,Paper Finding,18587,training
+OSQ-18791,What are the most recent advances in Person-Following robots?,robotics,Computer science and engineering,Literature Understanding,18791,training
+OSQ-18826,How prevalent is opioid withdrawal in the hospital setting?,medicine,Medicine and health,Literature Understanding,18826,training
+OSQ-18886,could you find some paper to research tumor cells in pan cancers?,medicine,Medicine and health,Paper Finding,18886,training
+OSQ-18906,What dimensions have been studied to discuss the impact of volunteer management practices on volunteer participation?,business,Economics and business,Literature Understanding,18906,training
+OSQ-18973,can you show recent reviews on high temperature solid oxide CO2 electrolysis?,chemistry,Natural sciences,Literature Understanding,18973,training
+OSQ-18982,Can the ductile iron material with isothermal quenching be used for a long time at 300℃ high temperature?,engineering,Computer science and engineering,Literature Understanding,18982,training
+OSQ-18987,how is ai being used in public libraries?,information science,Computer science and engineering,Literature Understanding,18987,training
+OSQ-18995,Can you suggest 3 papers on Mix Marketing Optimization and Causal Inference ?,marketing,Economics and business,Paper Finding,18995,training
+OSQ-19055,Are coffee grounds suitable as fertilizer for geraniums?,agriculture,Natural sciences,Literature Understanding,19055,training
+OSQ-19082,Is a pair of SPP1 and APOE important for Multiple sclerosis?,medicine,Medicine and health,Literature Understanding,19082,training
+OSQ-19128,what is the maximum number of dna barcodes that can be designed?,biology,Natural sciences,Literature Understanding,19128,training
+OSQ-19189,Can you suggest 3 papers that describe the different cell type populations in Kaposis Sarcoma cancers?,medicine,Medicine and health,Paper Finding,19189,training
+OSQ-19298,Is it possible to calculate the diffusion coefficient for a system where chemical reactions occur when performing MD simulations?,chemistry,Natural sciences,Literature Understanding,19298,training
+OSQ-19306,Is multiple-choice question related to less stress/anxiety than open-question test?,psychology,Psychology and social sciences,Literature Understanding,19306,training
+OSQ-19449,Can large-scale single-molecule devices based on DNA origami be used to create neural networks?,nanotechnology,Computer science and engineering,Literature Understanding,19449,training
+OSQ-19472,What is the effect of regular exercise on reducing the risk of cardiovascular disease among middle-aged adults compared to sedentary lifestyle?,medicine,Medicine and health,Literature Understanding,19472,training
+OSQ-19480,Why do Japanese people like social media?,social sciences,Psychology and social sciences,Literature Understanding,19480,training
+OSQ-19512,What early mechanised energy technology was developed in Mesopotamia around 3000 BCE?,social sciences,Psychology and social sciences,Literature Understanding,19512,training
+OSQ-19554,Are e-books better or worse than print books for learning as a student?,education,Education and humanities,Literature Understanding,19554,training
+OSQ-19565,What are the top five papers on time series?,math,Other disciplines,Paper Finding,19565,training
+OSQ-19592,What's the latest breakthrough finding in SIBO?,medicine,Medicine and health,Literature Understanding,19592,training
+OSQ-19628,can apple trees in silver tip effectively absorb pesticides?,agriculture,Natural sciences,Literature Understanding,19628,training
+OSQ-19674,Has anyone studied about investigational drugs to prevent delayed graft function after kidney transplantation?,medicine,Medicine and health,Literature Understanding,19674,training
+OSQ-19703,Can you suggest 10 papers that uses plasmode simulation for evaluating methods for causal inference?,math,Other disciplines,Paper Finding,19703,training
+OSQ-19840,Is consumer engagement in electrical vehicles studied a lot or not?,marketing,Economics and business,Literature Understanding,19840,training
+OSQ-19886,Can you give me a summary of the most recent studies on ectopic cushing?,medicine,Medicine and health,Literature Understanding,19886,training
+OSQ-19897,What are the differences in big data applications in travel behavior research between US and China?,transportation studies,Computer science and engineering,Literature Understanding,19897,training
+OSQ-19939,Is it more expensive to live near a college?,finance,Economics and business,Literature Understanding,19939,training
+OSQ-19962,"What clear guidelines should policymakers develop regarding data sharing in elderly care, particularly concerning permissible purposes, responsibilities, and patient rights?",social sciences,Psychology and social sciences,Literature Understanding,19962,training
+OSQ-19969,How many egg do we should to eat per day ?,nutrition,Medicine and health,Literature Understanding,19969,training
+OSQ-19977,"How do household remedies like lemon juice, newspaper, and white vinegar compare to commercial window cleaning products in terms of cleaning efficiency?",chemistry,Natural sciences,Literature Understanding,19977,training
+OSQ-19981,Who are the most important theorists of contemporary art and also the most important artists who work in the field of contemporary art?,arts,Education and humanities,Literature Understanding,19981,training
+OSQ-20045,Can you point me to literature from econometrics and statistics about Bayesian methods for time series forecasting?,finance,Economics and business,Paper Finding,20045,training
+OSQ-20139,What Uncertainties Do We Need in Bayesian Deep Learning for Computer Vision?,computer science,Computer science and engineering,Literature Understanding,20139,training
+OSQ-20153,How do I build a DC brushless motor?,engineering,Computer science and engineering,Literature Understanding,20153,training
+OSQ-20225,What are the existing research papers on surface defect detection technology based on image generation models published between 2020 and 2025?,computer science,Computer science and engineering,Paper Finding,20225,training
+OSQ-20273,What are the role and mechanism of boron oxide in lithium aluminum silicon glass?,engineering,Computer science and engineering,Literature Understanding,20273,training
+OSQ-20297,Does making educational standards and expectations higher increase students performance and grades according to empirical evidence?,education,Education and humanities,Literature Understanding,20297,training
+OSQ-20364,Does the P-value of Moran's I have significance?,math,Other disciplines,Literature Understanding,20364,training
+OSQ-20384,Are there any studies that have examined the efficacy of SGLT2 inhibitors for type 2 diabetes in Japanese people using real-world data?,medicine,Medicine and health,Paper Finding,20384,training
+OSQ-20435,Is there a paper on the effects of entrepreneurship education on gender issues among female students in Japan and Mongolia?,education,Education and humanities,Paper Finding,20435,training
+OSQ-20461,What standard test if any do mouthwash companies use to prove how efficacious is their mouthwash at killing bacteria?,medicine,Medicine and health,Literature Understanding,20461,training
+OSQ-20483,Are ASOs (antisense oligonucleotides) being used to suggest treatments for other chromosome-based birth defects besides Angelman Syndrome?,medicine,Medicine and health,Literature Understanding,20483,training
+OSQ-20523,Are there any studies that analyze chat corpora and classify the questions asked during casual conversations based on their intent?,computer science,Computer science and engineering,Paper Finding,20523,training
+OSQ-20526,"How does symptom network methodology translate to brain network controllability in major depressive disorder (MDD), and what are the theoretical assumptions and limitations of this translation?",psychology,Psychology and social sciences,Literature Understanding,20526,training
+OSQ-20537,Can you give 20 works on new optimization methods of neural network using second order information or curvature information?,computer science,Computer science and engineering,Paper Finding,20537,training
+OSQ-20543,How to increase the fat metabolism during regular exercise?,sports science,Medicine and health,Literature Understanding,20543,training
+OSQ-20566,Does learning with incomplete supervision include semi-supervised learning?,computer science,Computer science and engineering,Literature Understanding,20566,training
+OSQ-20586,"Which countries have implemented artificial intelligence in certain areas of public services, leading to increased user trust?",social sciences,Psychology and social sciences,Literature Understanding,20586,training
+OSQ-20622,Do employees in humanitarian organizations work for humanitarian goals or for material (financial) goals?,organizational behavior,Psychology and social sciences,Literature Understanding,20622,training
+OSQ-20725,Can long-term and repeated use of antibiotics lead to antibiotic resistance in the treatment of chronic burn wounds?,medicine,Medicine and health,Literature Understanding,20725,training
+OSQ-20738,Do you have any examples where Pedotransfer functions to estimate saturated hydraulic conductivity in Japanese forest areas were made?,environmental science,Natural sciences,Paper Finding,20738,training
+OSQ-20763,"when you create a multiple-choice dataset to benchmark LLMs, there are two problems. one is the challeng of creating a good/difficult negative options. and the other is the order/position bias where eg first option, option A, often gets more predicted. do you know any work related to these?",computer science,Computer science and engineering,Paper Finding,20763,training
+OSQ-20774,"How can organizational support, leadership commitment, and a culture of innovation facilitate the adoption of AI technologies, and to what extent does strong management support and adequate resources influence employees' trust and adoption of new technologies?",business,Economics and business,Literature Understanding,20774,training
+OSQ-20847,How do I rate a story summary?,literature,Education and humanities,Literature Understanding,20847,training
+OSQ-20894,what are the research advancement in robot assisted training for the upper limb after stroke?,medicine,Medicine and health,Literature Understanding,20894,training
+OSQ-20906,"does holding more conservative beliefs, also known as traditional beliefs, about filial piety and emotional expression impact differences in end-of-life care communication across racial groups ?",psychology,Psychology and social sciences,Literature Understanding,20906,training
+OSQ-20928,What are good inclusion criteria to use when selecting papers for a literature review/survey?,research methodology,Other disciplines,Literature Understanding,20928,training
+OSQ-20942,How does the endorsement influence donation amount in medical crowdfunding?,medicine,Medicine and health,Literature Understanding,20942,training
+OSQ-20965,"What kind of propaganda, disinformation, or conspiracy theories do you think cause a loss of trust in society?",social sciences,Psychology and social sciences,Literature Understanding,20965,training
+OSQ-20974,"Who are the world's leading researchers in the field of AI, and who are the leading researchers in Japan?",computer science,Computer science and engineering,Literature Understanding,20974,training
+OSQ-21000,are there any results of ATP production from mitochondria after treatment with ketone bodies in cultured cells?,biology,Natural sciences,Paper Finding,21000,training
+OSQ-21014,"what marker can distinguish macrophage, dendritic cells, and monocytes?",immunology,Medicine and health,Literature Understanding,21014,training
+OSQ-21044,Is one-way tracking and capture possible with optical satellite communications?,engineering,Computer science and engineering,Literature Understanding,21044,training
+OSQ-21089,What technical transfer challenges need to be addressed to fully realize the benefits of data portability for switching providers or platforms in healthcare from legal or GDPR Perspective?,medicine,Medicine and health,Literature Understanding,21089,training
+OSQ-21109,How many types of crystal structures are there in nature?,engineering,Computer science and engineering,Literature Understanding,21109,training
+OSQ-21134,what are the main approaches to redesigning curriculum that high ranking researchers are advocating to combat AI misuse in higher education?,education,Education and humanities,Literature Understanding,21134,training
+OSQ-21190,"What is Connected, Cooperative, and Autonomous Mobility (CCAM)?",engineering,Computer science and engineering,Literature Understanding,21190,training
+OSQ-21206,"Can you find 5 articles about the latest developments in EEG signal (EEG, fMRI, MEG, etc.) acquisition and processing techniques in the last 5 years (2021~2025)?",neuroscience,Natural sciences,Paper Finding,21206,training
+OSQ-21219,What is the relationship between GLP-1 and muscle loss?,medicine,Medicine and health,Literature Understanding,21219,training
+OSQ-21274,What is the relationship between cosmetics and pharmaceutical compounds?,chemistry,Natural sciences,Literature Understanding,21274,training
+OSQ-21306,What ions can replace the Si4+ ion in a tetrahedron?,chemistry,Natural sciences,Literature Understanding,21306,training
+OSQ-21329,What recommendations do you have regarding the impact of TQM principles on customer satisfaction?,business,Economics and business,Literature Understanding,21329,training
+OSQ-21335,What data analysis tool are the most accurate for an appraisal of a mixed methodology research study?,research methodology,Other disciplines,Literature Understanding,21335,training
+OSQ-21369,what can you tell me about grafted fruit trees?,agriculture,Natural sciences,Literature Understanding,21369,training
+OSQ-21392,What are the effects of extreme weather events on environmental attitudes and behavior?,psychology,Psychology and social sciences,Literature Understanding,21392,training
+OSQ-21405,What are differences between first and second pregnancies in humans?,medicine,Medicine and health,Literature Understanding,21405,training
+OSQ-21440,What do current battery recyclers in the US sell their battery materials for?,environmental science,Natural sciences,Literature Understanding,21440,training
+OSQ-21445,why do we need many types of topological invariants?,math,Other disciplines,Literature Understanding,21445,training
+OSQ-21453,"Are there Research papers that state  the technical reasons for choosing the RAN  architecture instead of the Core architecture, to implement resource allocation techniques?",engineering,Computer science and engineering,Paper Finding,21453,training
+OSQ-21527,how does the type of task affect peoples' trust in generative AI systems and their willingness to use them?,psychology,Psychology and social sciences,Literature Understanding,21527,training
+OSQ-21575,"does existing cybersecurity models suffer from key limitations such as Lack of Deception-Based Defenses, Inefficient Honeypot Utilization , False Positive Overhead ,and lack of Economic Feasibility?",computer science,Computer science and engineering,Literature Understanding,21575,training
+OSQ-21681,how is learning from experience related to personality change?,psychology,Psychology and social sciences,Literature Understanding,21681,training
+OSQ-21715,Can you find me review paper on how can we change our assement to combat with AI in education?,education,Education and humanities,Paper Finding,21715,training
+OSQ-21759,What is the impact of municipal bonds on New York state’s economy?,finance,Economics and business,Literature Understanding,21759,training
+OSQ-21788,"what is blended learning and benefits,impact, scale, statistics ?",education,Education and humanities,Literature Understanding,21788,training
+OSQ-21798,"are drugs with D2 activity, agonists and antagonists, used in the treatment of neurodegenerative diseases?",medicine,Medicine and health,Literature Understanding,21798,training
+OSQ-21873,is it important to provide patients with open exploration of their values and treatment preferences earlier into their treatment?,medicine,Medicine and health,Literature Understanding,21873,training
+OSQ-21898,What model is more good on interest rate derivatives market what if underlying is libor?,finance,Economics and business,Literature Understanding,21898,training
+OSQ-21950,"How can one provide a comprehensive overview of human papillomavirus (HPV), including its virological characteristics, historical context, modes of transmission, and public health impact, while also analyzing its global epidemiology—such as infection rates, demographic and geographic disparities in prevalence, and high-risk populations—using evidence from the World Health Organization (WHO), with specific references to their reports, guidelines, or publications?",medicine,Medicine and health,Literature Understanding,21950,training
+OSQ-21962,How has the gastronomy sector developed historically and how has its structure been affected?,business,Economics and business,Literature Understanding,21962,training
+OSQ-22009,Can you check for prior work on puretone audiometry performed in masking noise and how normal hearing and hearing impaired persons respond to this?,medicine,Medicine and health,Literature Understanding,22009,training
+OSQ-22079,What are some papers that give reasons for doubting the Riemann Hypothesis?,math,Other disciplines,Paper Finding,22079,training
+OSQ-22137,Has anyone investigated the concept that art contains artists’ internal mind and beholders re-experience it?,social sciences,Psychology and social sciences,Literature Understanding,22137,training
+OSQ-22243,How often do Moroccan EFL students read in English?,applied linguistics,Education and humanities,Literature Understanding,22243,training
+OSQ-22245,How can an LLM with its limited context be used in RAG applications with large documents where multiple retrieved documents of multiple pages each describing detailed guidelines and protocols wouldn't fit into the context window?,computer science,Computer science and engineering,Literature Understanding,22245,training
+OSQ-22262,"What legal and ethical  considerations have been enacted in the consideration of inclusive assessment practices, particularly in the UK, and where do the Individuals with Disabilities Education Act (IDEA) and Section 504 of the Rehabilitation Act fall in place?",education,Education and humanities,Literature Understanding,22262,training
+OSQ-22296,What role does inclusive leadership play in enhancing participation and voice for underrepresented groups in committee settings?,business,Economics and business,Literature Understanding,22296,training
+OSQ-22323,How does erosion affect the stability and heat retention capacity of geothermal fields?,earth sciences,Natural sciences,Literature Understanding,22323,training
+OSQ-22407,Which impact evaluation methodologies and indicators are used in the scientific literature to assess co-produced rural development projects involving digital technologies?,social sciences,Psychology and social sciences,Literature Understanding,22407,training
+OSQ-22581,Can category theory provide a framework for composably verifying human activities in tokenized systems?,math,Other disciplines,Literature Understanding,22581,training
+OSQ-22591,"How can Information and Communication Technology (ICT) tools be effectively integrated into reading activities for EFL learners, and what are the underlying reasons for their implementation?",education,Education and humanities,Literature Understanding,22591,training
+OSQ-22607,What are best practices for ADHD diagnosis in preschool-aged children?,medicine,Medicine and health,Literature Understanding,22607,training
+OSQ-22619,Is self-regulation intervention effective with young learners?,education,Education and humanities,Literature Understanding,22619,training
+OSQ-22695,"How does the tension between individuality and belonging evolve across early, middle, and late adolescence?",psychology,Psychology and social sciences,Literature Understanding,22695,training
+OSQ-22744,Do you know what the other functions of dopamine in the dorsal hippocampus are in relation to reward?,neuroscience,Natural sciences,Literature Understanding,22744,training
+OSQ-22778,what is the state of the art for the funding decision process for scientic research projects when comparing submissions within a tender and when comparing with past funded projects to find similar and dissimilar projects which are worthy to include in the further review process?,science policy,Other disciplines,Literature Understanding,22778,training
+OSQ-22833,Which nanometer technology does jetson orin nano use?,engineering,Computer science and engineering,Literature Understanding,22833,training
+OSQ-22842,What is the role of Principals in a contract of articles?,social sciences,Psychology and social sciences,Literature Understanding,22842,training
+OSQ-22890,Why does voltage attenuation occur in lithium-rich cathode materials?,engineering,Computer science and engineering,Literature Understanding,22890,training
+OSQ-22929,What's the range of temporal compression factors that have been observed in hippocampal replay experiments?,neuroscience,Natural sciences,Literature Understanding,22929,training
+OSQ-22938,How can I propagate order probability through supply chain?,math,Other disciplines,Literature Understanding,22938,training
+OSQ-23056,Is there research on why it is important to involve caregivers of young people involved in or entitled to child protection in research?,social sciences,Psychology and social sciences,Paper Finding,23056,training
+OSQ-23088,What kind of classroom environment fosters fluency in foreign language learning?,education,Education and humanities,Literature Understanding,23088,training
+OSQ-23266,how to build reasoning ability for LLMs?,computer science,Computer science and engineering,Literature Understanding,23266,training
+OSQ-23279,"is there any literature available about the comprehensive integrated exam for undergraduate nursing in which health assessment, pharmacology and pathophysiology are assessed in one exam?",education,Education and humanities,Paper Finding,23279,training
+OSQ-23363,Does stress take years off your life?,medicine,Medicine and health,Literature Understanding,23363,training
+OSQ-23405,Can you suggest 3 papers that examine AI for clinical trials?,medicine,Medicine and health,Paper Finding,23405,training
+OSQ-23425,How can we train healthcare professionals and elderly patients on best practices for data security and privacy?,information science,Computer science and engineering,Literature Understanding,23425,training
+OSQ-23485,"How much nickel, lithium, and cobalt does the US currently import for battery manufacturing?",finance,Economics and business,Literature Understanding,23485,training
+OSQ-23508,Are there any measures or policies of Australia government to support the digital transformation of Australian universities?,social sciences,Psychology and social sciences,Literature Understanding,23508,training
+OSQ-23604,How do learning happen in the brain?,neuroscience,Natural sciences,Literature Understanding,23604,training
+OSQ-23631,What do you suggest about the role of tire recycling in protecting the environment?,environmental science,Natural sciences,Literature Understanding,23631,training
+OSQ-23766,Can trampoline exercise be a tool to improve physical fitness over other exercises?,sports science,Medicine and health,Literature Understanding,23766,training
+OSQ-23777,How can general definitions of professionalism be adapted to the chef profession?,business,Economics and business,Literature Understanding,23777,training
+OSQ-23887,is it harder to come up with response words to negative stimulus words in word association test?,psychology,Psychology and social sciences,Literature Understanding,23887,training
+OSQ-23926,How many T cells are there in mice?,immunology,Medicine and health,Literature Understanding,23926,training
+OSQ-23956,can you help me with information on fruit trees?,agriculture,Natural sciences,Literature Understanding,23956,training
+OSQ-24023,could you find some articles concern about the difference between tumor tissue and normal tissue using single cell sequencing?,biology,Natural sciences,Paper Finding,24023,training
+OSQ-24058,Are unbalanced macronutrient and fatty acid distribution harm for health?,nutrition science,Medicine and health,Literature Understanding,24058,training
+OSQ-24125,How can professionalism be viewed from a legal perspective?,social sciences,Psychology and social sciences,Literature Understanding,24125,training
+OSQ-24193,Is DASH DIET good for early CKD patients?,medicine,Medicine and health,Literature Understanding,24193,training
+OSQ-24198,Is there remarkable research papers exploring mechanical metamaterials by utilizing origami structures and computational design after 2021?,engineering,Computer science and engineering,Paper Finding,24198,training
+OSQ-24271,what the origin of  the gradient descent algorithm ?,math,Other disciplines,Literature Understanding,24271,training
+OSQ-24284,what cryogel can be use in orthopaedic field?,engineering,Computer science and engineering,Literature Understanding,24284,training
+OSQ-24417,What are some effective ways for men to support and enhance a woman's overall physical and emotional satisfaction during intimate moments?,psychology,Psychology and social sciences,Literature Understanding,24417,training
+OSQ-24421,What is the relation between Spinoza's philosophy and Donald Hoffman's Interface Theory of Perception?,social sciences,Psychology and social sciences,Literature Understanding,24421,training
+OSQ-24500,What Molecular Dynamics topics would be relevant to provide background on when discussing using MD for the simulation of nucleation of crystalline phases?,physics,Natural sciences,Literature Understanding,24500,training
+OSQ-24590,What is the relationship between language learning aptitude and the Big 5 personality traits?,psychology,Psychology and social sciences,Literature Understanding,24590,training
+OSQ-24694,has anyone tried to automatically extract LI-RADS category from a radiology report using chatGPT?,medicine,Medicine and health,Paper Finding,24694,training
+OSQ-24726,will open-mindedness lead to future-oriented thinking?,psychology,Psychology and social sciences,Literature Understanding,24726,training
+OSQ-24736,What wearable sensors and other types methods are used to detect running fatigue?,sports science,Medicine and health,Literature Understanding,24736,training
+OSQ-24742,What does a chef need to call as a professional?,arts,Education and humanities,Literature Understanding,24742,training
+OSQ-24807,How does monetary policy affect wealth distribution?,finance,Economics and business,Literature Understanding,24807,training
+OSQ-24858,How has literature discussed AI as a design material?,arts,Education and humanities,Literature Understanding,24858,training
+OSQ-24967,Why is RAN needed in resource allocation rather than Core in 5g networks?,engineering,Computer science and engineering,Literature Understanding,24967,training
+OSQ-25070,why is computer vision biomass monitoring important for future indoor farming applications?,agriculture,Natural sciences,Literature Understanding,25070,training
+OSQ-25089,How is design thinking used in mathematics teaching?,education,Education and humanities,Literature Understanding,25089,training
+OSQ-25183,Can you find papers that give more details about B. cenocepacia effectors that are relevant for human infections?,biology,Natural sciences,Paper Finding,25183,training
+OSQ-25245,Does fruit and vegetable intake during childhood impact cognition in adulthood?,nutrition science,Medicine and health,Literature Understanding,25245,training
+OSQ-25246,"what are the factors which contribute to the performace of teams or Communities of Practice, particularly in research (academic) contexts?",organizational behavior,Psychology and social sciences,Literature Understanding,25246,training
+OSQ-25264,What is the impact of epistemology in the study of geoeconomics?,social sciences,Psychology and social sciences,Literature Understanding,25264,training
+OSQ-25295,What predicts whether a business adopts blockchain technology?,business,Economics and business,Literature Understanding,25295,training
+OSQ-25314,What are the differences in fusion detection between DNA and RNA in circulating tumor DNA?,biology,Natural sciences,Literature Understanding,25314,training
+OSQ-25362,What factors are effective when debunking disinformation on X(Twitter)?,social sciences,Psychology and social sciences,Literature Understanding,25362,training
+OSQ-25481,Has anyone tried to fuse more than three modalities in remote sensing tasks?,earth sciences,Natural sciences,Literature Understanding,25481,training
+OSQ-25625,how is the research landscape on AI Agent for translation looking?,computer science,Computer science and engineering,Literature Understanding,25625,training
+OSQ-25780,How do natural calamities such as cyclones or earthquakes affect wind farm infrastructure and operational continuity?,engineering,Computer science and engineering,Literature Understanding,25780,training
+OSQ-25843,Who are the major suppliers of virgin battery materials to US battery manufacturers?,finance,Economics and business,Literature Understanding,25843,training
+OSQ-25859,Who we assess reading aloud in second language?,applied linguistics,Education and humanities,Literature Understanding,25859,training
+OSQ-25874,Will the Oscillating granulator machine affect the dissolution of the drug after Eudragit coating?,medicine,Medicine and health,Literature Understanding,25874,training
+OSQ-26350,What software or analytical tools have been used to process data in the field of pet loss and grief?,psychology,Psychology and social sciences,Literature Understanding,26350,training
+OSQ-26452,What is the effectiveness of targeted learning management system (LMS) interventions in improving customer retention among eCommerce customers who have experienced negative fresh produce purchases?,business,Economics and business,Literature Understanding,26452,training
+OSQ-26503,Does the martensitic transformation in pure iron belong to the strong first-order phase transition?,engineering,Computer science and engineering,Literature Understanding,26503,training
+OSQ-26582,Do college students who use LLMs have better learning outcomes of critical thingking?,education,Education and humanities,Literature Understanding,26582,training
+OSQ-26809,"What research is there into normal readers’ (that is, not professional critics, either academics and journalists) reviews of books (literature)?",arts,Education and humanities,Paper Finding,26809,training
+OSQ-26839,"How can digital roles (e.g. digital human teachers, virtual tutors, etc.) work in synergy with gamification mechanisms to enhance student engagement and motivation in learning?",education,Education and humanities,Literature Understanding,26839,training
+OSQ-26960,What are the key technologies to focus on in the environmental and energy fields in 2023 and beyond?,environmental science,Natural sciences,Literature Understanding,26960,training
+OSQ-26980,what challenges brings generative AI to research libraries?,information science,Computer science and engineering,Literature Understanding,26980,training
+OSQ-27018,Does there exist a variant of column generation algorithm that does not solve the rmp to optimality so that the column is generated based on non optimal dual values?,math,Other disciplines,Literature Understanding,27018,training
+OSQ-27088,Do people with chronic stroke who do more independent practice increase their activity compared to those who do less?,medicine,Medicine and health,Literature Understanding,27088,training
+OSQ-27131,Can potential attackers in the health Internet of Things alter device settings in ways that could have serious consequences for patients?,computer science,Computer science and engineering,Literature Understanding,27131,training
+OSQ-27151,"Which papers have studied distribution shifts in machine learning systems: "" More broadly, the project aims to develop understanding of the sensitivity of downstream components to the replacement of upstream components in machine learning systems""?",computer science,Computer science and engineering,Paper Finding,27151,training
+OSQ-27214,How does bird imagery in Romantic poetry reflect an anthropocentric view of spirituality and human transcendence?,literature,Education and humanities,Literature Understanding,27214,training
+OSQ-27273,How does the relative humidity of the air influence geothermal heat exchange and system performance?,engineering,Computer science and engineering,Literature Understanding,27273,training
+OSQ-27303,How can we improve accuracy in Hyperdimensional Computing aka Vector-Symbolic Architectures?,computer science,Computer science and engineering,Literature Understanding,27303,training
+OSQ-27344,Which is the crystal structure of GaP nanowires?,engineering,Computer science and engineering,Literature Understanding,27344,training
+OSQ-27350,How does precipitation help clean panels or cause damage during extreme weather events?,engineering,Computer science and engineering,Literature Understanding,27350,training
+OSQ-27385,What soil factors are important to determine what can grow?,agriculture,Natural sciences,Literature Understanding,27385,training
+OSQ-27475,Can we starting from the spin texture in reciprocal space obtained from DFT calculations using SIESTA determine the existence of Skrymions and give us more insights about the dynamics of the magnetic properties of ferromagnetic and heavy metals heterosturcuttres?,physics,Natural sciences,Literature Understanding,27475,training
+OSQ-27519,Does garlic help against mold in the potting soil?,agriculture,Natural sciences,Literature Understanding,27519,training
+OSQ-27563,"Can you suggest 10 papers that are about the current status of Alzheimer's disease and depression research based on machine learning methods, deep learning methods and brain signals (EEG and fMRI, etc)?",neuroscience,Natural sciences,Paper Finding,27563,training
+OSQ-27583,"How does Streptomyces scabiei dynamically rewire its transcriptional and metabolic networks in planta to orchestrate a successful infection cycle on potato tubers, deploy secondary virulence factors, and evade host defenses, thereby revealing novel molecular choke points exploitable for targeted bio-control strategies?",biology,Natural sciences,Literature Understanding,27583,training
+OSQ-27703,How does the israelite used quotation technique in the Bible inspired from babylonian during and after exile?,social sciences,Psychology and social sciences,Literature Understanding,27703,training
+OSQ-27706,"what are statistical techniques to deal with the dependent variable's unbalanced distribution, when performing logistic regression analysis?",math,Other disciplines,Literature Understanding,27706,training
+OSQ-27750,is there some paper related to CBO using mckean-viasov type sde?,math,Other disciplines,Paper Finding,27750,training
+OSQ-27802,Are there any papers or research reports related to the trends regarding the existence of R&D and corporate growth in this area?,business,Economics and business,Paper Finding,27802,training
+OSQ-27923,can you explai how to develop a PDE based on Timoshenko beam theorem?,engineering,Computer science and engineering,Literature Understanding,27923,training
+OSQ-27958,How to train language models to be better at code?,computer science,Computer science and engineering,Literature Understanding,27958,training
+OSQ-27967,Why is stress management important in the chef profession?,occupational health,Medicine and health,Literature Understanding,27967,training
+OSQ-27998,What data structures are commonly used to solve the Range Minimum Query (RMQ) problem?,computer science,Computer science and engineering,Literature Understanding,27998,training
+OSQ-28035,How is artificial intelligence being utilized to enhance the diagnosis and treatment of sleep apnea?,medicine,Medicine and health,Literature Understanding,28035,training
+OSQ-28088,How can workforce training and educational systems evolve to adapt to increasing AI integration in professional environments?,education,Education and humanities,Literature Understanding,28088,training
+OSQ-28091,"has there any paper tried to detect eye diseases for animals(stocks or pets) with ""lightweightening deep learning models""?",computer science,Computer science and engineering,Paper Finding,28091,training
+OSQ-28149,How many respondents does each survey need to be reputable?,math,Other disciplines,Literature Understanding,28149,training
+OSQ-28225,Can you suggest any papers studying the relationship between stock price syncronisity (or co-movement) and earnings qualit?,finance,Economics and business,Paper Finding,28225,training
+OSQ-28303,Can K-Fold cross validation be used with time series data?,math,Other disciplines,Literature Understanding,28303,training
+OSQ-28360,How Information Retrieval Techniques can improve the load forecasting in smart grids?,computer science,Computer science and engineering,Literature Understanding,28360,training
+OSQ-28473,Does amino acid infusion improve nutrition status?,medicine,Medicine and health,Literature Understanding,28473,training
+OSQ-28521,"What types of data (medical images, clinical data, biomarkers) are most effective for training Deep Learning models for Sjögren’s syndrome diagnosis?",medicine,Medicine and health,Literature Understanding,28521,training
+OSQ-28579,How to better control the defects of sol-gel silica antireflection film?,engineering,Computer science and engineering,Literature Understanding,28579,training
+OSQ-28619,How to shortened scanning duration in dynamic PET?,medicine,Medicine and health,Literature Understanding,28619,training
+OSQ-28697,What kind of precoding method (such as Time Reversal) is considered for underwater acoustic communication?,engineering,Computer science and engineering,Literature Understanding,28697,training
+OSQ-28705,Do Chinese American adults experience higher intensity care during their end-of-life treatment?,medicine,Medicine and health,Literature Understanding,28705,training
+OSQ-28707,is Vitamin D3 testing device gived real resulet?,medicine,Medicine and health,Literature Understanding,28707,training
+OSQ-28751,can you give me more updated papers on this topic Constraining black hole spins with gravitational-wave observations after tiwari et al 2018?,physics,Natural sciences,Paper Finding,28751,training
+OSQ-28782,"How unique is science, technology and innovation policy in terms of the concept of 'directionality' compared to other public policies?",social sciences,Psychology and social sciences,Literature Understanding,28782,training
+OSQ-28820,what is the cornerstone study showing that induction of labor past 39 weeks is helpful?,medicine,Medicine and health,Paper Finding,28820,training
+OSQ-28881,Does number of luggage affect the choice of transportation modes to access airports?,transportation studies,Computer science and engineering,Literature Understanding,28881,training
+OSQ-28928,"Which topics of propaganda, disinformation, or conspiracy theories do you think are likely to erode trust in society?",social sciences,Psychology and social sciences,Literature Understanding,28928,training
+OSQ-28985,Is there any literature that examines changes in testing frequency before and after drug labeling changes?,medicine,Medicine and health,Paper Finding,28985,training
+OSQ-29109,Have there been any reports of administering ethanol intracerebroventricularly to rats or mice and measuring sleep?,neuroscience,Natural sciences,Paper Finding,29109,training
+OSQ-29153,How have Latin American and European countries engaged within the United Nations Human Rights Council?,social sciences,Psychology and social sciences,Literature Understanding,29153,training
+OSQ-29166,How does the use of AI tools like ChatGPT in higher education create a vicious cycle that undermines academic integrity?,education,Education and humanities,Literature Understanding,29166,training
+OSQ-29169,What is quality assessment in systematic review and why is it important?,research methodology,Other disciplines,Literature Understanding,29169,training
+OSQ-29181,Is there any connection between Semi-Poisson and ergodicity or mixing?,math,Other disciplines,Literature Understanding,29181,training
+OSQ-29204,How can Knowledge Graph and ontology can be used to better understand the driving scene of a vehicle and then bring a better safety ?,computer science,Computer science and engineering,Literature Understanding,29204,training
+OSQ-29213,HOw how can i build a  socio constructivis and humanist educative model?,education,Education and humanities,Literature Understanding,29213,training
+OSQ-29217,"Does the latest papers on OMNIFOLD, and the ATLAS study using omnifold, give a detailed rundown on it's uncertainties being compared to iterative bayesian unfolding?",physics,Natural sciences,Literature Understanding,29217,training
+OSQ-29221,"What is the relationship between formative assessment practices, class size, and learning outcomes in higher education settings with high student-to-faculty ratios?",education,Education and humanities,Literature Understanding,29221,training
+OSQ-29235,What are the leading thoughts about how to teach computer science to college students in the age of generative AI?,education,Education and humanities,Literature Understanding,29235,training
+OSQ-29294,what use male rats in pharmacokinetics studies?,medicine,Medicine and health,Literature Understanding,29294,training
+OSQ-29339,what the complexity of unity of the being and how plotinius overcome this problem?,social sciences,Psychology and social sciences,Literature Understanding,29339,training
+OSQ-29353,what th2-associated gene will be upregulated in ILC2 by allergen challenge?,immunology,Medicine and health,Literature Understanding,29353,training
+OSQ-29468,What's the best algorithm to factor polynomials?,math,Other disciplines,Literature Understanding,29468,training
+OSQ-29516,How do air vehicles impact atmospheric conditions or environmental factors affecting geothermal energy systems?,environmental science,Natural sciences,Literature Understanding,29516,training
+OSQ-29546,What resistance exercises have the most health benefits and strongest evidence for health benefits?,sports science,Medicine and health,Literature Understanding,29546,training
+OSQ-29810,Is there any research about why instructors don't collect more frequent student feedback?,education,Education and humanities,Paper Finding,29810,training
+OSQ-29884,how do you find the inverse of a number?,math,Other disciplines,Literature Understanding,29884,training
+OSQ-29889,Can you use generative AI in microscopy imaging in medicine?,medicine,Medicine and health,Literature Understanding,29889,training
+OSQ-29944,What are some papers that show that debating is better than looking for learning or reflecting topics?,education,Education and humanities,Paper Finding,29944,training
+OSQ-29953,How can AI and mathematicians effectively collaborate to discover new math theorems?,math,Other disciplines,Literature Understanding,29953,training
+OSQ-30077,can you find the latest 3 papers on AI in clinical diagnosis?,medicine,Medicine and health,Paper Finding,30077,training
+OSQ-30107,what is the effect of level of education on second language acqusition?,social sciences,Psychology and social sciences,Literature Understanding,30107,training
+OSQ-30137,are there any studies on offenders' psycological defferences between stranger rape and aqueintace rape?,social sciences,Psychology and social sciences,Paper Finding,30137,training
+OSQ-30169,What is needed to build a fashion industry that supports environmental sustainability and social responsibility?,business,Economics and business,Literature Understanding,30169,training
+OSQ-30382,what natural remedies have been shown to be effective at treatin SIBO?,medicine,Medicine and health,Literature Understanding,30382,training
+OSQ-30444,Can you explain how for-profit colleges operate successfully?,education,Education and humanities,Literature Understanding,30444,training
+OSQ-30459,What predicts the adoption of blockchain technology by businesses in the United States?,business,Economics and business,Literature Understanding,30459,training
+OSQ-30478,Are there studies to compare effectiveness of subsidy and tax credit for promoting R&D?,finance,Economics and business,Paper Finding,30478,training
+OSQ-30533,What is the best approach to infer a causal structural model or a causal graph from purely time-series logging data?,math,Other disciplines,Literature Understanding,30533,training
+OSQ-30583,What is reproducibility in science and how does this differ between academic research and corporate research?,philosophy of science,Other disciplines,Literature Understanding,30583,training
+OSQ-30614,How to prevent or manage HD patients’ osteoporosis?,medicine,Medicine and health,Literature Understanding,30614,training
+OSQ-30708,Why is it important to organise the workflow in the chef profession?,arts,Education and humanities,Literature Understanding,30708,training
+OSQ-30782,how do we understand  Perceptual Accuracy in Micro Expression Recognition Systems?,computer science,Computer science and engineering,Literature Understanding,30782,training
+OSQ-30914,do investor prefers high dividend yield stocks when interest rates are high?,finance,Economics and business,Literature Understanding,30914,training
+OSQ-30943,do higher loading rates lead to quicker fatigue failure?,engineering,Computer science and engineering,Literature Understanding,30943,training
+OSQ-30951,is XRP the banking token of the future?,finance,Economics and business,Literature Understanding,30951,training
+OSQ-30963,are there any observation protocols examining cognitive discourse functions in the classroom?,education,Education and humanities,Literature Understanding,30963,training
+OSQ-30986,How can teaching be tailored to student learning styles?,education,Education and humanities,Literature Understanding,30986,training
+OSQ-31027,"Did west offer any aid, including supplies of food during the famine of Holodomor(1932-1933)?",social sciences,Psychology and social sciences,Literature Understanding,31027,training
+OSQ-31028,Does infant cognition predict adiposity in adulthood?,psychology,Psychology and social sciences,Literature Understanding,31028,training
+OSQ-31048,"how can I perform a t-test and a f-test, and what is the acceptance criteria for both?",math,Other disciplines,Literature Understanding,31048,training
+OSQ-31107,Could you provide the main articles on matching markets?,finance,Economics and business,Paper Finding,31107,training
+OSQ-31200,What are the principles of differentiated instruction and how have they been implemented into different higher education curriculums and programs in the last five years?,education,Education and humanities,Literature Understanding,31200,training
+OSQ-31467,What are the differences in rainfall components between Japan and Southeast Asia?,physics,Natural sciences,Literature Understanding,31467,training
+OSQ-31508,Do Kubo  Ereaders help improve students reading skills?,education,Education and humanities,Literature Understanding,31508,training
+OSQ-31524,Are there any examples of hydroxide to oxide conversion taking place at low temperatures (around 100 °C or lower)?,chemistry,Natural sciences,Literature Understanding,31524,training
+OSQ-31544,What papers offer a philosophical insight into sexual consent?,social sciences,Psychology and social sciences,Paper Finding,31544,training
+OSQ-31607,Have the dynamics of boolean networks with self-interactions and multi-node interactions been studied in the field of physics of disordered systems in the past 4 years?,physics,Natural sciences,Paper Finding,31607,training
+OSQ-31672,What are the key technologies to focus on in the materials sector in 2023 and beyond?,engineering,Computer science and engineering,Literature Understanding,31672,training
+OSQ-31675,How will the green transformation affect the skills of the workforce?,finance,Economics and business,Literature Understanding,31675,training
+OSQ-31709,Can you suggest top papers related to how investment in private equity or venture capital affect U.S. wealth and income inequality?,finance,Economics and business,Paper Finding,31709,training
+OSQ-31822,How to do translation in low-source language in or before 2019?,computer science,Computer science and engineering,Literature Understanding,31822,training
+OSQ-31859,Can you please explain Information Temperature in the context of measuring complexity in a text?,information science,Computer science and engineering,Literature Understanding,31859,training
+OSQ-31877,What does current research indicated are the most important leadership factors to assess in a Leadership 360?,business,Economics and business,Literature Understanding,31877,training
+OSQ-31880,"Does Filial piety reflect the expectation of respect, caregiving, and deference to elders, often prioritizing family decision-making over individual autonomy?",social sciences,Psychology and social sciences,Literature Understanding,31880,training
+OSQ-31942,What is the DESNT subtyping schema for prostate cancer and how does it work?,medicine,Medicine and health,Literature Understanding,31942,training
+OSQ-31977,Why the concept of the invisible church is controversial?,theology,Education and humanities,Literature Understanding,31977,training
+OSQ-32055,What key technologies will see rapid growth after 2050?,technology studies,Computer science and engineering,Literature Understanding,32055,training
+OSQ-32124,Are there any papers that assess the future impact of the use of AI in business on the IT workforce shortage and economic climate in Japan?,business,Economics and business,Paper Finding,32124,training
+OSQ-32182,How might a historian use knowledge graphs  to facilitate research?,digital humanities,Education and humanities,Literature Understanding,32182,training
+OSQ-32271,what are the research gaps on Undernutrition in Orphan Children Aged 6-59 Months?,medicine,Medicine and health,Literature Understanding,32271,training
+OSQ-32293,Which frequency characteristics of seismic P-wave can be used to distinguish it from other waves?,earth sciences,Natural sciences,Literature Understanding,32293,training
+OSQ-32316,Has anyone studied the relationship between self-efficacy and attitude towards plagiarism?,psychology,Psychology and social sciences,Paper Finding,32316,training
+OSQ-32346,How do you compute the Black–Scholes model?,finance,Economics and business,Literature Understanding,32346,training
+OSQ-32473,"What risks are associated with elderly care, including vulnerability to scams, sensitivity of health data, and the potential for stigma or discrimination?",gerontology,Medicine and health,Literature Understanding,32473,training
+OSQ-32514,Are water-soluble substances more susceptible to hydrolysis in lysosomes?,biology,Natural sciences,Literature Understanding,32514,training
+OSQ-32575,How the relative humidity of the air can impact the performance of a PV panel?,engineering,Computer science and engineering,Literature Understanding,32575,training
+OSQ-32601,How can Generative AI transform the graphical modeling for electrical systems engineers?,engineering,Computer science and engineering,Literature Understanding,32601,training
+OSQ-32690,Does lane agility test evaluate COD ability?,sports science,Medicine and health,Literature Understanding,32690,training
+OSQ-32734,What kind of literature is evaluated by NOS?,medicine,Medicine and health,Literature Understanding,32734,training
+OSQ-32737,"How does progress toward degree (i.e., completing at least 30 credit hours an academic year) affect graduation and retention rates?",education,Education and humanities,Literature Understanding,32737,training
+OSQ-32767,Are there any papers that show that corporate research in the field of biotechnology is more strict about the reproducibility of science than academic research?,science policy,Other disciplines,Paper Finding,32767,training
+OSQ-32838,when is a first order logic not compact?,math,Other disciplines,Literature Understanding,32838,training
+OSQ-32869,Can you explain what Near Death Experiences are?,psychology,Psychology and social sciences,Literature Understanding,32869,training
+OSQ-32982,Are there any papers that discuss assertive behavior as one of the flexible options for coping with stress?,psychology,Psychology and social sciences,Paper Finding,32982,training
+OSQ-33146,"Is eugenol the main component of clove essential oil and does it have antiseptic, antimicrobial, and anesthetic properties?",chemistry,Natural sciences,Literature Understanding,33146,training
+OSQ-33178,Which feedstuffs (both traditional and newly developed approaches) lead to cattle emitting less methane through their digestion than when fed with conventional concentrated feed?,biology,Natural sciences,Literature Understanding,33178,training
+OSQ-33238,What is social media marketing after e-marketing?,marketing,Economics and business,Literature Understanding,33238,training
+OSQ-33250,are connected speech more difficult for L2 learners?,social sciences,Psychology and social sciences,Literature Understanding,33250,training
+OSQ-33253,Can hydroxyapatite ultralong nanowires be used for medical beauty filling injection?,engineering,Computer science and engineering,Literature Understanding,33253,training
+OSQ-33255,what improvements have we made on faster hashmaps?,computer science,Computer science and engineering,Literature Understanding,33255,training
+OSQ-33363,Would a weather station that can capture cloud coverage be useful to predict more accurately the electricity proiduction of a solar panel?,engineering,Computer science and engineering,Literature Understanding,33363,training
+OSQ-33440,"Where globally when it comes to cows, are the biggest problems with methane?",environmental science,Natural sciences,Literature Understanding,33440,training
+OSQ-33534,What is the role of multiple representations in science education?,education,Education and humanities,Literature Understanding,33534,training
+OSQ-33558,What studies have investigated the relationship between muscle fatigue and the occurrence of injury using logistic regression analysis?,sports science,Medicine and health,Paper Finding,33558,training
+OSQ-33578,"When amino acid thermal polymerization is used as a substrate for the BZ reaction, it ends up oscillating about 5 times with slow oscillation. Guess what causes this?",chemistry,Natural sciences,Literature Understanding,33578,training
+OSQ-33678,How to synthesize high TC superconductors with stress?,engineering,Computer science and engineering,Literature Understanding,33678,training
+OSQ-33682,What is the purpose of pursuing sustainable economic growth during a time of climate crisis?,finance,Economics and business,Literature Understanding,33682,training
+OSQ-33722,"Are there any works that explore using verifier models, or feasibility models in another name, to verify if a retrosynthesis plan is valid or not?",chemistry,Natural sciences,Literature Understanding,33722,training
+OSQ-33770,When are ground source heat pumps more effective than air source heat pumps?,engineering,Computer science and engineering,Literature Understanding,33770,training
+OSQ-33805,Can you find papers published since 2000 on Linguistic Semantics?,social sciences,Psychology and social sciences,Paper Finding,33805,training
+OSQ-33811,Have there been any reports of the use of solubilizing vehicles other than DMSO to administer hydrophobic compounds in intracerebroventricular administration studies in rats?,medicine,Medicine and health,Literature Understanding,33811,training
+OSQ-33848,what classes of molecules are in the qm9 dataset?,chemistry,Natural sciences,Literature Understanding,33848,training
+OSQ-34070,what kind of conditions affects human service requirement?,social sciences,Psychology and social sciences,Literature Understanding,34070,training
+OSQ-34113,How much protein does an adult need?,nutrition,Medicine and health,Literature Understanding,34113,training
+OSQ-34146,Is there relationship between spreading of disinformation and Pluralistic Ignorance ?,psychology,Psychology and social sciences,Literature Understanding,34146,training
+OSQ-34211,What is the effect of de-shocking eggs?,food science,Natural sciences,Literature Understanding,34211,training
+OSQ-34404,"What are the assumptions of the standard method used to estimate the stop signal reaction time, and is there evidence regarding whether those assumptions are violated?",psychology,Psychology and social sciences,Literature Understanding,34404,training
+OSQ-34407,How do students at school perceive the role and tasks of the school psychologist?,psychology,Psychology and social sciences,Literature Understanding,34407,training
+OSQ-34466,How Accurate are AI-Generated Diet Plans in Meeting Iron Requirements?,nutrition science,Medicine and health,Literature Understanding,34466,training
+OSQ-34588,Does obesity treatment reduce the incidence of tumor?,medicine,Medicine and health,Literature Understanding,34588,training
+OSQ-34590,how Alberto Romele views hermenutics in the digital age?,social sciences,Psychology and social sciences,Literature Understanding,34590,training
+OSQ-34600,does learning how to play a musical instrument boost intelligence levels in a person?,psychology,Psychology and social sciences,Literature Understanding,34600,training
+OSQ-34698,How can you measure sleep regularity in humans?,medicine,Medicine and health,Literature Understanding,34698,training
+OSQ-34731,Can you point me to literature about priors in Bayesian models for time series forecasting?,math,Other disciplines,Paper Finding,34731,training
+OSQ-34741,What supports are provided to those who need Japanese language support in Japan?,social sciences,Psychology and social sciences,Literature Understanding,34741,training
+OSQ-34771,"Why are colors for formal wear black, white and blue?",social sciences,Psychology and social sciences,Literature Understanding,34771,training
+OSQ-34794,"Why does the threshold voltage of the top gate IGZO TFT become negative as the channel length L decreases, apart from the short channel effect?",engineering,Computer science and engineering,Literature Understanding,34794,training
+OSQ-34804,Do you know a paper that test if LLM are able to self control via their prompt and modulating  their self attention on command ?,computer science,Computer science and engineering,Paper Finding,34804,training
+OSQ-34888,Can yolu find any datasets that have human matched tonsil and PBMC data?,immunology,Medicine and health,Literature Understanding,34888,training
+OSQ-34956,How can urine output of an individual be used to predict or attempt to understand how much water someone drank in a day?,physiology,Medicine and health,Literature Understanding,34956,training
+OSQ-34966,What is the role of the ventromedial prefrontal cortex?,neuroscience,Natural sciences,Literature Understanding,34966,training
+OSQ-35123,How do companies use AI to improve their master data management?,business,Economics and business,Literature Understanding,35123,training
+OSQ-35147,Are there any studies that have used databases to examine the efficacy of SGLT2 inhibitors for type 2 diabetes in Japanese people?,medicine,Medicine and health,Paper Finding,35147,training
+OSQ-35158,Are there any papers looking at mRNA expression of adiponectin in various tissues other than fat?,biology,Natural sciences,Paper Finding,35158,training
+OSQ-35181,Is there any research suggesting that faculty feel they're too busy to solicit and use feedback from students to adjust their teaching?,education,Education and humanities,Paper Finding,35181,training
+OSQ-35606,which characteristics has a high performance team?,business,Economics and business,Literature Understanding,35606,training
+OSQ-35614,How do air vehicles impact PV systems through shading or interference?,engineering,Computer science and engineering,Literature Understanding,35614,training
+OSQ-35630,Are there any research which compare the fungicidal activity of efinaconazole and tavaborole?,medicine,Medicine and health,Paper Finding,35630,training
+OSQ-35698,What are the advantages of Single-Sourcing compared to Multi-Sourcing?,business,Economics and business,Literature Understanding,35698,training
+OSQ-35782,How jet lag impact on preoptic area?,neuroscience,Natural sciences,Literature Understanding,35782,training
+OSQ-35795,What is a strong predictor of Type 2 diabetes for women who have had gestational diabetes?,medicine,Medicine and health,Literature Understanding,35795,training
+OSQ-35853,Have biomechanical models been used to estimated tissue strain and loading in realtime during robotic assisted rehabilitation?,medicine,Medicine and health,Literature Understanding,35853,training
+OSQ-35990,How does the algorithm DAMAS for beamforming works?,engineering,Computer science and engineering,Literature Understanding,35990,training
+OSQ-36098,Are there any paper to prove non-constant steady state solutions for the simple model of Keller-Siegel equations?,math,Other disciplines,Paper Finding,36098,training
+OSQ-36187,"Are there any cases of private companies addressing ethical, legal and societal issues (ELSI) of emerging technologies?",science and technology studies,Other disciplines,Literature Understanding,36187,training
+OSQ-36196,how do short term synaptic plasticity affect the sparseness of coding scheme in the brain?,neuroscience,Natural sciences,Literature Understanding,36196,training
+OSQ-36243,do cities with strong social safety nets and accessible public services tend to offer higher levels of satisfaction to their residents?,urban studies,Psychology and social sciences,Literature Understanding,36243,training
+OSQ-36260,"How was art affected in the nineteenth century by the Industrial Revolution, and how did artists express social and economic changes through their artwork, and was any change evident?",arts,Education and humanities,Literature Understanding,36260,training
+OSQ-36266,what papers show that the representations learnt by language models is gaussian?,computer science,Computer science and engineering,Paper Finding,36266,training
+OSQ-36321,What are the effective ways of designing reward functions in reinforcement learning applications?,computer science,Computer science and engineering,Literature Understanding,36321,training
+OSQ-36362,Does forward bending stimulate the parasympathetic nervous system?,physiology,Medicine and health,Literature Understanding,36362,training
+OSQ-36383,how intertextuality technique of postmodernism period  is applied on Heroes Of the Frontier novel?,literature,Education and humanities,Literature Understanding,36383,training
+OSQ-36421,"How do the diagnostic accuracy metrics (sensitivity, specificity, and predictive values) of ""Transvaginal ultrasound, Hysteroscopy, Cell based screening, Microtissue Sampling, Methylation and Other Biomarker-based Screening"" compare across different patient populations, and what factors influence their relative performance?",medicine,Medicine and health,Literature Understanding,36421,training
+OSQ-36423,has collagen as a nutritional supplement positive or negative effects for people?,nutrition,Medicine and health,Literature Understanding,36423,training
+OSQ-36447,Are there any studies comparing the toxicity of nickel ions and nickel oxide?,toxicology,Medicine and health,Paper Finding,36447,training
+OSQ-36484,"How do linguists and scholars define ""code switching""?",social sciences,Psychology and social sciences,Literature Understanding,36484,training
+OSQ-36547,Are there any good cases of responsible innovation in private companies for the last 5 years?,business,Economics and business,Literature Understanding,36547,training
+OSQ-36587,Can you point me to a paper that uses the multilayer perceptron to classify multiple texts as positive or negative?,computer science,Computer science and engineering,Paper Finding,36587,training
+OSQ-36610,what is the relationship between quality of life measures and type of treatment among men greater than 75 years of age being treated for prostate cancer?,medicine,Medicine and health,Literature Understanding,36610,training
+OSQ-36626,What is the role of ontologies in the development of scientific theories?,philosophy of science,Other disciplines,Literature Understanding,36626,training
+OSQ-36641,How does the integration of digital technologies in journalism education impact the development of key competencies for employability in today's job market?,education,Education and humanities,Literature Understanding,36641,training
+OSQ-36654,Can you suggest three papers that offer best practices for increasing student reading for pleasure in a high school setting?,education,Education and humanities,Paper Finding,36654,training
+OSQ-36677,How do we construct algebraic quasi-cyclic codes?,math,Other disciplines,Literature Understanding,36677,training
+OSQ-36798,"How many global plate tectonic reconstruction models are there, what are them?",earth sciences,Natural sciences,Literature Understanding,36798,training
+OSQ-36854,Could you please tell us about your research into methods for evaluating the loads that tsunami debris can cause when it hits a structure?,engineering,Computer science and engineering,Literature Understanding,36854,training
+OSQ-36957,Have anyone used lagrangian neural networks in legged robot?,robotics,Computer science and engineering,Literature Understanding,36957,training
+OSQ-37152,How are gender roles depicted in Shōnen and Shōjo Manga over the past 10 years?,social sciences,Psychology and social sciences,Literature Understanding,37152,training
+OSQ-37218,what evidence shows how alternate assessments compare to written exams in a professional certification context?,education,Education and humanities,Literature Understanding,37218,training
+OSQ-37238,How does air quality impact the efficiency and maintenance of wind turbines?,engineering,Computer science and engineering,Literature Understanding,37238,training
+OSQ-37336,Can you identify three papers that compare and contrast the psychological value of expressive writing and visual arts?,psychology,Psychology and social sciences,Paper Finding,37336,training
+OSQ-37443,How has empathy been shown to influence disciplinary actions in leadership or management?,business,Economics and business,Literature Understanding,37443,training
+OSQ-37535,What are the examples of consensus studies (e.g. Delphi consensus) focusing on the impact of milk on cognitive function and GI functions?,nutrition science,Medicine and health,Paper Finding,37535,training
+OSQ-37537,What impacts the time it takes students to receive special ed services?,education,Education and humanities,Literature Understanding,37537,training
+OSQ-37588,Are there any studies on social skills training for children with intellectual disabilities that show how differences in the motivation of program participants affect the outcomes?,psychology,Psychology and social sciences,Paper Finding,37588,training
+OSQ-37682,"Where in the literature are double categorical polynomials, in the sense of certain double functors on presheaf double categories, studied in the literature?",math,Other disciplines,Paper Finding,37682,training
+OSQ-37706,"Did Sherlock Holmes engage in deduction, or would it more appropriately be called abduction?",social sciences,Psychology and social sciences,Literature Understanding,37706,training
+OSQ-37897,Can you suggest latest paper on the mathematical theory about relations with generalization loss and SGD?,math,Other disciplines,Paper Finding,37897,training
+OSQ-37903,How to manage HD patients’ pruritic sensation?,medicine,Medicine and health,Literature Understanding,37903,training
+OSQ-38069,Should media and information literacy be combined into a single subject?,education,Education and humanities,Literature Understanding,38069,training
+OSQ-38070,Can the unfalsified control be applied to autonomous underwater vehicles?,engineering,Computer science and engineering,Literature Understanding,38070,training
+OSQ-38143,How do phase differences between stimulated brain regions influence the modulation of BOLD activity during tACS?,neuroscience,Natural sciences,Literature Understanding,38143,training
+OSQ-38167,Can you suggest 3 papers that can evaluate and compare the lexical diversity of generated text output?,computer science,Computer science and engineering,Paper Finding,38167,training
+OSQ-38196,Does allopregnanolone induce BDNF expression in hippocampus?,neuroscience,Natural sciences,Literature Understanding,38196,training
+OSQ-38476,How many accidents related to bicycle happens?,medicine,Medicine and health,Literature Understanding,38476,training
+OSQ-38501,"Do you think that social division is one of the negative impacts caused by propaganda, disinformation, and conspiracy theories?",social sciences,Psychology and social sciences,Literature Understanding,38501,training
+OSQ-38576,What does the concept of cultural tourism entail?,tourism studies,Economics and business,Literature Understanding,38576,training
+OSQ-38599,Why conducting surveys in Educational research is important?,education,Education and humanities,Literature Understanding,38599,training
+OSQ-38618,What can be the activities done by an adolescent while undergoing Motivational Enhancement Therapy?,psychology,Psychology and social sciences,Literature Understanding,38618,training
+OSQ-38621,What was John Calvin view on Free Will?,theology,Education and humanities,Literature Understanding,38621,training
+OSQ-38625,When and why P wave changes to S wave at the boundary of the Earth?,earth sciences,Natural sciences,Literature Understanding,38625,training
+OSQ-38672,what's the state of the art of viral marketing models?,marketing,Economics and business,Literature Understanding,38672,training
+OSQ-38708,can you suggest 3 papers that use graph theory to study the galactic filamentary structure of the universe?,physics,Natural sciences,Paper Finding,38708,training
+OSQ-38719,"Why do people struggle to build rapport, especially therapists-in-training in therapeutic conversations?",psychology,Psychology and social sciences,Literature Understanding,38719,training
+OSQ-38759,Can you make a summary of research works that investigated the relationship between sea ice age and sea ice surface roughness?,earth sciences,Natural sciences,Literature Understanding,38759,training
+OSQ-38787,What theories may explain how movie-goers respond to word-of-mouth of a just released movie?,marketing,Economics and business,Literature Understanding,38787,training
+OSQ-38933,Does ethical guideline existence increase the possibility of journal impact?,research ethics,Other disciplines,Literature Understanding,38933,training
+OSQ-39054,Do easily soluble particles have strong acute lung toxicity but weak chronic lung toxicity?,toxicology,Medicine and health,Literature Understanding,39054,training
+OSQ-39117,how to make sure the reference state number in CASSCF theoretical calculations ?,chemistry,Natural sciences,Literature Understanding,39117,training
+OSQ-39351,How does the use of AI or LLMs effect student learning outcomes?,education,Education and humanities,Literature Understanding,39351,training
+OSQ-39376,Where in the literature are double categorical polynomials studied?,math,Other disciplines,Paper Finding,39376,training
+OSQ-39441,Have any paper explored creating a good benchmark for LLM-based symbolic regression or equation discovery techniques to address the memorization issue of current benchmarks?,computer science,Computer science and engineering,Paper Finding,39441,training
+OSQ-39509,is the Emotional State Assessment Test valid and reliable to use in measuring emotional states?,psychology,Psychology and social sciences,Literature Understanding,39509,training
+OSQ-39513,Does the frequency of depressive symptoms affect ADL performance?,psychology,Psychology and social sciences,Literature Understanding,39513,training
+OSQ-39524,What are all the articles said about the Role and challenges of AI in law ?,social sciences,Psychology and social sciences,Paper Finding,39524,training
+OSQ-39555,How is PCA used to support EMG signal processing for prosthetic devices?,medicine,Medicine and health,Literature Understanding,39555,training
+OSQ-39568,Have there been any studies on using computer vision technology and 3D printers to repair objects?,computer science,Computer science and engineering,Paper Finding,39568,training
+OSQ-39625,What percentage of couples survive their first 20 years of marriage?,social sciences,Psychology and social sciences,Literature Understanding,39625,training
+OSQ-39723,What do recent studies in economics conclude about the impact of high skilled immigration?,finance,Economics and business,Literature Understanding,39723,training
+OSQ-39779,What are the differences in metal ions in rain water in Japan and Southeast Asia?,environmental science,Natural sciences,Literature Understanding,39779,training
+OSQ-39782,Are there any papers that have performed procedures to induce hypertension in C57BL/6J mice?,medicine,Medicine and health,Paper Finding,39782,training
+OSQ-39875,what papers explain the design research method well?,arts,Education and humanities,Paper Finding,39875,training
+OSQ-39972,Which papers show that reference-free metrics (i.e. quality estimation) for machine-translation metrics could be on par or better than reference-based ones?,computer science,Computer science and engineering,Paper Finding,39972,training
+OSQ-39986,which large databases of inorganic crystal structures are you aware of?,engineering,Computer science and engineering,Literature Understanding,39986,training
+OSQ-40039,When was the concept of non-formal education created and why?,education,Education and humanities,Literature Understanding,40039,training
+OSQ-40184,Is Antibody Specificity Following a Recent Bordetella pertussis Infection  Correlated With the Pertussis Vaccine Received in Childhood?,immunology,Medicine and health,Literature Understanding,40184,training
+OSQ-40195,"How do Kerouac’s structural choices, such as lineation and spacing, contribute to the implied meanings of his poetry?",literature,Education and humanities,Literature Understanding,40195,training
+OSQ-40258,where to find questionnaires about task concentration or attention span?,psychology,Psychology and social sciences,Literature Understanding,40258,training
+OSQ-40310,"why do environmental filtering or hierarchical competition among tree seedling species in terms of seedling survival turn to be stronger under high resource levels, such as light, water and nutrient, etc.?",environmental science,Natural sciences,Literature Understanding,40310,training
+OSQ-40324,how to conduct formative assessment in medical education?,medicine,Medicine and health,Literature Understanding,40324,training
+OSQ-40351,Are there any papers that use AI to estimate weight from facial photos and have their source code published?,computer science,Computer science and engineering,Paper Finding,40351,training
+OSQ-40465,What are the culinary-specific technical competencies refer to the chef's proffessionalism?,arts,Education and humanities,Literature Understanding,40465,training
+OSQ-40547,Are battery manufacturers already using recycled battery materials?,engineering,Computer science and engineering,Literature Understanding,40547,training
+OSQ-40555,How does precipitation influence ground moisture content and thermal conductivity relevant to geothermal systems?,earth sciences,Natural sciences,Literature Understanding,40555,training
+OSQ-40577,How is semantic communication approached in 6G networks?,engineering,Computer science and engineering,Literature Understanding,40577,training
+OSQ-40580,which are the main indicators to assess the development of palliative care?,medicine,Medicine and health,Literature Understanding,40580,training
+OSQ-40787,Are proteins from meat digested more slowly than proteins from beans or milk?,nutrition science,Medicine and health,Literature Understanding,40787,training
+OSQ-40877,What are the effects of phytohormone seed priming on soybean?,agriculture,Natural sciences,Literature Understanding,40877,training
+OSQ-40958,"How does air quality, including dust and pollutants, degrade the performance of solar panels?",engineering,Computer science and engineering,Literature Understanding,40958,training
+OSQ-41129,How well does attributional style predict depressive symptoms?,psychology,Psychology and social sciences,Literature Understanding,41129,training
+OSQ-41201,Can digital consent platforms enable dynamic consent and give elderly participants greater control over their data in healthcare?,information science,Computer science and engineering,Literature Understanding,41201,training
+OSQ-41267,can you tell the importance  PCSK9  in familial hypercholesterolemia?,medicine,Medicine and health,Literature Understanding,41267,training
+OSQ-41282,how many hours can we say  that an individual has a high media screen time and low?,medicine,Medicine and health,Literature Understanding,41282,training
+OSQ-41287,Which combination can resist high-temperature photoluminescence quenching?,engineering,Computer science and engineering,Literature Understanding,41287,training
+OSQ-41357,How to calculate a t-test using R?,math,Other disciplines,Literature Understanding,41357,training
+OSQ-41373,What happens when you activate membrane transport of substances in the brain?,neuroscience,Natural sciences,Literature Understanding,41373,training
+OSQ-41551,Is taking glutamine lead to quick recovery ?,sports science,Medicine and health,Literature Understanding,41551,training
+OSQ-41679,"Do EFL learners use strategies like ""re-reading"", “summarizing key points "", “discussing with friends”, and “using a dictionary” for reading?",education,Education and humanities,Literature Understanding,41679,training
+OSQ-41736,Should I use FDR correction after permutation t-test?,math,Other disciplines,Literature Understanding,41736,training
+OSQ-41758,What recent results have been obtained on the Sherali-Adams hierarchy ?,math,Other disciplines,Literature Understanding,41758,training
+OSQ-41801,Are there studies that identify the number and location of grapes?,agriculture,Natural sciences,Paper Finding,41801,training
+OSQ-41835,Are there studies that failed to properly integrate mixed methods?,research methodology,Other disciplines,Literature Understanding,41835,training
+OSQ-41853,What has been the role of medication use in reducing morbidity and mortality due to cardiovascular disease?,medicine,Medicine and health,Literature Understanding,41853,training
+OSQ-41929,What is the added value of Deep Learning techniques in diagnosing Sjögren's syndrome compared to conventional machine learning techniques ?,medicine,Medicine and health,Literature Understanding,41929,training
+OSQ-41948,How does the anthropocentric spirituality conveyed through bird imagery shape our understanding of the Romantic poets’ relationship with nature?,literature,Education and humanities,Literature Understanding,41948,training
+OSQ-42033,"are there any paper or literature proving that firms' green technology innovation and green low carbon technology innovation are related to state-owned status, return on asset, the numbers of employees, capital expenditure and research and development of firms?",business,Economics and business,Paper Finding,42033,training
+OSQ-42229,what drugs have seizure risks on their labels?,medicine,Medicine and health,Literature Understanding,42229,training
+OSQ-42308,Why Norway is windier then Denmark at their neighbouring shore?,environmental science,Natural sciences,Literature Understanding,42308,training
+OSQ-42371,Can you tell me how much annual subscription fees to major academic databases typically cost institutions?,information science,Computer science and engineering,Literature Understanding,42371,training
+OSQ-42384,How can I increase the Voc for wide-bandgap perovskite solar cells?,engineering,Computer science and engineering,Literature Understanding,42384,training
+OSQ-42402,How does the particle size distribution of crushed limestone sand compared to river sand impact the compressive strength of concrete or mortar?,engineering,Computer science and engineering,Literature Understanding,42402,training
+OSQ-42443,Are there contributions on category theory applications to understand preferential attachment?,math,Other disciplines,Paper Finding,42443,training
+OSQ-42509,how has stigma been studied for people who use drugs on social media?,medicine,Medicine and health,Literature Understanding,42509,training
+OSQ-42580,can alpha helical structure turn to beta sheets in amyloid protein aggregation?,biology,Natural sciences,Literature Understanding,42580,training
+OSQ-42590,"What open source software is availalble for spaceship controls, navigation and other requirements for spaceships?",engineering,Computer science and engineering,Literature Understanding,42590,training
+OSQ-42654,What mechanisms or processes do adolescents use to balance individuality and belonging in peer groups?,psychology,Psychology and social sciences,Literature Understanding,42654,training
+OSQ-42676,is there any concept of integrated exam or performance exam in which nursing studnets are assessment regrading their subjective and practical knowledge?,education,Education and humanities,Literature Understanding,42676,training
+OSQ-42698,have someone tried to investigate irAE colitis by clinical trial?,medicine,Medicine and health,Paper Finding,42698,training
+OSQ-42865,Are there any studies using 6-axis sensors to measure the forces applied to the teeth in mastication?,medicine,Medicine and health,Paper Finding,42865,training
+OSQ-42878,"Can compounds in hempseed, such as phytol and β-caryophyllene, reduce inflammation?",medicine,Medicine and health,Literature Understanding,42878,training
+OSQ-42940,"Can you find some papers on compressing images or videos to 1-dimensional sequences, usually through concatenation of the image/video patches with a latent token sequence to be passed through the model?",computer science,Computer science and engineering,Paper Finding,42940,training
+OSQ-42962,What methods can be used to simulate binary black holes in numerical relativity?,physics,Natural sciences,Literature Understanding,42962,training
+OSQ-43009,What paper introduce the 2nd price auction?,finance,Economics and business,Paper Finding,43009,training
+OSQ-43017,Do you have any specific research examples of group polarization using avatars in VR environments?,psychology,Psychology and social sciences,Paper Finding,43017,training
+OSQ-43030,"What are ways to model expected growth of students at two test points, accounting for measurement error?",education,Education and humanities,Literature Understanding,43030,training
+OSQ-43046,How to mesure binary toxin level of C. difficile?,biology,Natural sciences,Literature Understanding,43046,training
+OSQ-43055,has any research use formant analysis to measure L2 proficiency?,applied linguistics,Education and humanities,Literature Understanding,43055,training
+OSQ-43183,What do we call the procedure of writing a Laplacian into a Incidence matrices form?,math,Other disciplines,Literature Understanding,43183,training
+OSQ-43384,Are there papers relating Krohn rhodes theory and Malcev theory?,math,Other disciplines,Paper Finding,43384,training
+OSQ-43392,Can TGF-β receptor antagonist SB525334 inhibit cardiac fibroblast activation?,medicine,Medicine and health,Literature Understanding,43392,training
+OSQ-43437,Can you help me find a paper on the difference in the concept of justice between China and the UK?,social sciences,Psychology and social sciences,Paper Finding,43437,training
+OSQ-43447,Can you please check for prior work on the issues of misinformation/disinformation or propaganda which utilises a logical fallacies approach?,social sciences,Psychology and social sciences,Paper Finding,43447,training
+OSQ-43515,"What studies support the need to train healthcare professionals, including psychology students, on digital health and digital health equity?",education,Education and humanities,Paper Finding,43515,training
+OSQ-43678,Did anyone reported temperature inversion occurring between the inside and outside when heating bread or meat or any other foods in an oven?,food science,Natural sciences,Paper Finding,43678,training
+OSQ-43698,How does methylphenidate compare to dextroamphetamine salts in treatment of adhd in children and adolescents?,medicine,Medicine and health,Literature Understanding,43698,training
+OSQ-43899,What are the effective approach to improve presenteeism?,business,Economics and business,Literature Understanding,43899,training
+OSQ-43957,what is the role of standards for Multi-system innovation?,business,Economics and business,Literature Understanding,43957,training
+OSQ-43999,How to handle hemodialysis patients with PAOD?,medicine,Medicine and health,Literature Understanding,43999,training
+OSQ-44102,Has existing research already used the DNA origami method to fabricate large-scale single-molecule devices to constitute neural networks?,engineering,Computer science and engineering,Literature Understanding,44102,training
+OSQ-44111,How often are AI medical devices actually used in clinical practices?,medicine,Medicine and health,Literature Understanding,44111,training
+OSQ-44192,Has anyone tried to combine l-estimators with m-estimators?,math,Other disciplines,Literature Understanding,44192,training
+OSQ-44240,what are the best approaches to developing new haptic sensors for VR and robotics applications?,engineering,Computer science and engineering,Literature Understanding,44240,training
+OSQ-44375,What is the best LC-VCO circuit topology for FoM?,engineering,Computer science and engineering,Literature Understanding,44375,training
+OSQ-44501,Why can these 2 research analyze the significance of right pronunciation affects on reading proficiency?,education,Education and humanities,Literature Understanding,44501,training
+OSQ-44514,could you provide the overview of the major developments and commonly used approaches in immunofluorescence (IF) imaging (primarily protein-focused) in the past 10 years?,biology,Natural sciences,Literature Understanding,44514,training
+OSQ-44515,What is the difference between zero shot coordination and one shot coordination?,computer science,Computer science and engineering,Literature Understanding,44515,training
+OSQ-44589,How does generative AI Content influence employer branding?,business,Economics and business,Literature Understanding,44589,training
+OSQ-44596,How often do math symbols have multiple meanings in math texts?,math,Other disciplines,Literature Understanding,44596,training
+OSQ-44734,Is there an analogue for waldhausen's sphere theorem for k-theory of infinity categories?,math,Other disciplines,Literature Understanding,44734,training
+OSQ-44738,"What are the effects and potential adverse health outcomes associated with daily consumption of high-dose vitamin D supplements (e.g., 40,000 IU or higher)?",medicine,Medicine and health,Literature Understanding,44738,training
+OSQ-44978,What is the largest 3d printed pneumatic soft actuator fabricated for assistive devices ?,robotics,Computer science and engineering,Literature Understanding,44978,training
+OSQ-45020,Can you list papers that use paired 7T and 3T MRI data in the same individuals?,neuroscience,Natural sciences,Paper Finding,45020,training
+OSQ-45171,Where does Ag substitute the site on YBCO with Ag addition?,engineering,Computer science and engineering,Literature Understanding,45171,training
+OSQ-45190,how big is the market for nicotine in the state of Ohio?,finance,Economics and business,Literature Understanding,45190,training
+OSQ-45351,What are the main results in recent articles deal with online tools to increase or improve democratic participation?,social sciences,Psychology and social sciences,Literature Understanding,45351,training
+OSQ-45431,Is there any researchs  about autonomous drone using orb slam and ros?,robotics,Computer science and engineering,Paper Finding,45431,training
+OSQ-45443,how is modulus of rupture defined for inhomogeneous materials?,engineering,Computer science and engineering,Literature Understanding,45443,training
+OSQ-45476,Could you tell me which genes are known to be associated with adolescent idiopathic scoliosis (AIS) or scoliosis in general?,medicine,Medicine and health,Literature Understanding,45476,training
+OSQ-45693,What are the key technologies to watch in the field of AI in 2023 and beyond?,computer science,Computer science and engineering,Literature Understanding,45693,training
+OSQ-45978,What major transition in energy sources occurred during the Industrial Revolution in the 18th and 19th centuries?,social sciences,Psychology and social sciences,Literature Understanding,45978,training
+OSQ-45981,Could you please explain the relationship between the regulating style of the Organic Integration Theory and the learning outcomes of children with intellectual disabilities?,psychology,Psychology and social sciences,Literature Understanding,45981,training
+OSQ-46016,What research has been done so far on the differences in the effectiveness of teaching between subjects in research on social skills training for people with intellectual disabilities?,education,Education and humanities,Literature Understanding,46016,training
+OSQ-46081,How much could recycling lithium ion batteries do to decrease the levelized cost of storage?,finance,Economics and business,Literature Understanding,46081,training
+OSQ-46137,Are there any examples of studies that have investigated the relationship between weather indicators by year and the SDGs?,environmental science,Natural sciences,Paper Finding,46137,training
+OSQ-46209,What are the potential impact of these zero day vulnerabilities exploitations on Health Internet of Things devices and systems?,computer science,Computer science and engineering,Literature Understanding,46209,training
+OSQ-46230,What type of mechanised irrigation system was used in ancient Egypt as an early form of energy application?,social sciences,Psychology and social sciences,Literature Understanding,46230,training
+OSQ-46243,is this true that UBI leads to better social outcomes?,finance,Economics and business,Literature Understanding,46243,training
+OSQ-46331,"is it often unclear to the interdisciplinary treatment teat who is responsible for breaking bad news to patients and their families (i.e., physicians versus nursing versus social work)?",medicine,Medicine and health,Literature Understanding,46331,training
+OSQ-46351,How can the organizational influence of AI technologies influence employees' trust and adoption of new technologies?,psychology,Psychology and social sciences,Literature Understanding,46351,training
+OSQ-46411,What would be the best paper to read to understand finemapping in human genetics study?,biology,Natural sciences,Paper Finding,46411,training
+OSQ-46451,Can you find studies that investigated human perception of speech emotions and compared performance between perception of valence and perception of arousal?,psychology,Psychology and social sciences,Paper Finding,46451,training
+OSQ-46473,Can you recommend any recent papers on chiral aromaticity that are worth reading?,chemistry,Natural sciences,Paper Finding,46473,training
+OSQ-46527,"What are the most clear 4 reasons for ""code switching"" between EFL speakers?",social sciences,Psychology and social sciences,Literature Understanding,46527,training
+OSQ-46646,Is Pin1 inhibitor PiB a quinone compound?,chemistry,Natural sciences,Literature Understanding,46646,training
+OSQ-46740,Can you suggest 5 papers that  show the application of large language models in multiomics data integration?,biology,Natural sciences,Paper Finding,46740,training
+OSQ-46750,"Are there any exponential smoothing algorithms for forecasting  that are able to learn across time series, as a global model?",math,Other disciplines,Literature Understanding,46750,training
+OSQ-46754,"Could holding beliefs about death and dying, filial piety, and emotional expression, be potential barriers to effective end-of-life communication for individuals who hold more conservative beliefs in these areas?",medicine,Medicine and health,Literature Understanding,46754,training
+OSQ-46766,How to investigate soil moisture in forests using satellite data?,earth sciences,Natural sciences,Literature Understanding,46766,training
+OSQ-46846,How is the scoping review method iterative?,research methodology,Other disciplines,Literature Understanding,46846,training
+OSQ-46911,what affect organizations performance during a crises?,business,Economics and business,Literature Understanding,46911,training
+OSQ-46913,can transaction cost economics explain differences across university technology transfer outputs?,finance,Economics and business,Literature Understanding,46913,training
+OSQ-46940,Is the sequential administration of anthracyclines and taxanes recommended for early-stage HER2-negative breast cancer undergoing chemotherapy?,medicine,Medicine and health,Literature Understanding,46940,training
+OSQ-46985,Is your own urine a suitable fertilizer for tomatoes and cucumbers?,agriculture,Natural sciences,Literature Understanding,46985,training
+OSQ-47004,how aid and ethnic fractionalization is linked?,finance,Economics and business,Literature Understanding,47004,training
+OSQ-47051,Does source of protein matter for longevity?,nutrition science,Medicine and health,Literature Understanding,47051,training
+OSQ-47098,Can you suggest three systematic reviews/meta studies on the topic of dropout in psychosocial intervention studies?,psychology,Psychology and social sciences,Paper Finding,47098,training
+OSQ-47103,what paper mentions use cases of generative AI of students in their academic work in higher education?,education,Education and humanities,Paper Finding,47103,training
+OSQ-47131,"What type of tokenizer is used in Whisper model, how different is it from what tokenizer is used in GPT-3 ?",computer science,Computer science and engineering,Literature Understanding,47131,training
+OSQ-47275,What lessons can be learned from AI’s role during the COVID-19 pandemic?,computer science,Computer science and engineering,Literature Understanding,47275,training
+OSQ-47309,what are the pros and cons and implications of using AI as a service apps instead of developing your own AI apps?,computer science,Computer science and engineering,Literature Understanding,47309,training
+OSQ-47329,what measures are used to evaluate governance structures?,social sciences,Psychology and social sciences,Literature Understanding,47329,training
+OSQ-47332,What does the research suggest about Alzheimer’s treatments focused on targeting the APP peptide?,medicine,Medicine and health,Literature Understanding,47332,training
+OSQ-47382,does paracetomol during pregnancy cause autism and adhd?,medicine,Medicine and health,Literature Understanding,47382,training
+OSQ-47399,Can a berberine solution bind to human dental plaque?,medicine,Medicine and health,Literature Understanding,47399,training
+OSQ-47418,"How do celestial positions (e.g., lunar phases) govern tidal strength and thus influence tidal power output?",physics,Natural sciences,Literature Understanding,47418,training
+OSQ-47422,Can you suggest 5 papers on sociology and culture of fear?,social sciences,Psychology and social sciences,Paper Finding,47422,training
+OSQ-47429,What chemical soil factors are important to determine what plant species can grow?,plant science,Natural sciences,Literature Understanding,47429,training
+OSQ-47437,is there resistance to  malaria medication in Mali?,medicine,Medicine and health,Literature Understanding,47437,training
+OSQ-47579,Did Sherlock Holmes practice abduction or deduction?,literature,Education and humanities,Literature Understanding,47579,training
+OSQ-47600,What are the most common mistakes learners make when learning about variables in maths?,education,Education and humanities,Literature Understanding,47600,training
+OSQ-47640,what do we know about anthropomorphic robots?,robotics,Computer science and engineering,Literature Understanding,47640,training
+OSQ-47651,Which of the PMOS and NMOS devices in LTPS TFT is better paired with OLED and explain the reason?,engineering,Computer science and engineering,Literature Understanding,47651,training
+OSQ-47654,is bootstrapping a method suitable for small samples?,math,Other disciplines,Literature Understanding,47654,training
+OSQ-47673,has anyone studied the connection or relationship between reasoning and better representation learning?,computer science,Computer science and engineering,Literature Understanding,47673,training
+OSQ-47747,Is there a link between creating exercises and students' success rate?,education,Education and humanities,Literature Understanding,47747,training
+OSQ-47821,What are the differences between the components of rain in Japan and Southeast Asia?,physics,Natural sciences,Literature Understanding,47821,training
+OSQ-47992,Can acceleration be used to measure the ability to change direction?,physics,Natural sciences,Literature Understanding,47992,training
+OSQ-47995,How does wind speed impact cooling processes or dispersion of emissions in geothermal power plants?,environmental science,Natural sciences,Literature Understanding,47995,training
+OSQ-48014,"which drug modalities (antibody, cell therapy, gene therapy, small molecule) will see the most amount of blockbuster drugs within the next 10 years?",medicine,Medicine and health,Literature Understanding,48014,training
+OSQ-48202,Are there any grabens or extensional fault systems in the eastern Hokkaido paralell to the NE-SW or ENE-WSW trending axis of the Kuril basin which was formed by Extensional Stress Regime influenced by the opening of the Kuril Basin?,earth sciences,Natural sciences,Literature Understanding,48202,training
+OSQ-48282,is PPO the best method for grant-free NOMA power control and user clustering in wireless federated framework ?,engineering,Computer science and engineering,Literature Understanding,48282,training
+OSQ-48440,Which research studies investigate the use of drama to teach environmental English?,education,Education and humanities,Paper Finding,48440,training
+OSQ-48444,What programs in a high school have the highest effect on long-term success after graduation?,education,Education and humanities,Literature Understanding,48444,training
+OSQ-48603,Is red cabbage after cooking it still healthy?,nutrition,Medicine and health,Literature Understanding,48603,training
+OSQ-48699,Can wireless inductive charging be improved with better coupling between the two sides?,engineering,Computer science and engineering,Literature Understanding,48699,training
+OSQ-48729,Who won the World Cup in 2022?,sports science,Medicine and health,Literature Understanding,48729,training
+OSQ-48763,what are most important papers in RAG?,computer science,Computer science and engineering,Paper Finding,48763,training
+OSQ-48841,Is Carbon Dioxide a room temperature superconductor?,physics,Natural sciences,Literature Understanding,48841,training
+OSQ-48845,How can we control of the energy storage system in DC microgrid?,engineering,Computer science and engineering,Literature Understanding,48845,training
+OSQ-48961,Does consuming a prenatal western-style diet increase risk of aging-related cognitive decline?,nutrition,Medicine and health,Literature Understanding,48961,training
+OSQ-48990,What specific skills are essential for chefs to adapt to the evolving demands of the gastronomy industry?,business,Economics and business,Literature Understanding,48990,training
+OSQ-49000,does windbull distribution have a benchmark shape and scale for cybersecurity?,math,Other disciplines,Literature Understanding,49000,training
+OSQ-49026,how to calculate the similarity metric of two flowcharts?,computer science,Computer science and engineering,Literature Understanding,49026,training
+OSQ-49149,how many compressor stations are needed in a hydrogen pipeline?,engineering,Computer science and engineering,Literature Understanding,49149,training
+OSQ-49175,How to use DSP in FPGA to realize delay chain of less than one cycle?,engineering,Computer science and engineering,Literature Understanding,49175,training
+OSQ-49183,Is it better to bond orthodontic brackets with light-cured resin or resin-modified glass ionomer cement (RMGIC)?,medicine,Medicine and health,Literature Understanding,49183,training
+OSQ-49219,How should chi-square be interpreted in a confirmatory factor analysis?,math,Other disciplines,Literature Understanding,49219,training
+OSQ-49245,How to calculate 15 minutes weighted averages for ERCOT real time prices?,finance,Economics and business,Literature Understanding,49245,training
+OSQ-49345,What interventions can improve ADL capacity in patients with cerebellar haemorrhage?,medicine,Medicine and health,Literature Understanding,49345,training
+OSQ-49396,How compatible is the AI tool with our current IT infrastructure and electronic medical records (EMR) system?,medicine,Medicine and health,Literature Understanding,49396,training
+OSQ-49688,Which envirnment or ambiance is ideal for reading: quiet places or places with some background noise like a park or café?,psychology,Psychology and social sciences,Literature Understanding,49688,training
+OSQ-49927,does the symptom reporting of mcas patients correspond to diagnosis criteria?,medicine,Medicine and health,Literature Understanding,49927,training
+OSQ-50014,What keywords should we focus on in the fields related to AI and robotics for papers in 2023 and beyond?,computer science,Computer science and engineering,Literature Understanding,50014,training
+OSQ-50029,What is the difference between acute and chronic inflammation?,medicine,Medicine and health,Literature Understanding,50029,training
+OSQ-50166,"why the amination of 1,2-diboronic esters can indeed lead to the elimination?",chemistry,Natural sciences,Literature Understanding,50166,training
+OSQ-50167,How anti-correlations between attention and visual networks can be interpreted?,neuroscience,Natural sciences,Literature Understanding,50167,training
+OSQ-50173,how is representation theory from math applied in AI and ML?,math,Other disciplines,Literature Understanding,50173,training
+OSQ-50207,How is Cronbach's alpha used in qualitative research?,research methodology,Other disciplines,Literature Understanding,50207,training
+OSQ-50220,"When smelting titanium ingots by electroslag remelting, which slag system is better?",engineering,Computer science and engineering,Literature Understanding,50220,training
+OSQ-50343,How do seasonal changes influence the performance and reliability of geothermal energy extraction?,engineering,Computer science and engineering,Literature Understanding,50343,training
+OSQ-50485,How can I use quantile normalization to transform stock data to the interval of -1 to 1?,math,Other disciplines,Literature Understanding,50485,training
+OSQ-50499,How can in context learning be leveraged to guide image editing?,computer science,Computer science and engineering,Literature Understanding,50499,training
+OSQ-50613,does father's income and mother's educational level can imapct if the child will be successful / entrepreneur ?,psychology,Psychology and social sciences,Literature Understanding,50613,training
+OSQ-50626,"What is the definition of AI governance, and what are its main elements?",computer science,Computer science and engineering,Literature Understanding,50626,training
+OSQ-50637,What instructions should be given to participants when using the self-assessment manikin (SAM) by Bradley & Lang to collect ratings of the valence and of the arousal of stimuli?,psychology,Psychology and social sciences,Literature Understanding,50637,training
+OSQ-50683,what is SOTA of adaptive AI apps in medicine?,medicine,Medicine and health,Literature Understanding,50683,training
+OSQ-50692,What are the causes of the recent strikes by nurses and the disruption of patient care which generational group played a more significant role in these strikes?,business,Economics and business,Literature Understanding,50692,training
+OSQ-50705,"Are the use of advanced antibiotics, specialized dressings, and prolonged hospitalizations associated with significant costs?",finance,Economics and business,Literature Understanding,50705,training
+OSQ-50763,How to compose question by document/passage?,education,Education and humanities,Literature Understanding,50763,training
+OSQ-50777,Can Lyapunov model be used for education?,math,Other disciplines,Literature Understanding,50777,training
+OSQ-50833,how does mindfulness help reading comprehension in elementary schoolers?,education,Education and humanities,Literature Understanding,50833,training
+OSQ-50871,Is there any work on auto-record of anesthesia events?,medicine,Medicine and health,Paper Finding,50871,training
+OSQ-50941,How are FL and D2D communication for decentralization of the Near RT RIC in ORAN done?,engineering,Computer science and engineering,Literature Understanding,50941,training
+OSQ-50965,is capecitabine effect for treating triple negative breast cancer in patients with AURKB overexpression and less than three positive lymph nodes?,medicine,Medicine and health,Literature Understanding,50965,training
+OSQ-51034,What ratio of mosquitoes in North Laos are positive to Dengue virus?,medicine,Medicine and health,Literature Understanding,51034,training
+OSQ-51047,Is there a relationship between lower extremity muscle control and performance assessment such as standing long jump?,sports science,Medicine and health,Literature Understanding,51047,training
+OSQ-51092,What would happen if western nations were to sanction Russia to use cryptocurrency for international trade?,finance,Economics and business,Literature Understanding,51092,training
+OSQ-51097,How the usefullness of an information of a road user is linked to the driving context ?,engineering,Computer science and engineering,Literature Understanding,51097,training
+OSQ-51130,"How long does it take for the muscles of the tongue, lips, and mandible to lose strength?",medicine,Medicine and health,Literature Understanding,51130,training
+OSQ-51182,How's China traditional medicine different from India?,medicine,Medicine and health,Literature Understanding,51182,training
+OSQ-51189,What is the best method for predictive modeling in an archaeological context?,social sciences,Psychology and social sciences,Literature Understanding,51189,training
+OSQ-51276,has anyone built a table or spreadsheet of comparing AI tools that automatically create deep research reports?,computer science,Computer science and engineering,Literature Understanding,51276,training
+OSQ-51302,What are the best data sources to analyse historical building height based on remote sensing data?,earth sciences,Natural sciences,Literature Understanding,51302,training
+OSQ-51355,Can we aggregate p-values of different clusters over the same set of random variables by computing their weighted average?,math,Other disciplines,Literature Understanding,51355,training
+OSQ-51358,has information theory or mutual information been applied to study differentiation or response to signalling?,biology,Natural sciences,Literature Understanding,51358,training
+OSQ-51366,does Anticipating experiencing Negative Emotions such as anxiety or distress potentially discouraging physicians from initiating discussions about end of life care with their patients?,medicine,Medicine and health,Literature Understanding,51366,training
+OSQ-51410,How do LLMs decide when to use their prior pretraining knowledge vs. information given during RAG?,computer science,Computer science and engineering,Literature Understanding,51410,training
+OSQ-51443,is there a knowledge tracing research that predicts student knowledge for each knowledge concept and transforms the probability of knowledge concept into time-series classification?,education,Education and humanities,Paper Finding,51443,training
+OSQ-51593,"Why is NOPE, Alibi position embedding more effective than longRoPE or RoPE?",computer science,Computer science and engineering,Literature Understanding,51593,training
+OSQ-51616,"are there studies on time series generated with sum of large number of sinusoidal series, with their frequency spectrum, and their ability to reproduce financial historical data?",finance,Economics and business,Literature Understanding,51616,training
+OSQ-51638,"Are there any studies that show that people who recognize the health benefits of regular exercise are more likely to engage in regular exercise, based on research targeting children and adults with intellectual disabilities?",psychology,Psychology and social sciences,Paper Finding,51638,training
+OSQ-51764,Where does inability to learn happen in Public Administration?,social sciences,Psychology and social sciences,Literature Understanding,51764,training
+OSQ-51812,"What is the average daily or yearly modular split of transport within Frankfurt am Main, Germany, taking into account only urban freight transport and personal transport using cars and vans?",environmental science,Natural sciences,Literature Understanding,51812,training
+OSQ-51851,What was the primary source of energy used for cooking and heating in early human societies between 8000 BCE and 1500 CE?,social sciences,Psychology and social sciences,Literature Understanding,51851,training
+OSQ-51877,how do gather data with online survey that samples not to be self-selected?,research methods,Other disciplines,Literature Understanding,51877,training
+OSQ-51884,is independence assumption in multiplicative collision model is invalid ?,math,Other disciplines,Literature Understanding,51884,training
+OSQ-51896,"What's the paper that analyzed using one BIG batch to train a model, and explored it alongside explicit versus implicit regularization?",computer science,Computer science and engineering,Paper Finding,51896,training
+OSQ-51937,are there any paper that show LLM's performance degradates after training model on structured or stylistic output (such as json)?,computer science,Computer science and engineering,Paper Finding,51937,training
+OSQ-51969,What are the existing research papers on academic leadership in Indonesia?,education,Education and humanities,Paper Finding,51969,training
+OSQ-52023,How does BPD diagnosis and personality functioning relate to each other?,psychology,Psychology and social sciences,Literature Understanding,52023,training
+OSQ-52028,"Are there work on wav2vec style speech recognition that first maps to phonemes, and then do CTC-style decoding on top to decode to words in the target language?",computer science,Computer science and engineering,Paper Finding,52028,training
+OSQ-52099,WHat are the best predictors of job performance across all job categories?,psychology,Psychology and social sciences,Literature Understanding,52099,training
+OSQ-52279,"How do I make a business provide value, adapt to change, and create a positive experience for its customers, all while being profitable and innovative?",business,Economics and business,Literature Understanding,52279,training
+OSQ-52382,is san serif or serif fonts easier to read for people with reading difficulties?,psychology,Psychology and social sciences,Literature Understanding,52382,training
+OSQ-52394,Which substances in asparagus have a health-promoting effect?,nutrition science,Medicine and health,Literature Understanding,52394,training
+OSQ-52519,Has anyone constructed a distance metric between hidden markov models that satisfies the triangle inequality?,math,Other disciplines,Literature Understanding,52519,training
+OSQ-52576,Does hempseed have antioxidant effect and how?,food science,Natural sciences,Literature Understanding,52576,training
+OSQ-52617,What are the performance advantages and disadvantages of using prosthetics in Paralympic sports?,sports science,Medicine and health,Literature Understanding,52617,training
+OSQ-52678,Is there literature that points out challenges and inefficiencies in Toyota Motor Corporation's supply chain?,business,Economics and business,Paper Finding,52678,training
+OSQ-52698,which method can replace dsp resource and optimize resource utilization of half-band lowpass digital fir filter in fpga?,engineering,Computer science and engineering,Literature Understanding,52698,training
+OSQ-52725,What are the differences in treatment strategies between paediatric and adult cases of Langerhans cell histiocytosis?,medicine,Medicine and health,Literature Understanding,52725,training
+OSQ-52801,"Has example based guidance for diffusion models been explored where rather than being given a text description, an example or group of examples is used to guide the generation process?",computer science,Computer science and engineering,Literature Understanding,52801,training
+OSQ-52804,How can immersive training such as AI-powered role play and XR simulations help with retention in call centers?,business,Economics and business,Literature Understanding,52804,training
+OSQ-52969,Are there any papers discussing future economic risks due to the shortage of IT personnel in Japan?,finance,Economics and business,Paper Finding,52969,training
+OSQ-53007,has anyone attempted continual pretraining using lora?,computer science,Computer science and engineering,Paper Finding,53007,training
+OSQ-53012,"is it true that additional factors, such as clinical experience, exposure to diverse patient populations, or institutional protocols, play a more significant role in shaping physician self-efficacy and distress tolerance?",medicine,Medicine and health,Literature Understanding,53012,training
+OSQ-53051,What are some of the leading papers on building infrastructure lock-in?,finance,Economics and business,Paper Finding,53051,training
+OSQ-53057,What are the effects of having a VR experience on VR acceptance?,technology studies,Computer science and engineering,Literature Understanding,53057,training
+OSQ-53081,how to get stable answers from black box LLMs for long time period?,computer science,Computer science and engineering,Literature Understanding,53081,training
+OSQ-53178,What is the best method to teach information literacy in higher education?,education,Education and humanities,Literature Understanding,53178,training
+OSQ-53245,How can I use photo elicitation to my benefit in my research?,research methodology,Other disciplines,Literature Understanding,53245,training
+OSQ-53270,"Is NETosis associated with N1 Neutrophil character, or a general character of Neutrophil?",immunology,Medicine and health,Literature Understanding,53270,training
+OSQ-53350,Does anyone report how to make micro capsules based on polygon complex such as polysaccharide and protein?,engineering,Computer science and engineering,Paper Finding,53350,training
+OSQ-53384,how to use kalman filter method to couple with the SWMM model for flooding prediction?,earth sciences,Natural sciences,Literature Understanding,53384,training
+OSQ-53448,Can you provide some references discussing that the main reason people don't use their hearing aids is due to lack of experienced benefit?,medicine,Medicine and health,Paper Finding,53448,training
+OSQ-53538,Do clinician-patient differences in traditional beliefs account for end-of-life disparities?,medicine,Medicine and health,Literature Understanding,53538,training
+OSQ-53583,are there any psychological theorues explaining parenormal belief other than terror management thoery?,psychology,Psychology and social sciences,Literature Understanding,53583,training
+OSQ-53586,which papers explored deterministic information destruction (like blurring) for diffusion processes?,computer science,Computer science and engineering,Paper Finding,53586,training
+OSQ-53633,"What is the relationship between the grain size, secondary dendrite spacing of aluminum alloy and mechanical properties?",engineering,Computer science and engineering,Literature Understanding,53633,training
+OSQ-53697,How does soil bulk density influence biodiversity below ground for agricultural fields in The Netherlands?,environmental science,Natural sciences,Literature Understanding,53697,training
+OSQ-53788,Is there a significant difference in the level of attention span of college students when they are grouped according to year level?,psychology,Psychology and social sciences,Literature Understanding,53788,training
+OSQ-53856,Could you find counterarguments to the notion that Indonesia's transmigration program led to the displacement of indigenous communities?,social sciences,Psychology and social sciences,Literature Understanding,53856,training
+OSQ-53879,"When using a personalized learning path recommendation system, how do learners' emotional experiences (particularly learning anxiety and sense of achievement) in the face of learning challenges arise, and how do they subsequently affect their learning persistence?",psychology,Psychology and social sciences,Literature Understanding,53879,training
+OSQ-53941,Are the benefits of open science on science itself a scientifically proven reality ?,science policy,Other disciplines,Literature Understanding,53941,training
+OSQ-53950,"Has the number of AI induced harms (like, misinformation / deep fake etc.) grown after the inception of ChatGPT and similar large AI models?",computer science,Computer science and engineering,Literature Understanding,53950,training
+OSQ-54077,What percentage of post-infectious cough is caused by post COVID-19 conditions?,medicine,Medicine and health,Literature Understanding,54077,training
+OSQ-54406,"How do data minimization principles and best practices, as outlined in GDPR Article 5(1)(c ), apply to scenarios like fall risk monitoring, which may not require detailed sleep data?",social sciences,Psychology and social sciences,Literature Understanding,54406,training
+OSQ-54451,Can you suggest 3 papers that address nursing entrepeneurship in Brazil Higher Education Institutions?,medicine,Medicine and health,Paper Finding,54451,training
+OSQ-54454,"Why considering contaminated training datasets is more common in anomaly detection, but not in OOD detection?",computer science,Computer science and engineering,Literature Understanding,54454,training
+OSQ-54463,how I could adapt the Bradley-Terry model for the pairwise preference data to align a ranked list of preferences?,math,Other disciplines,Literature Understanding,54463,training
+OSQ-54481,How does Material Text Theory illuminate the dynamic relationship between textual form and reader engagement?,arts,Education and humanities,Literature Understanding,54481,training
+OSQ-54604,did anyone before investigated the techno-economic and life cycle GHG of e-fuel production worldwide?,environmental science,Natural sciences,Literature Understanding,54604,training
+OSQ-54670,who are the greatest biofortification specialists  in Brazil?,agriculture,Natural sciences,Literature Understanding,54670,training
+OSQ-54708,Which chemical parameters in soil influence plant growth?,agriculture,Natural sciences,Literature Understanding,54708,training
+OSQ-54735,Will agricultural and forestry fixed industry investment affect corresponding land use change?,finance,Economics and business,Literature Understanding,54735,training
+OSQ-54866,What paper surveyed teachers and identified important component of knowledge tracing to serve its educational purposes?,education,Education and humanities,Paper Finding,54866,training
+OSQ-54897,is standard deviation a coherence measure of variability?,math,Other disciplines,Literature Understanding,54897,training
+OSQ-54950,How to effectively apply participatory design in low-resource contexts?,arts,Education and humanities,Literature Understanding,54950,training
+OSQ-54965,How does the bioeconomy helps low income people?,finance,Economics and business,Literature Understanding,54965,training
+OSQ-54982,"has any paper tried to study about skin disease detection for human or animals(stocks or pets) with ""lightening deeplearning architecthre""?",computer science,Computer science and engineering,Paper Finding,54982,training
+OSQ-55105,are there papers supporting if we optimize a system for throughput then it will hurt latency?,computer science,Computer science and engineering,Paper Finding,55105,training
+OSQ-55206,can we find an oscillator model that can have  magnitude (not like the Kuramoto model) but exhibit synchronization phenomena?,physics,Natural sciences,Literature Understanding,55206,training
+OSQ-55261,can you compile references on the topic 'learning-based control'?,control theory,Computer science and engineering,Paper Finding,55261,training
+OSQ-55384,What does low difference between systolic and diastolic blood pressure mean?,medicine,Medicine and health,Literature Understanding,55384,training
+OSQ-55394,What field of research in American historiography is progressing?,social sciences,Psychology and social sciences,Literature Understanding,55394,training
+OSQ-55420,Can you find me early papers in AI that fine tune networks by adding additional layers?,computer science,Computer science and engineering,Paper Finding,55420,training
+OSQ-55424,How will the OSTP Nelson Memo's mandate for public access to U.S. federally funded papers affect scientific research?,science policy,Other disciplines,Literature Understanding,55424,training
+OSQ-55427,How do I solve the Riemann-Hypothesis?,math,Other disciplines,Literature Understanding,55427,training
+OSQ-55469,How is the regulation of biofortified crops like selenium enriched peanuts or brocoli being done in China?,agriculture,Natural sciences,Literature Understanding,55469,training
+OSQ-55630,How to get a p-value for comparing coefficients of variation?,math,Other disciplines,Literature Understanding,55630,training
+OSQ-55661,where does the data for supervised fine-tuning (SFT) come from before RLHF?,computer science,Computer science and engineering,Literature Understanding,55661,training
+OSQ-55725,How is spatial dynamics an important aspect of tourism product development?,tourism studies,Economics and business,Literature Understanding,55725,training
+OSQ-55726,What are the benefits of New Testament Theology?,theology,Education and humanities,Literature Understanding,55726,training
+OSQ-55727,What early warning systems for agricultural threats have been developed using AI?,computer science,Computer science and engineering,Literature Understanding,55727,training
+OSQ-55761,Is there any research that examines the mathematical relationship between the distributive preference in behavioral economics and the social value orientation (SVO) in social psychology?,psychology,Psychology and social sciences,Paper Finding,55761,training

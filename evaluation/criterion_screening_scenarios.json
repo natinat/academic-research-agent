@@ -1,0 +1,55 @@
+{
+  "research_question": "How do bedtime routines affect sleep duration in children aged 1 to 3 years in the Netherlands?",
+  "topics": [
+    {"topic_id": "T1", "label": "Bedtime routines and sleep duration", "definition": "Bedtime routines and the length of children's sleep."}
+  ],
+  "constraints": [
+    {"constraint_id": "C1", "type": "age", "description": "Children aged 1 to 3 years."},
+    {"constraint_id": "C2", "type": "geography", "description": "The Netherlands."}
+  ],
+  "required_evidence": "Reported comparative findings or an association between bedtime routines and sleep duration, irrespective of finding direction.",
+  "publications": [
+    {
+      "publication_id": "W101",
+      "title": "Bedtime routines and sleep duration in Dutch toddlers",
+      "abstract": "Children aged 1 to 3 years in the Netherlands assigned a bedtime routine slept 20 minutes longer than controls. The authors list reliance on parent diaries as a measurement limitation.",
+      "expected_matches": {"T1": "Yes", "C1": "Yes", "C2": "Yes", "E1": "Yes"},
+      "review_focus": "Positive result and a reported measurement limitation."
+    },
+    {
+      "publication_id": "W102",
+      "title": "Bedtime routines and sleep duration in German toddlers",
+      "abstract": "Children aged 1 to 3 years in Germany who followed the experimental bedtime routine slept 10 minutes less than controls.",
+      "expected_matches": {"T1": "Yes", "C1": "Yes", "C2": "No", "E1": "Yes"},
+      "review_focus": "A geographical mismatch does not invalidate topic or evidence matches. A negative result still satisfies the evidence requirement."
+    },
+    {
+      "publication_id": "W103",
+      "title": null,
+      "abstract": "A trial in the Netherlands pooled children aged 1 to 5 years. Sleep duration did not differ between the bedtime routine and control groups. The abstract reports no separate estimate for ages 1 to 3.",
+      "expected_matches": {"T1": "Yes", "C1": "Yes", "C2": "Yes", "E1": "Yes"},
+      "review_focus": "Abstract-only. A null result meets the evidence requirement. The pooled range overlaps the target ages and matches at screening without a separate estimate."
+    },
+    {
+      "publication_id": "W104",
+      "title": "Protocol for studying bedtime routines and sleep duration in Dutch children aged 1 to 3 years",
+      "abstract": "This protocol describes a planned Dutch study of bedtime routines and sleep duration in children aged 1 to 3 years. No participants have been recruited and no results are reported.",
+      "expected_matches": {"T1": "Yes", "C1": "Yes", "C2": "Yes", "E1": "No"},
+      "review_focus": "A protocol explicitly reporting no results matches the topic without providing required evidence."
+    },
+    {
+      "publication_id": "W105",
+      "title": "Bedtime routines and sleep duration",
+      "abstract": null,
+      "expected_matches": {"T1": "Yes", "C1": "Unknown", "C2": "Unknown", "E1": "Unknown"},
+      "review_focus": "Title-only. Age, geography and the presence of results are unreported. Findings and gaps stay empty."
+    },
+    {
+      "publication_id": "W106",
+      "title": null,
+      "abstract": null,
+      "expected_matches": {},
+      "review_focus": "No assessable content."
+    }
+  ]
+}

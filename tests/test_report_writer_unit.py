@@ -1,185 +1,180 @@
-"""Offline unit tests for the deterministic report writer.
+"""Offline tests for the deterministic Markdown report contract."""
 
-Run: python -m pytest -q tests/test_report_writer_unit.py
-"""
 from copy import deepcopy
-from pathlib import Path
+
+import pytest
 
 from agent.report_write import write_report
 
 
-def sample_state():
+def cited(text, *citation_ids):
+    return {"text": text, "citation_ids": list(citation_ids)}
+
+
+@pytest.fixture
+def state():
     return {
         "research_question": "How do research agents support literature exploration?",
-        "plan": {"subquestions": [
-            {"id": "subq1", "question": "How are papers retrieved?"},
-            {"id": "subq2", "question": "How is evidence assessed?"},
-        ]},
-        "publications": [
-            {"publication_id": "W1", "title": "Paper one", "authors": ["A. Smith"],
-             "publication_year": 2024, "doi": "10.1000/example", "relevance_score": 4,
-             "retrieved_for_subquestion_ids": ["subq1", "subq2"]},
-            {"publication_id": "W2", "title": "Paper two", "relevance_score": 3,
-             "retrieved_for_subquestion_ids": ["subq1"]},
-            {"publication_id": "W3", "title": "Irrelevant paper", "relevance_score": 2,
-             "retrieved_for_subquestion_ids": ["subq2"]},
-            {"publication_id": "W4", "title": "Unscreened paper", "relevance_score": None,
-             "retrieved_for_subquestion_ids": ["subq2"]},
+        "iteration_history": [
+            {"coverage_after": {"criteria": [
+                {"criterion_id": "T1", "description": "Earlier coverage",
+                 "coverage_rate": 0.1, "threshold": 0.3, "threshold_met": False},
+            ]}},
+            {"coverage_after": {"criteria": [
+                {"criterion_id": "T1", "description": "Search | screening\nmethods",
+                 "coverage_rate": 0.75, "threshold": 0.3, "threshold_met": True},
+                {"criterion_id": "E1", "description": "Comparative evidence",
+                 "coverage_rate": 0.25, "threshold": 0.6, "threshold_met": False},
+            ]}},
         ],
-        "assessment_results": {
-            "synthesised_findings_gaps": "Cross-paper synthesis text.",
-            "evidence_strengths": ["Convergent findings"],
-            "evidence_limitations": ["Abstract-only evidence"],
-            "contradictions": ["Conflicting definitions"],
-            "future_research_directions": ["Evaluate on full text"],
-            "justification": "Assessment based on available abstracts.",
+        "publications": [
+            {"publication_id": "W1", "screening_basis": "title_and_abstract", "is_relevant": True},
+            {"publication_id": "W2", "screening_basis": "title_only", "is_relevant": False},
+            {"publication_id": "W3", "screening_basis": "not_assessable", "is_relevant": None},
+            {"publication_id": "W4", "screening_basis": None, "is_relevant": None},
+        ],
+        "assessment_results": {"status": "completed", "synthesis": {
+            "executive_summary": "Cross-paper synthesis text.",
             "evidence_sufficient": False,
+            "synthesised_findings": [cited("Comparable retrieval results", "W1", "W2")],
+            "evidence_strengths": [cited("Uses a common benchmark", "W1")],
+            "evidence_limitations": [cited("Abstract-only evidence", "W1")],
+            "evidence_gaps": [cited("No validation on other topics")],
+            "consistency_assessment": cited("Findings converge", "W1", "W2"),
+            "future_recommendations": [cited("Evaluate on full text", "W2")],
+        }},
+        "execution": {
+            "iteration": 2, "termination_reason": "iteration_limit_reached",
+            "screening_model": "screening-model", "api_calls": 7, "tokens_used": 350,
+            "runtime_seconds": 2.756,
         },
-        "execution": {"status": "operational_limit_reached", "api_calls": 7, "tokens_used": 350},
     }
 
 
-def test_coverage_counts_only_distinct_screened_relevant_retrieved_papers():
-    state = sample_state()
-    state["publications"][0]["retrieved_for_subquestion_ids"] += ["subq1", "subq1"]
+def test_completed_report_renders_ordered_sections_and_cited_synthesis(state):
     report = write_report(state)
-    assert "**subq1:** 2 publication(s) — Meets minimum" in report
-    assert "**subq2:** 1 publication(s) — Below minimum" in report
-    assert "**Unresolved subquestions:** subq2" in report
-
-
-def test_coverage_not_equated_with_evidence_sufficiency():
-    state = sample_state()
-    state["publications"][1]["retrieved_for_subquestion_ids"].append("subq2")
-    state["execution"]["status"] = "coverage_met"
-    report = write_report(state)
-    assert "Meeting the threshold is not proof of scientific evidence sufficiency" in report
-    assert "operational coverage threshold was reached" in report
-    assert "**Unresolved subquestions:**" not in report
-
-
-def test_new_assessment_fields_are_rendered():
-    report = write_report(sample_state())
+    assert [line for line in report.splitlines() if line.startswith("## ")] == [
+        "## 1. Executive summary",
+        "## 2. Evidence coverage",
+        "## 3. Key findings",
+        "## 4. Evidence strengths, limitations and gaps",
+        "## 5. Execution transparency",
+        "## 6. Recommendations for future exploration",
+    ]
     for expected in (
-        "Cross-paper synthesis text.", "Convergent findings", "Abstract-only evidence",
-        "Conflicting definitions", "Evaluate on full text",
-        "Assessment based on available abstracts.",
-        "Insufficient for preliminary research",
+        "Cross-paper synthesis text.",
+        "**Evidence sufficiency:** Insufficient.",
+        "- Comparable retrieval results [W1, W2]",
+        "- Uses a common benchmark [W1]",
+        "- Abstract-only evidence [W1]",
+        "- No validation on other topics\n",
+        "**Consistency:** Findings converge [W1, W2]",
+        "- Evaluate on full text [W2]",
     ):
         assert expected in report
-    assert "suggested_search_queries" not in report
 
 
-def test_missing_assessment_is_explicit_not_fabricated():
-    state = sample_state()
-    state["assessment_results"] = {}
+def test_summary_and_consistency_support_both_item_and_plain_text_shapes(state):
+    synthesis = state["assessment_results"]["synthesis"]
+    synthesis["executive_summary"] = cited("Summary with source", "W1")
+    synthesis["consistency_assessment"] = "Consistency remains uncertain."
+
     report = write_report(state)
-    assert "Post-loop semantic assessment was not available" in report
+
+    assert "Summary with source [W1]" in report
+    assert "**Consistency:** Consistency remains uncertain." in report
+
+
+def test_coverage_uses_latest_iteration_and_escapes_table_labels(state):
+    report = write_report(state)
+    assert "Earlier coverage" not in report
+    assert "**Coverage thresholds met:** 1/2" in report
+    assert f"| T1 — Search \\| screening methods | `{'█' * 15}{'░' * 5}` 75% | 30% |" in report
+    assert f"| E1 — Comparative evidence | `{'█' * 5}{'░' * 15}` 25% | 60% |" in report
+    assert "**Coverage insufficient:** E1 — Comparative evidence." in report
+
+
+def test_assessment_sufficiency_is_independent_of_coverage(state):
+    criteria = state["iteration_history"][-1]["coverage_after"]["criteria"]
+    criteria[-1].update(coverage_rate=0.6, threshold_met=True)
+    report = write_report(state)
+    assert "**Coverage sufficient.**" in report
+    assert "**Evidence sufficiency:** Insufficient." in report
+
+    criteria[-1].update(coverage_rate=0.25, threshold_met=False)
+    state["assessment_results"]["synthesis"]["evidence_sufficient"] = True
+    report = write_report(state)
+    assert "**Coverage insufficient:** E1 — Comparative evidence." in report
+    assert "**Evidence sufficiency:** Sufficient." in report
+
+
+@pytest.mark.parametrize(("status", "summary", "verdict"), [
+    ("pending", "Qualitative assessment unavailable (pending).", "Not assessed"),
+    ("skipped_budget", "Qualitative assessment unavailable (skipped_budget).", "Not assessed"),
+    ("failed", "Qualitative assessment unavailable (failed).", "Not assessed"),
+    ("no_evidence", "No screened-relevant evidence available.", "Insufficient"),
+])
+def test_unavailable_assessment_uses_status_and_suppresses_synthesis(state, status, summary, verdict):
+    state["assessment_results"]["status"] = status
+
+    report = write_report(state)
+
+    assert summary in report
+    assert f"**Evidence sufficiency:** {verdict}." in report
     assert "Cross-paper synthesis text." not in report
+    assert "Comparable retrieval results" not in report
+    assert "No synthesised findings available." in report
+    assert "No recommendations available." in report
 
 
-def test_operational_limit_and_no_new_queries_have_distinct_caveats():
-    state = sample_state()
+@pytest.mark.parametrize(("reason", "label"), [
+    ("iteration_limit_reached", "iteration limit reached"),
+    ("no_new_queries", "no new queries"),
+    ("execution_failure", "execution failed"),
+    ("collection_target_met", "coverage conditions met"),
+])
+def test_execution_transparency_counts_and_formats_saved_metrics(state, reason, label):
+    state["execution"]["termination_reason"] = reason
+
     report = write_report(state)
-    assert "An operational limit stopped retrieval" in report
-    state["execution"]["status"] = "no_new_queries"
-    report = write_report(state)
-    assert "without additional distinct queries" in report
-    assert "An operational limit stopped retrieval" not in report
 
-
-def test_failed_execution_caveat():
-    state = sample_state()
-    state["execution"]["status"] = "failed"
-    assert "Execution failed; the report may be incomplete" in write_report(state)
-
-
-def test_references_use_only_saved_metadata_and_exclude_irrelevant():
-    report = write_report(sample_state())
-    assert "Paper one" in report and "A. Smith" in report
-    assert "10.1000/example" in report
-    assert "Paper two" in report
-    assert "Irrelevant paper" not in report
-    assert "Unscreened paper" not in report
+    for metric, value in (
+        ("Number of iterations", f"2 ({label})"),
+        ("Publications screened", "2"),
+        ("Relevant publications", "1"),
+        ("Screening model", "screening-model"),
+        ("API calls (retrieval loop)", "7"),
+        ("Tokens (retrieval loop)", "350"),
+        ("Execution time (retrieval loop)", "2.76 seconds"),
+    ):
+        assert f"| {metric} | {value} |" in report
 
 
 def test_empty_state_produces_readable_report():
     report = write_report({})
     assert "No research question recorded." in report
-    assert "No research plan recorded." in report
-    assert "No screened-relevant publications recorded." in report
+    assert "Coverage not available." in report
+    assert "| Publications screened | Not available |" in report
+    assert "Supporting publication data: file link not supplied." in report
 
 
-def test_optional_output_path_writes_exact_report(tmp_path):
-    state = sample_state()
+def test_optional_output_path_writes_exact_report_with_relative_data_link(state, tmp_path):
     path = tmp_path / "nested" / "report.md"
-    report = write_report(state, output_path=path)
+    data_path = tmp_path / "data" / "supporting works (screened).csv"
+
+    report = write_report(state, output_path=path, publication_data_path=data_path)
+
     assert path.read_text(encoding="utf-8") == report
+    assert "[Supporting publication data](../data/supporting%20works%20%28screened%29.csv)" in report
+    assert not data_path.exists()
 
 
-def test_writer_does_not_mutate_state():
-    state = sample_state()
+def test_link_without_output_path_uses_supplied_path(state):
+    report = write_report(state, publication_data_path="data/supporting works.csv")
+    assert "[Supporting publication data](data/supporting%20works.csv)" in report
+
+
+def test_writer_does_not_mutate_state(state):
     before = deepcopy(state)
     write_report(state)
     assert state == before
-
-
-def test_positive_sufficiency_is_rendered_independently_of_coverage():
-    state = sample_state()
-    state["assessment_results"]["evidence_sufficient"] = True
-    report = write_report(state)
-    assert "Sufficient for preliminary research" in report
-    assert "**Unresolved subquestions:** subq2" in report
-
-
-def test_legacy_mappings_do_not_affect_coverage():
-    state = sample_state()
-    state["publication_mappings"] = {"subq1": [], "subq2": ["W1", "W2", "W3"]}
-    report = write_report(state)
-    assert "**subq1:** 2 publication(s) — Meets minimum" in report
-    assert "**subq2:** 1 publication(s) — Below minimum" in report
-
-
-def structured_state():
-    state = sample_state()
-    claim = {'text': 'Structured finding', 'citation_ids': ['W1', 'W2']}
-    state['assessment_results'] = {
-        'assessment_format_version': 2, 'assessment_status': 'completed',
-        'claims': [claim], 'evidence_gaps': [], 'limitations': [dict(claim, text='Abstract only')],
-        'contradictions': [], 'recommendations': [dict(claim, text='Study more contexts')],
-        'assessment': dict(claim, text='Qualified overall assessment'), 'evidence_sufficient': False,
-    }
-    return state
-
-
-def test_structured_assessment_renders_claims_citations_and_verdict():
-    report = write_report(structured_state())
-    for text in ('Structured finding [W1, W2]', 'Abstract only', 'Study more contexts',
-                 'Qualified overall assessment', 'Insufficient evidence for a qualified answer',
-                 'model self-check', 'None identified in the supplied evidence.'):
-        assert text in report
-
-
-def test_unavailable_structured_assessment_does_not_imply_empty_findings():
-    for status in ('pending', 'skipped_budget', 'failed', 'no_evidence'):
-        state = structured_state()
-        state['assessment_results'].update(assessment_status=status, justification='Saved explanation')
-        report = write_report(state)
-        assert status in report and 'Saved explanation' in report
-        assert 'Post-loop semantic assessment was not available' in report
-        assert 'None identified' not in report
-        assert 'Structured finding' not in report
-
-
-def test_versioned_legacy_assessment_remains_readable():
-    state = sample_state()
-    state['assessment_results']['assessment_format_version'] = 1
-    report = write_report(state)
-    assert 'Cross-paper synthesis text.' in report
-    assert 'Conflicting definitions' in report
-
-
-def test_unknown_assessment_version_is_explicit():
-    state = structured_state()
-    state['assessment_results']['assessment_format_version'] = 999
-    assert 'Assessment format is unsupported' in write_report(state)

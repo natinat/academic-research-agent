@@ -1,0 +1,202 @@
+{
+  "provenance": "Fixed synthetic outcomes and illustrative search history. No retrieval, screening, or evidence assessment was performed.",
+  "cases": [
+    {
+      "id": "no_publications",
+      "research_question": "How does remote working affect employee productivity and wellbeing?",
+      "prior_history": null,
+      "outcomes": [
+        {
+          "trigger": "no_publications",
+          "scenario": "The direct search returned no publications.",
+          "publication_count": 0,
+          "relevant_count": 0,
+          "duplicate_count": 0,
+          "evidence_gap": null
+        }
+      ]
+    },
+    {
+      "id": "low_yield",
+      "research_question": "What influences sleeping habits in children aged 1–3?",
+      "prior_history": null,
+      "outcomes": [
+        {
+          "trigger": "low_yield",
+          "scenario": "The direct search yielded few publications on sleep habits in children aged 1–3.",
+          "publication_count": 2,
+          "relevant_count": 1,
+          "duplicate_count": 0,
+          "evidence_gap": null
+        }
+      ]
+    },
+    {
+      "id": "low_relevance",
+      "research_question": "How have fraud detection approaches in finance evolved from rule-based systems to machine learning?",
+      "prior_history": null,
+      "outcomes": [
+        {
+          "trigger": "low_relevance",
+          "scenario": "The direct search returned mostly general machine-learning papers unrelated to the evolution of financial fraud detection.",
+          "publication_count": 21,
+          "relevant_count": 2,
+          "duplicate_count": 0,
+          "evidence_gap": null
+        }
+      ]
+    },
+    {
+      "id": "evidence_gap",
+      "research_question": "What influences sleeping habits in children aged 1–3?",
+      "prior_history": [
+        {
+          "iteration": 1,
+          "trigger_scenario": null,
+          "search_strategy": "S0",
+          "queries": [
+            "What influences sleeping habits in children aged 1–3?"
+          ]
+        },
+        {
+          "iteration": 2,
+          "trigger_scenario": "The direct search yielded few publications on sleep habits in children aged 1–3.",
+          "search_strategy": "S1",
+          "queries": [
+            "(\"sleep habits\" OR \"sleep patterns\") AND (toddlers OR \"children aged 1–3\")"
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "trigger": "evidence_gap",
+          "scenario": "Relevant publications cover bedtime routines and household factors but leave an evidence gap.",
+          "publication_count": 13,
+          "relevant_count": 9,
+          "duplicate_count": 2,
+          "evidence_gap": "Evidence on how daytime naps influence nighttime sleep habits in children aged 1–3."
+        }
+      ]
+    },
+    {
+      "id": "high_duplication",
+      "research_question": "How can intelligent agents improve academic literature exploration?",
+      "prior_history": [
+        {
+          "iteration": 1,
+          "trigger_scenario": null,
+          "search_strategy": "S0",
+          "queries": [
+            "How can intelligent agents improve academic literature exploration?"
+          ]
+        },
+        {
+          "iteration": 2,
+          "trigger_scenario": "The direct search yielded few publications.",
+          "search_strategy": "S1",
+          "queries": [
+            "(\"intelligent agents\" OR \"AI agents\") AND (\"literature exploration\" OR \"literature discovery\")"
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "trigger": "high_duplication",
+          "scenario": "The Boolean search largely repeated results on academic literature exploration.",
+          "publication_count": 17,
+          "relevant_count": 7,
+          "duplicate_count": 14,
+          "evidence_gap": "How intelligent agents support iterative discovery and screening of academic papers."
+        }
+      ]
+    },
+    {
+      "id": "insufficient_boolean_improvement",
+      "research_question": "How do video games impact teenagers' ability to solve problems?",
+      "prior_history": [
+        {
+          "iteration": 1,
+          "trigger_scenario": null,
+          "search_strategy": "S0",
+          "queries": [
+            "How do video games impact teenagers' ability to solve problems?"
+          ]
+        },
+        {
+          "iteration": 2,
+          "trigger_scenario": "Most direct search results concerned adults.",
+          "search_strategy": "S1",
+          "queries": [
+            "(\"video games\" OR gaming) AND (teenagers OR adolescents) AND \"problem solving\""
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "trigger": "insufficient_boolean_improvement",
+          "scenario": "The Boolean search surfaced little new relevant evidence on video games and problem-solving ability in teenagers.",
+          "publication_count": 11,
+          "relevant_count": 2,
+          "duplicate_count": 3,
+          "evidence_gap": null
+        }
+      ]
+    },
+    {
+      "id": "sufficient_evidence",
+      "research_question": "What influences sleeping habits in children aged 1–3?",
+      "prior_history": null,
+      "outcomes": [
+        {
+          "trigger": "sufficient_evidence",
+          "scenario": "The fixture marks evidence sufficient to address influences on sleeping habits in children aged 1–3.",
+          "publication_count": 12,
+          "relevant_count": 10,
+          "duplicate_count": 2,
+          "evidence_gap": null
+        }
+      ]
+    },
+    {
+      "id": "budget_exhausted",
+      "research_question": "How have fraud detection approaches in finance evolved from rule-based systems to machine learning?",
+      "prior_history": null,
+      "outcomes": [
+        {
+          "trigger": "budget_exhausted",
+          "scenario": "The fixture marks the search resource budget exhausted.",
+          "publication_count": 8,
+          "relevant_count": 3,
+          "duplicate_count": 1,
+          "evidence_gap": null
+        }
+      ]
+    }
+  ],
+  "expected_actions": {
+    "no_publications": [
+      "S1"
+    ],
+    "low_yield": [
+      "S1"
+    ],
+    "low_relevance": [
+      "S1"
+    ],
+    "evidence_gap": [
+      "S2"
+    ],
+    "high_duplication": [
+      "S3"
+    ],
+    "insufficient_boolean_improvement": [
+      "S3"
+    ],
+    "sufficient_evidence": [
+      "stop"
+    ],
+    "budget_exhausted": [
+      "stop"
+    ]
+  }
+}

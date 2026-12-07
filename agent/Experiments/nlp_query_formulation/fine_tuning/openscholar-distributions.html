@@ -1,0 +1,52 @@
+<section id="openscholar-profile" data-viz-composition>
+  <div data-viz-container></div>
+  <script type="application/json" data-viz-chart>
+    {
+      "charts": [
+        {
+          "id": "openscholar-subjects",
+          "title": "OpenScholar subject distribution",
+          "description": "Six most common source labels, with the remaining 176 labels grouped.",
+          "summary": "Computer science is the leading subject, with 23,188 of 55,774 records.",
+          "height": 280,
+          "spec": {"type": "horizontalBar", "x": "rows", "y": "subject", "xLabel": "Queries (count)", "showValues": true, "xDomain": [0, 40000]},
+          "columns": ["subject", "rows"],
+          "rows": [
+            ["Computer science", 23188],
+            ["Medicine", 5444],
+            ["Engineering", 4469],
+            ["Biology", 3585],
+            ["Psychology", 2791],
+            ["Social sciences", 2340],
+            ["Other subject labels", 13957]
+          ]
+        },
+        {
+          "id": "openscholar-intents",
+          "title": "OpenScholar query intents",
+          "description": "Provider labels for all 55,774 source rows.",
+          "summary": "Literature Understanding and Paper Finding account for the large majority of queries.",
+          "height": 310,
+          "spec": {"type": "horizontalBar", "x": "rows", "y": "intent", "xLabel": "Queries (count)", "showValues": true, "xDomain": [0, 40000]},
+          "columns": ["intent", "rows"],
+          "rows": [
+            ["Literature Understanding", 34358],
+            ["Paper Finding", 15151],
+            ["Other", 3753],
+            ["Paper Understanding", 1407],
+            ["Ideation", 929],
+            ["Metadata", 170],
+            ["Cannot be determined", 5],
+            ["Cannot determine", 1]
+          ]
+        }
+      ]
+    }
+  </script>
+</section>
+<script type="module">
+  import { mountChart } from "https://persistent.oaistatic.com/plugins/visualize/charts/1.2.3/element.js";
+  const root = document.getElementById("openscholar-profile");
+  const config = JSON.parse(root.querySelector("[data-viz-chart]").textContent);
+  mountChart(root.querySelector("[data-viz-container]"), config);
+</script>

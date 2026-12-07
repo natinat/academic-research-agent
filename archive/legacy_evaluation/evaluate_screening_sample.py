@@ -1,4 +1,4 @@
-"""Evaluate the current relevance/evidence/gap judge on supplied workbooks.
+"""Replay the historical subquestion Screening Judge on supplied workbooks.
 
 Both 'Screening annotations' and 'screening evaluation' layouts are supported.
 Run --validate before a paid evaluation. Historical annotations remain intact.
@@ -9,8 +9,8 @@ import json
 from pathlib import Path
 
 from openpyxl import load_workbook
-from agent.screening_judge import BatchScreeningResult, ScreeningItem, evaluate_screening_batch
-from evaluation.screening_schema import validate_inputs, validate_result
+from archive.legacy_screening_judge import BatchScreeningResult, ScreeningItem, evaluate_screening_batch
+from archive.legacy_evaluation.screening_schema import validate_inputs, validate_result
 from evaluation.current_schema import ensure_columns, output_path, subquestion_ids
 
 SCHEMA_VERSION = 'gaps_v1'

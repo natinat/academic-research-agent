@@ -1,62 +1,59 @@
-# Quick retrieval of candidate publications for sufficiency annotation.
-"""Collect candidate evidence for offline sufficiency-judge annotation.
+"""Collect OpenAlex candidates for criterion-based screening and assessment."""
 
-Run: python -m evaluation.prepare_sufficiency_publications. No OpenAI calls are made.
-"""
+import argparse
 import csv
+import json
 from pathlib import Path
-from agent.openalex_retrieval import retrieve_publications
 
-RESEARCH_QUESTION = 'How does remote working affect employee productivity and wellbeing?'
-SEARCHES = {
-    'subq1': ('What impact does remote working have on employee productivity?', [
-        'remote work employee productivity performance',
-        'remote work productivity empirical study',
-    ]),
-    'subq2': ('How does remote working affect employee mental health and wellbeing?', [
-        'remote working employee mental health wellbeing',
-        'telework employee burnout psychological wellbeing',
-    ]),
-    'subq3': ('What organisational and individual factors influence the effectiveness of remote working?', [
-        'remote work effectiveness organisational factors autonomy management',
-        'remote work managerial support autonomy organisational culture',
-    ]),
-    'subq4': ('How do hybrid working arrangements compare with fully remote working in terms of productivity and wellbeing?', [
-        'hybrid work versus fully remote work productivity wellbeing',
-        'hybrid work remote work comparative study employee outcomes',
-    ]),
-}
+from agent.baseline_report import spreadsheet_text
+from agent.openalex_retrieval import EXCLUDED_WORK_TYPES, retrieve_publications
+from agent.publication_validator import METADATA_FIELDS, canonical_publication, validate_publication
+from agent.shared_state import DEFAULT_OPENALEX_PAGE_SIZE, ResearchState
+
+COLUMNS = ("research_question", "retrieval_queries", *METADATA_FIELDS, "screening_basis", "eligible")
 
 
-def main(max_results_per_query=10):
-    rows = []
-    seen = set()
-    for sq_id, (subquestion, queries) in SEARCHES.items():
-        for query in queries:
-            papers = retrieve_publications(query, max_results=max_results_per_query)
-            print(f'{sq_id}: {query!r} -> {len(papers)} publications')
-            for paper in papers:
-                # Deduplicate within each subquestion, preserving cross-subquestion evidence.
-                identity = paper.get('publication_id') or paper.get('doi') or paper.get('title')
-                key = (sq_id, identity)
-                if key in seen:
-                    continue
-                seen.add(key)
-                rows.append({
-                    'research_question': RESEARCH_QUESTION,
-                    'subquestion_id': sq_id,
-                    'subquestion': subquestion,
-                    'search_query': query,
-                    **{k: v for k, v in paper.items() if k != 'research_question'},
-                })
-    output = Path(__file__).resolve().parent / 'data' / 'sufficiency_candidate_publications.csv'
-    if rows:
-        with output.open('w', newline='', encoding='utf-8') as f:
-            writer = csv.DictWriter(f, fieldnames=list(rows[0]))
-            writer.writeheader()
-            writer.writerows(rows)
-    print(f'Saved {len(rows)} candidate publication rows to {output}')
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--question", required=True, help="Original question, used verbatim for the first search.")
+    parser.add_argument("--query", action="append", default=[], help="Additional reviewed search query. Repeat as needed.")
+    parser.add_argument("--openalex-page-size", "--max-results-per-query", type=int, default=DEFAULT_OPENALEX_PAGE_SIZE)
+    parser.add_argument("--output", type=Path, required=True, help="New candidate CSV.")
+    args = parser.parse_args(argv)
+    if args.output.exists():
+        parser.error("Choose a new --output to preserve existing candidate records")
+    if not 1 <= args.openalex_page_size <= 100:
+        parser.error("--openalex-page-size must be between 1 and 100")
+    queries = list(dict.fromkeys([args.question, *args.query]))
+    if any(not query.strip() for query in queries):
+        parser.error("Research question and queries must be nonempty")
+
+    state = ResearchState(research_question=args.question)
+    sources = {}
+    for query in queries:
+        publications = retrieve_publications(
+            query, max_results=args.openalex_page_size, language="en", excluded_work_types=EXCLUDED_WORK_TYPES,
+        )
+        for pid in state.merge_publications(canonical_publication(work) for work in publications):
+            sources.setdefault(pid, {})[query] = None
+
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    with args.output.open("x", encoding="utf-8-sig", newline="") as file:
+        writer = csv.DictWriter(file, fieldnames=COLUMNS)
+        writer.writeheader()
+        for publication in state.publications:
+            metadata = publication.model_dump(include=set(METADATA_FIELDS))
+            metadata["authors"] = json.dumps(publication.authors, ensure_ascii=False)
+            validation = validate_publication(publication)
+            row = {
+                "research_question": args.question,
+                "retrieval_queries": json.dumps(list(sources[publication.publication_id]), ensure_ascii=False),
+                **metadata, "screening_basis": validation.screening_basis, "eligible": validation.eligible,
+            }
+            writer.writerow({key: spreadsheet_text(value) for key, value in row.items()})
+    print(f"Saved {len(state.publications)} candidate publications to {args.output}")
+    return 0
 
 
-if __name__ == '__main__':
-    main()
+if __name__ == "__main__":
+    raise SystemExit(main())

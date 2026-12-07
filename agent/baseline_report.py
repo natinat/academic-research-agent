@@ -66,6 +66,21 @@ def synthesis_response_format(publications):
 
 def synthesis_items(synthesis):
     """Every factual generated statement participates in the same review."""
+    if "executive_summary" in synthesis:
+        fields = (
+            "executive_summary", "topic_assessments", "constraint_assessments",
+            "required_evidence_assessment", "treatment_type_assessment", "synthesised_findings",
+            "evidence_strengths", "evidence_limitations", "evidence_gaps",
+            "consistency_assessment", "future_recommendations",
+        )
+        items = []
+        for kind in fields:
+            value = synthesis.get(kind)
+            if isinstance(value, list):
+                items.extend((kind, item) for item in value)
+            elif value:
+                items.append((kind, value))
+        return items
     items = [(kind, item) for kind in ("claims", "evidence_gaps", "limitations", "contradictions", "recommendations")
              for item in synthesis.get(kind, [])]
     if synthesis.get("assessment"):
@@ -249,8 +264,14 @@ def save_human_review(synthesis, publications, output_path, *, overwrite=False):
 
 
 def save_adaptive_human_review(state, output_path):
-    """Export completed format-2 synthesis; unavailable/legacy results get headers only."""
+    """Export completed criterion or historical assessments for human review."""
     assessment = state.get('assessment_results') or {}
+    if assessment.get('status') == 'completed' and assessment.get('synthesis'):
+        synthesis = assessment['synthesis']
+        publications = [p for p in state.get('publications', []) if p.get('is_relevant') is True]
+        if 'executive_summary' not in synthesis:
+            publications = [p for p in state.get('publications', []) if (p.get('relevance_score') or 0) >= 3]
+        return save_human_review(synthesis, publications, output_path)
     completed = (assessment.get('assessment_format_version') == 2
                  and assessment.get('assessment_status') == 'completed')
     publications = [p for p in state.get('publications', []) if (p.get('relevance_score') or 0) >= 3]

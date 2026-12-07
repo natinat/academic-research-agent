@@ -7,6 +7,8 @@ from typing import Optional
 from openai import OpenAI
 from pydantic import BaseModel, Field, model_validator
 
+from agent.api_usage import APIUsageTracker
+
 
 class ResearchInput(BaseModel):
     research_question: str = Field(
@@ -74,14 +76,19 @@ Rules:
 
 def parse_research_input(
     user_request: str,
-    model: str = "gpt-4o-mini"
+    model: str = "gpt-4o-mini",
+    *,
+    tracker: APIUsageTracker | None = None,
 ) -> ResearchInput:
     """Convert a natural-language research request into structured input."""
 
     if not user_request.strip():
         raise ValueError("Please provide a research question.")
 
-    client = OpenAI(api_key=os.environ.get("OPENAI_API_KEY"))
+    if tracker is not None:
+        tracker.check_budget()
+    options = {"max_retries": 0} if tracker is not None else {}
+    client = OpenAI(api_key=os.environ.get("OPENAI_API_KEY"), **options)
 
     response = client.beta.chat.completions.parse(
         model=model,
@@ -99,6 +106,8 @@ def parse_research_input(
         temperature=0,
     )
 
+    if tracker is not None:
+        tracker.record_openai_response(response)
     message = response.choices[0].message
 
     if message.refusal:

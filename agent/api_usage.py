@@ -14,7 +14,6 @@ class UsageLimits:
     max_iterations: int = 2
     max_api_calls: int = 20
     max_tokens: int = 15000
-    max_results_per_query: int = 3
 
 
 class APIUsageTracker:

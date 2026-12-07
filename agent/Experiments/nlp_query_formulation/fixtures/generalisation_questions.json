@@ -1,0 +1,22 @@
+[
+  {"question_id": "Q01", "research_question": "How does social media use affect adolescents' self-esteem and anxiety?"},
+  {"question_id": "Q02", "research_question": "What are the effects of intermittent fasting on adults aged 40–60?"},
+  {"question_id": "Q03", "research_question": "How does climate change influence agricultural productivity in Southern Europe?"},
+  {"question_id": "Q04", "research_question": "How effective is cognitive behavioural therapy compared with medication in treating depression?"},
+  {"question_id": "Q05", "research_question": "What factors influence electric vehicle adoption among urban households?"},
+  {"question_id": "Q06", "research_question": "How can reinforcement learning improve energy efficiency in smart buildings?"},
+  {"question_id": "Q07", "research_question": "What is the relationship between income inequality and educational attainment?"},
+  {"question_id": "Q08", "research_question": "How has online education evolved from asynchronous learning to interactive virtual classrooms?"},
+  {"question_id": "Q09", "research_question": "How does exposure to air pollution affect children under five years old?"},
+  {"question_id": "Q10", "research_question": "What barriers prevent small businesses from adopting artificial intelligence?"},
+  {"question_id": "Q11", "research_question": "How does bilingualism influence children's ability to acquire additional languages?"},
+  {"question_id": "Q12", "research_question": "What are the environmental and economic benefits of vertical farming?"},
+  {"question_id": "Q13", "research_question": "How does regular physical activity affect sleep quality in older adults with dementia?"},
+  {"question_id": "Q14", "research_question": "Can blockchain technology improve transparency in global supply chains?"},
+  {"question_id": "Q15", "research_question": "What are the differences between supervised and unsupervised learning in medical image classification?"},
+  {"question_id": "Q16", "research_question": "How do parental involvement and school resources influence students' academic performance?"},
+  {"question_id": "Q17", "research_question": "What impact does working from home have on work-life balance?"},
+  {"question_id": "Q18", "research_question": "How does the use of antibiotics during pregnancy affect infant gut microbiota?"},
+  {"question_id": "Q19", "research_question": "What challenges arise when integrating autonomous agents into existing enterprise systems?"},
+  {"question_id": "Q20", "research_question": "How effective are mindfulness interventions in reducing stress among healthcare professionals?"}
+]

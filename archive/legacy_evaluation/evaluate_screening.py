@@ -1,12 +1,12 @@
-"""Controlled synthetic evaluation of screening_judge.py (one API call per scenario).
+"""Controlled synthetic evaluation of the historical Screening Judge (one API call per scenario).
 
-Run: python -m evaluation.evaluate_screening --list
-     python -m evaluation.evaluate_screening --scenario 1
-     python -m evaluation.evaluate_screening --scenario 1 3
-     python -m evaluation.evaluate_screening  # all four; four API calls
+Run: python -m archive.legacy_evaluation.evaluate_screening --list
+     python -m archive.legacy_evaluation.evaluate_screening --scenario 1
+     python -m archive.legacy_evaluation.evaluate_screening --scenario 1 3
+     python -m archive.legacy_evaluation.evaluate_screening  # all four; four API calls
 
 All publications and abstracts below are synthetic, not real references.
-Checks cover current relevance, findings and per-subquestion gap structure.
+Checks cover 1–4 relevance, findings and per-subquestion gap structure.
 Expected relevance/findings labels are synthetic hypotheses. Gap semantics require
 human review; this evaluator does not measure mappings or separate limitations.
 """
@@ -15,8 +15,8 @@ import argparse
 import json
 from pathlib import Path
 
-from agent.screening_judge import evaluate_screening_batch
-from evaluation.screening_schema import validate_inputs, validate_result
+from archive.legacy_screening_judge import evaluate_screening_batch
+from archive.legacy_evaluation.screening_schema import validate_inputs, validate_result
 
 RESEARCH_QUESTION = "How can intelligent agents improve academic literature exploration?"
 SUBQUESTIONS = [

@@ -13,13 +13,17 @@ import requests
 from openai import OpenAI
 from pydantic import ValidationError
 
-from agent import assessment_judge, controller, input_parser, main, planner, screening_judge
+from agent import input_parser
+from archive import legacy_assessment_judge as assessment_judge, legacy_planner
+from archive import legacy_controller as controller, legacy_main as main, legacy_screening_judge as screening_judge
+from agent.Experiments import planner_query_formats
 from agent.openalex_retrieval import OpenAlexResponseError
-from agent.shared_state import ResearchState
+from archive.legacy_shared_state import ResearchState
 from tests.api_schema_checks import assert_closed_schema
 
 RQ = 'How do research agents support literature exploration?'
-SQS = [{'id': f'subq{i}', 'question': f'Aspect {i}?'} for i in range(1, 4)]
+SQS = [{'id': 'subq1', 'question': RQ}]
+INITIAL_QUERY = '"research agents" "literature exploration"'
 
 
 @pytest.fixture
@@ -46,17 +50,20 @@ def service(monkeypatch, tmp_path):
         calls.append(schema['name'])
         assert_closed_schema(schema['schema'])
         context = json.loads(data['input'][1]['content'])
-        if schema['name'] == 'ResearchPlan':
-            if context['mode'] == 'initial':
-                queries = [{'query': f'initial {i}', 'subquestion_ids': [f'subq{i}']} for i in range(1, 4)]
-            else:
-                settings['requeries'] += 1
-                queries = {f'target_{i}': {'query': f'requery {sq} {settings["requeries"]}', 'subquestion_id': sq}
-                           for i, sq in enumerate(context['targets'], 1)}
-                if settings['bad'] == 'unknown_id':
-                    queries['target_1']['subquestion_id'] = 'subq999'
-                if settings['bad'] == 'duplicate_query':
-                    queries['target_1']['query'] = 'initial 2'
+        if schema['name'] == 'QueryPlan':
+            assert data['input'][0]['content'] == planner_query_formats.PLANNER_SYSTEM_PROMPT
+            assert context == {'research_question': RQ, 'search_strategy': 'Q2',
+                               'identified_issues': [], 'previous_queries': []}
+            payload = {'query': INITIAL_QUERY, 'justification': 'Preserve the two search phrases.'}
+        elif schema['name'] == 'ResearchPlan':
+            assert context['mode'] == 'requery'
+            settings['requeries'] += 1
+            queries = {f'target_{i}': {'query': f'requery {sq} {settings["requeries"]}', 'subquestion_id': sq}
+                       for i, sq in enumerate(context['targets'], 1)}
+            if settings['bad'] == 'unknown_id':
+                queries['target_1']['subquestion_id'] = 'subq999'
+            if settings['bad'] == 'duplicate_query':
+                queries['target_1']['query'] = INITIAL_QUERY
             payload = {'research_question': RQ, 'subquestions': SQS, 'search_queries': queries, 'reasoning': 'Synthetic plan'}
         elif schema['name'] == 'BatchScreeningResponse':
             payload = {'results': [{
@@ -98,7 +105,7 @@ def service(monkeypatch, tmp_path):
         assert 'to_publication_date:2026-12-31' in params['filter'][0]
         query = params['search'][0]
         calls.append('OpenAlex:' + query)
-        if settings['bad'] == 'openalex_failure' and query == 'initial 2':
+        if settings['bad'] == 'openalex_failure' and query.startswith('requery '):
             response = requests.Response()
             response.status_code = 400
             response._content = b'{"error": "synthetic invalid request"}'
@@ -107,11 +114,8 @@ def service(monkeypatch, tmp_path):
         scenario = settings['scenario']
         ids = []
         if scenario != 'no_results':
-            if query.startswith('initial '):
-                sq = 'subq' + query.split()[-1]
-                ids = [sq + '_a', sq + '_b']
-                if sq == 'subq2' and scenario in ('requery', 'undercovered'):
-                    ids = [sq + '_a']
+            if query == INITIAL_QUERY:
+                ids = ['subq1_a'] if scenario in ('requery', 'undercovered') else ['subq1_a', 'subq1_b']
             else:
                 sq = query.split()[1]
                 ids = [sq + '_a'] if scenario == 'undercovered' else [sq + '_a', sq + '_b']
@@ -126,7 +130,7 @@ def service(monkeypatch, tmp_path):
         response = requests.Response()
         response.status_code = 200
         payload = ({'unexpected': 'missing results'} if settings['bad'] == 'openalex_schema'
-                   and query == 'initial 2' else {'results': works})
+                   and query.startswith('requery ') else {'results': works})
         response._content = json.dumps(payload).encode()
         response.request = request
         return response
@@ -134,7 +138,7 @@ def service(monkeypatch, tmp_path):
     with httpx.Client(transport=httpx.MockTransport(respond)) as http:
         with OpenAI(api_key='offline-test-key', http_client=http, max_retries=0) as sdk:
             monkeypatch.setattr(input_parser, 'OpenAI', lambda **kwargs: sdk)
-            for module in (planner, screening_judge, assessment_judge):
+            for module in (planner_query_formats, legacy_planner, screening_judge, assessment_judge):
                 monkeypatch.setattr(module, 'client', sdk)
             monkeypatch.setattr(requests.Session, 'send', openalex)
             monkeypatch.setattr(controller, '__file__', str(tmp_path / 'agent' / 'controller.py'))
@@ -147,14 +151,14 @@ def invoke(service, *options):
 
 
 @pytest.mark.parametrize('scenario,options,status,history', [
-    ('coverage', [], 'coverage_met', 3),
-    ('requery', ['--max-iterations', '2'], 'coverage_met', 4),
-    ('undercovered', ['--max-iterations', '1'], 'operational_limit_reached', 3),
+    ('coverage', [], 'coverage_met', 1),
+    ('requery', ['--max-iterations', '2'], 'coverage_met', 2),
+    ('undercovered', ['--max-iterations', '1'], 'operational_limit_reached', 1),
     ('coverage', ['--max-api-calls', '1'], 'operational_limit_reached', 0),
     ('coverage', ['--max-api-calls', '2'], 'operational_limit_reached', 1),
-    ('coverage', ['--max-api-calls', '4'], 'operational_limit_reached', 3),
+    ('coverage', ['--max-api-calls', '3'], 'coverage_met', 1),
     ('coverage', ['--max-tokens', '1'], 'operational_limit_reached', 0),
-    ('no_results', ['--max-iterations', '2'], 'operational_limit_reached', 6),
+    ('no_results', ['--max-iterations', '2'], 'operational_limit_reached', 2),
 ])
 def test_pipeline_round_trip(service, scenario, options, status, history):
     service['scenario'] = scenario
@@ -174,17 +178,20 @@ def test_pipeline_round_trip(service, scenario, options, status, history):
         assert review_rows == []
     assert state.execution.status == status
     assert len(state.search_history) == history
+    assert state.plan['subquestions'] == SQS
+    assert state.plan['search_queries'] == [{'query': INITIAL_QUERY, 'subquestion_ids': ['subq1']}]
+    assert state.plan['research_question'] == RQ
     assert state.draft_report
     reports = list(service['reports'].glob('literature_report_*.txt'))
     assert len(reports) == 1 and reports[0].read_text() == state.draft_report
     assert state.execution.api_calls == len(service['calls']) - 1  # Input parser is not controller-tracked.
     if scenario == 'requery':
-        assert len(state.publications) == 6
-        assert all(q.subquestion_ids == ['subq2'] for q in state.search_history if q.iteration == 2)
-    if status == 'coverage_met':
+        assert len(state.publications) == 2
+        assert all(q.subquestion_ids == ['subq1'] for q in state.search_history if q.iteration == 2)
+    if state.assessment_results.get('assessment_status') == 'completed':
         assert state.assessment_results['evidence_sufficient'] is False
         assert all(p.gaps_by_subquestion for p in state.publications)
-    if options in (['--max-api-calls', '1'], ['--max-api-calls', '2'], ['--max-api-calls', '4'], ['--max-tokens', '1']):
+    if options in (['--max-api-calls', '1'], ['--max-api-calls', '2'], ['--max-api-calls', '3'], ['--max-tokens', '1']):
         assert 'BaselineSynthesis' not in service['calls']
     if options == ['--max-api-calls', '2']:
         assert len(state.publications) == 2
@@ -198,8 +205,8 @@ def test_pipeline_round_trip(service, scenario, options, status, history):
     ('duplicate_gap', 'coverage', ValueError, 'controller'),
     ('assessment_field', 'coverage', ValidationError, 'controller'),
     ('invalid_json', 'coverage', ValidationError, 'controller'),
-    ('openalex_failure', 'coverage', requests.HTTPError, 'controller'),
-    ('openalex_schema', 'coverage', OpenAlexResponseError, 'controller'),
+    ('openalex_failure', 'requery', requests.HTTPError, 'controller'),
+    ('openalex_schema', 'requery', OpenAlexResponseError, 'controller'),
 ])
 def test_bad_api_responses_fail_with_partial_snapshot(service, bad, scenario, error, stage):
     service.update(bad=bad, scenario=scenario)

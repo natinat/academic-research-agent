@@ -1,0 +1,413 @@
+{
+  "source": "allenai/openscilm_queries",
+  "source_revision": "8e83d7e833d7e8c205d40faecd8a9e7942d84aa8",
+  "source_sha256": "2b93c428b70fdde1f538bf2ecb57275fd00ae5855e43f5015c3d04ba21b3a798",
+  "source_licence": "CC-BY-4.0",
+  "random_seed": 20261205,
+  "spacy_version": "3.8.18",
+  "model": "en_core_web_sm",
+  "model_version": "3.8.0",
+  "original_rows": 55774,
+  "quality_screened_rows_before_deduplication": 8196,
+  "eligible_rows": 7842,
+  "eligible_by_domain": {
+    "Computer science and engineering": 4154,
+    "Psychology and social sciences": 783,
+    "Natural sciences": 1344,
+    "Economics and business": 284,
+    "Medicine and health": 772,
+    "Other disciplines": 194,
+    "Education and humanities": 311
+  },
+  "eligible_by_intent": {
+    "Literature Understanding": 6136,
+    "Paper Finding": 1706
+  },
+  "exclusion_counts": {
+    "context_or_reference_cue": 202,
+    "corpus_near_duplicate": 347,
+    "corpus_normalized_duplicate": 7,
+    "editing_or_non_research_cue": 56,
+    "incomplete_or_unbalanced": 4,
+    "intent_outside_sampling_scope": 230,
+    "multiple_question_marks": 380,
+    "outside_standalone_question_form": 46658,
+    "subject_outside_domain_mapping": 48
+  },
+  "eligible_rows_not_selected": 6642,
+  "reference_benchmark_rows": 25,
+  "training_domain_quotas": {
+    "Computer science and engineering": 200,
+    "Medicine and health": 200,
+    "Psychology and social sciences": 150,
+    "Natural sciences": 150,
+    "Economics and business": 100,
+    "Education and humanities": 100,
+    "Other disciplines": 100
+  },
+  "domain_subject_mapping": {
+    "Computer science and engineering": [
+      "computer science",
+      "information science",
+      "robotics",
+      "computational linguistics",
+      "engineering",
+      "architecture",
+      "energy policy",
+      "transportation studies",
+      "technology studies",
+      "control theory",
+      "biomedical informatics",
+      "nanotechnology"
+    ],
+    "Medicine and health": [
+      "medicine",
+      "immunology",
+      "physiology",
+      "nutrition science",
+      "toxicology",
+      "nutrition",
+      "gerontology",
+      "pharmacognosy",
+      "sports science",
+      "occupational health"
+    ],
+    "Psychology and social sciences": [
+      "psychology",
+      "social sciences",
+      "urban studies",
+      "communications",
+      "organizational behavior",
+      "sociology",
+      "political science"
+    ],
+    "Natural sciences": [
+      "biology",
+      "neuroscience",
+      "plant science",
+      "physics",
+      "chemistry",
+      "earth sciences",
+      "environmental science",
+      "agriculture",
+      "food science",
+      "marine science"
+    ],
+    "Economics and business": [
+      "business",
+      "finance",
+      "marketing",
+      "tourism studies",
+      "economics",
+      "tourism and hospitality management"
+    ],
+    "Education and humanities": [
+      "education",
+      "applied linguistics",
+      "literature",
+      "arts",
+      "theology",
+      "digital humanities"
+    ],
+    "Other disciplines": [
+      "math",
+      "research methodology",
+      "research methods",
+      "philosophy of science",
+      "science policy",
+      "research ethics",
+      "science and technology studies",
+      "bioethics",
+      "biostatistics",
+      "law",
+      "international law"
+    ]
+  },
+  "splits": {
+    "training": {
+      "rows": 1000,
+      "academic_domains": {
+        "Natural sciences": 150,
+        "Computer science and engineering": 200,
+        "Medicine and health": 200,
+        "Other disciplines": 100,
+        "Psychology and social sciences": 150,
+        "Education and humanities": 100,
+        "Economics and business": 100
+      },
+      "original_subject_labels": {
+        "medicine": 138,
+        "computer science": 89,
+        "engineering": 89,
+        "math": 78,
+        "education": 75,
+        "psychology": 73,
+        "social sciences": 72,
+        "business": 45,
+        "finance": 44,
+        "physics": 21,
+        "biology": 21,
+        "environmental science": 21,
+        "sports science": 20,
+        "chemistry": 20,
+        "neuroscience": 20,
+        "earth sciences": 20,
+        "agriculture": 20,
+        "nutrition science": 14,
+        "nutrition": 11,
+        "research methodology": 10,
+        "arts": 10,
+        "marketing": 9,
+        "immunology": 9,
+        "information science": 8,
+        "robotics": 7,
+        "literature": 7,
+        "food science": 6,
+        "science policy": 5,
+        "applied linguistics": 4,
+        "physiology": 3,
+        "theology": 3,
+        "gerontology": 2,
+        "urban studies": 2,
+        "science and technology studies": 2,
+        "control theory": 2,
+        "transportation studies": 2,
+        "organizational behavior": 2,
+        "philosophy of science": 2,
+        "technology studies": 2,
+        "toxicology": 2,
+        "tourism studies": 2,
+        "bioethics": 1,
+        "communications": 1,
+        "nanotechnology": 1,
+        "occupational health": 1,
+        "digital humanities": 1,
+        "research ethics": 1,
+        "plant science": 1,
+        "research methods": 1
+      },
+      "query_intents": {
+        "Literature Understanding": 820,
+        "Paper Finding": 180
+      },
+      "linguistic_cues": {
+        "multiword_nominal": 989,
+        "nominal_compound": 748,
+        "possessive": 115,
+        "numerical": 135,
+        "age": 4,
+        "coordination": 405,
+        "comparative": 155,
+        "infinitive": 236,
+        "gerund": 309,
+        "prepositional": 892,
+        "temporal": 101,
+        "geographic": 130
+      },
+      "most_common_templates": {
+        "what are | be": 25,
+        "can you suggest | suggest": 20,
+        "is there | be": 20,
+        "what is | be": 18,
+        "are there | be": 18,
+        "are there any papers | be": 14,
+        "is it | be": 11,
+        "are there any studies | be": 10,
+        "can you find | find": 10,
+        "what is the best | be": 8
+      }
+    },
+    "validation": {
+      "rows": 100,
+      "academic_domains": {
+        "Economics and business": 10,
+        "Education and humanities": 10,
+        "Natural sciences": 15,
+        "Medicine and health": 20,
+        "Computer science and engineering": 20,
+        "Psychology and social sciences": 15,
+        "Other disciplines": 10
+      },
+      "original_subject_labels": {
+        "medicine": 14,
+        "computer science": 9,
+        "engineering": 8,
+        "education": 7,
+        "psychology": 7,
+        "social sciences": 7,
+        "math": 6,
+        "finance": 5,
+        "business": 5,
+        "research methodology": 4,
+        "neuroscience": 3,
+        "biology": 3,
+        "environmental science": 2,
+        "chemistry": 2,
+        "arts": 2,
+        "earth sciences": 2,
+        "information science": 2,
+        "sports science": 2,
+        "physics": 2,
+        "immunology": 1,
+        "robotics": 1,
+        "nutrition": 1,
+        "urban studies": 1,
+        "literature": 1,
+        "agriculture": 1,
+        "nutrition science": 1,
+        "toxicology": 1
+      },
+      "query_intents": {
+        "Paper Finding": 23,
+        "Literature Understanding": 77
+      },
+      "linguistic_cues": {
+        "multiword_nominal": 96,
+        "nominal_compound": 71,
+        "possessive": 17,
+        "numerical": 16,
+        "age": 2,
+        "coordination": 43,
+        "comparative": 18,
+        "infinitive": 25,
+        "gerund": 38,
+        "prepositional": 88,
+        "temporal": 10,
+        "geographic": 16
+      },
+      "most_common_templates": {
+        "what are | be": 4,
+        "can you suggest | suggest": 3,
+        "what is | be": 2,
+        "what are the most | be": 2,
+        "can you | tell": 2,
+        "how to | model": 2,
+        "do you | know": 2,
+        "what papers | be": 1,
+        "is there any research | be": 1,
+        "what th2 | be": 1
+      }
+    },
+    "test": {
+      "rows": 100,
+      "academic_domains": {
+        "Natural sciences": 15,
+        "Economics and business": 10,
+        "Medicine and health": 20,
+        "Computer science and engineering": 20,
+        "Psychology and social sciences": 15,
+        "Education and humanities": 10,
+        "Other disciplines": 10
+      },
+      "original_subject_labels": {
+        "medicine": 15,
+        "math": 10,
+        "education": 9,
+        "engineering": 8,
+        "computer science": 8,
+        "psychology": 7,
+        "social sciences": 7,
+        "finance": 5,
+        "business": 5,
+        "biology": 3,
+        "sports science": 2,
+        "physics": 2,
+        "environmental science": 2,
+        "nutrition science": 2,
+        "neuroscience": 2,
+        "earth sciences": 2,
+        "chemistry": 2,
+        "information science": 2,
+        "immunology": 1,
+        "food science": 1,
+        "arts": 1,
+        "agriculture": 1,
+        "urban studies": 1,
+        "robotics": 1,
+        "transportation studies": 1
+      },
+      "query_intents": {
+        "Paper Finding": 19,
+        "Literature Understanding": 81
+      },
+      "linguistic_cues": {
+        "multiword_nominal": 99,
+        "nominal_compound": 75,
+        "possessive": 12,
+        "numerical": 16,
+        "age": 1,
+        "coordination": 35,
+        "comparative": 17,
+        "infinitive": 22,
+        "gerund": 30,
+        "prepositional": 89,
+        "temporal": 11,
+        "geographic": 14
+      },
+      "most_common_templates": {
+        "what are | be": 5,
+        "has there | be": 2,
+        "what is | be": 2,
+        "are there | be": 2,
+        "which papers | describe": 1,
+        "how does | work": 1,
+        "what type | be": 1,
+        "how to | calculate": 1,
+        "is cd72 | involve": 1,
+        "how ag | make": 1
+      }
+    }
+  },
+  "duplicate_checks": {
+    "training_vs_validation": {
+      "exact": 0,
+      "normalized": 0,
+      "near": 0
+    },
+    "training_vs_test": {
+      "exact": 0,
+      "normalized": 0,
+      "near": 0
+    },
+    "training_vs_benchmark": {
+      "exact": 0,
+      "normalized": 0,
+      "near": 0
+    },
+    "validation_vs_test": {
+      "exact": 0,
+      "normalized": 0,
+      "near": 0
+    },
+    "validation_vs_benchmark": {
+      "exact": 0,
+      "normalized": 0,
+      "near": 0
+    },
+    "test_vs_benchmark": {
+      "exact": 0,
+      "normalized": 0,
+      "near": 0
+    },
+    "within_training": {
+      "exact": 0,
+      "normalized": 0,
+      "near": 0
+    },
+    "within_validation": {
+      "exact": 0,
+      "normalized": 0,
+      "near": 0
+    },
+    "within_test": {
+      "exact": 0,
+      "normalized": 0,
+      "near": 0
+    }
+  },
+  "split_csv_sha256": {
+    "training": "1135dd8d736b679b51368d21e01064e62fe9353ea16143890783f154fedefdba",
+    "validation": "21f297fdd98a28828f16391eb8c980a5264ffead461c6891713cba7547ec8f39",
+    "test": "40497c8b105ce40cf72fac40ad1249181b26a7145127c893561768676decde65"
+  }
+}

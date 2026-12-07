@@ -1,0 +1,101 @@
+question_id,research_question,original_subject_label,academic_domain,query_intent,source_row_id,dataset_split
+OSQ-00088,Which papers in the last six months describe nanopore protein sequencing?,biology,Natural sciences,Paper Finding,88,test
+OSQ-00127,how does return entropy portfolio optimization work?,finance,Economics and business,Literature Understanding,127,test
+OSQ-00622,What type of collagen supplement is most effective in helping with tendon injury recovery?,sports science,Medicine and health,Literature Understanding,622,test
+OSQ-00651,How to calculate Conductance in 3 quantum dot system using keldysh formalism ?,physics,Natural sciences,Literature Understanding,651,test
+OSQ-00821,Is cd72 involved in T cell proliferation?,immunology,Medicine and health,Literature Understanding,821,test
+OSQ-00900,How Ag added to YBCO makes the structure?,engineering,Computer science and engineering,Literature Understanding,900,test
+OSQ-01660,"how does ""self-serving cognitive bias"" explain the relationship between paranormal belieaf and anxiety?",psychology,Psychology and social sciences,Literature Understanding,1660,test
+OSQ-02070,What enzymes or processes give Chardonnay wine a butter taste?,food science,Natural sciences,Literature Understanding,2070,test
+OSQ-02199,What are the emerging areas in the field of AI for 2023 and beyond?,computer science,Computer science and engineering,Literature Understanding,2199,test
+OSQ-03062,How long does post acute withdrawal syndrome last?,medicine,Medicine and health,Literature Understanding,3062,test
+OSQ-03304,What factors will influence creative thinking in PISA 2022?,education,Education and humanities,Literature Understanding,3304,test
+OSQ-03401,how does the female south asian international students experience in higher education in Canada?,education,Education and humanities,Literature Understanding,3401,test
+OSQ-03639,How many batteries will be manufactured in the United States in 2030?,finance,Economics and business,Literature Understanding,3639,test
+OSQ-03814,Are there any studies that have used Biolog's EcoPlate to identify the species of bacteria that grew in each cell after incubation by DNA analysis or other means?,biology,Natural sciences,Paper Finding,3814,test
+OSQ-04165,has 1 bit models been used in water quality analysis?,environmental science,Natural sciences,Literature Understanding,4165,test
+OSQ-05005,Is there any evidence that lower testosterone levels improve response of melanoma to checkpoint inhibitors in mice or men?,medicine,Medicine and health,Literature Understanding,5005,test
+OSQ-05055,"Has there been a decline in testosterone levels of men today compared to men of the past, regardless of age (whether young, middle ages, adolescents, or in senior years)?",medicine,Medicine and health,Literature Understanding,5055,test
+OSQ-05854,How to interpret the interaction contrast in two-way ANOVA?,math,Other disciplines,Literature Understanding,5854,test
+OSQ-08560,Does supplementing with essential amino acids improve muscle mass?,nutrition science,Medicine and health,Literature Understanding,8560,test
+OSQ-09900,What it takes to be a great head chef?,arts,Education and humanities,Literature Understanding,9900,test
+OSQ-10900,Are there papers that does experiments over the BoolQ dataset and report the two sided error of language model responses?,computer science,Computer science and engineering,Paper Finding,10900,test
+OSQ-11216,Are there studies or reports showing concerns about exposure of young children especially toddlers to smartphones and Artifical Intelligence driven devices?,psychology,Psychology and social sciences,Literature Understanding,11216,test
+OSQ-11405,Has anyone achieved high-precision timing synchronization or distance measurement  within the limitations of transmission bandwidth?,engineering,Computer science and engineering,Literature Understanding,11405,test
+OSQ-12056,What kinds of proteins are present in a rat's brain?,neuroscience,Natural sciences,Literature Understanding,12056,test
+OSQ-12941,Are there any papers on the use of 6-axis sensors to measure the conditions during human mastication?,medicine,Medicine and health,Paper Finding,12941,test
+OSQ-13243,How to develop an admm method step by step ?,math,Other disciplines,Literature Understanding,13243,test
+OSQ-13508,How important is the need for autonomy for gig workers in contrast with classical workers?,finance,Economics and business,Literature Understanding,13508,test
+OSQ-13722,how to identify the best place for groundwater recharge in California?,earth sciences,Natural sciences,Literature Understanding,13722,test
+OSQ-14178,do elderly have a higher risk of falling at night?,medicine,Medicine and health,Literature Understanding,14178,test
+OSQ-14231,what work has been done on AGM Belif Change for arbitrary logics?,math,Other disciplines,Literature Understanding,14231,test
+OSQ-14575,"Do proton donors induce oxidative stress, for example through the Fenton reaction?",chemistry,Natural sciences,Literature Understanding,14575,test
+OSQ-15231,"Why people focus on math and code scenario to improve LLM's reasoning ability. In real world, can math and code data really helps improve LLM's problem solving and agentic ability?",computer science,Computer science and engineering,Literature Understanding,15231,test
+OSQ-15401,"How can we establish comprehensive data governance policies for all stages of the data lifecycle, including frameworks like DAMA-DMBOK?",information science,Computer science and engineering,Literature Understanding,15401,test
+OSQ-15747,What relevant research has been done in child welfare research on adverse childhood experience ACEs?,social sciences,Psychology and social sciences,Literature Understanding,15747,test
+OSQ-15883,How to achieve a larger aspect ratio during the etching of through-silicon vias while avoiding damage to the substrate?,engineering,Computer science and engineering,Literature Understanding,15883,test
+OSQ-16130,has anyone looked at eeg characteristics of ect response?,medicine,Medicine and health,Paper Finding,16130,test
+OSQ-16171,What is overlapping and nonoverlapping in the distribution of ratio spacing?,math,Other disciplines,Literature Understanding,16171,test
+OSQ-16741,Has there been previous research on the shift in politicians' conception of honesty towards belief-speaking decoupled from evidence and its impact on the dissemination of misinformation?,social sciences,Psychology and social sciences,Paper Finding,16741,test
+OSQ-17542,"Which research studies investigated the use of Readers Theatre in teaching English to improve motivation, confidence , reading and speaking?",education,Education and humanities,Paper Finding,17542,test
+OSQ-17971,What will be the future of blockchain technology?,computer science,Computer science and engineering,Literature Understanding,17971,test
+OSQ-18289,What papers use try to use an ensemble of diverse reward models for better post-training or alignment?,computer science,Computer science and engineering,Paper Finding,18289,test
+OSQ-19473,how do you ensure good learning transfer in a professional setting?,education,Education and humanities,Literature Understanding,19473,test
+OSQ-19516,How can you eliminate uncertainty when learning something new?,education,Education and humanities,Literature Understanding,19516,test
+OSQ-19779,What is the relationship between the GDPR (2016) in the European Union and specific national laws or guidelines on informed consent in healthcare?,social sciences,Psychology and social sciences,Literature Understanding,19779,test
+OSQ-19856,is fgr a typical complication of preeclampsia?,medicine,Medicine and health,Literature Understanding,19856,test
+OSQ-20212,Can you provide some references about emotion recognition in a lab setting being too cognitively demanding in comparison to real-world emotion perception?,psychology,Psychology and social sciences,Paper Finding,20212,test
+OSQ-20323,Can conventional sugar ensure that a bouquet of flowers stays fresh longer in a vase?,agriculture,Natural sciences,Literature Understanding,20323,test
+OSQ-20348,how can tourism policy process be described easily?,social sciences,Psychology and social sciences,Literature Understanding,20348,test
+OSQ-20858,Can you recommend papers on the impact of CEOs' social media activity on firm performance or value?,business,Economics and business,Paper Finding,20858,test
+OSQ-22740,Is there any single-cell RNA-Seq analysis of human cerebrovascular disease that compares normal and age-related diseases such as dementia?,neuroscience,Natural sciences,Paper Finding,22740,test
+OSQ-23684,Has anyone applied Self Organizing Maps to organizational change management?,business,Economics and business,Paper Finding,23684,test
+OSQ-23818,What are the consequences of treating gig workers as independent contractors vs employees?,social sciences,Psychology and social sciences,Literature Understanding,23818,test
+OSQ-23849,Do Black women experience racism at work?,social sciences,Psychology and social sciences,Literature Understanding,23849,test
+OSQ-25738,does createing a broad and diverse applicant pool create the best chances for getting the right hire for the role?,business,Economics and business,Literature Understanding,25738,test
+OSQ-26394,how can self-determination theory be applied to explain the effect of image goal on eating disorder pathologies?,psychology,Psychology and social sciences,Literature Understanding,26394,test
+OSQ-26512,How to prepare yttrium oxide sol with yttrium nitrate as raw material?,chemistry,Natural sciences,Literature Understanding,26512,test
+OSQ-29268,Could you provide studies on methods or psychological factors that help mitigate the influence of vested interests when persuaders with such interests attempt to persuade?,psychology,Psychology and social sciences,Paper Finding,29268,test
+OSQ-29279,"What measures should be taken to improve the functioning of corporate laboratories, and what are some of the things you are researching that focus on researcher engagement?",business,Economics and business,Literature Understanding,29279,test
+OSQ-29903,what challenges do urban cities face in general due to crowdedness caused by tourism?,urban studies,Psychology and social sciences,Literature Understanding,29903,test
+OSQ-30170,What does the phase diagram of NiO-Fe2O3 look like?,engineering,Computer science and engineering,Literature Understanding,30170,test
+OSQ-30212,What is effect of climate change disclosure on firm value?,finance,Economics and business,Literature Understanding,30212,test
+OSQ-30309,Is instant coffee as healthy as Bean based coffee?,nutrition science,Medicine and health,Literature Understanding,30309,test
+OSQ-30319,Could you list papers that use the non-informative censoring assumption in interval-censored data regression?,math,Other disciplines,Paper Finding,30319,test
+OSQ-31349,Can fast ion conductors be generated in situ on the surface while doping elements into NMC811?,engineering,Computer science and engineering,Literature Understanding,31349,test
+OSQ-31982,"was the failure of the addis ababa agreement of 1983 in sudan a result of the central government, the regional government, or the treaty?",social sciences,Psychology and social sciences,Literature Understanding,31982,test
+OSQ-32095,What software tools are used in agile project management?,computer science,Computer science and engineering,Literature Understanding,32095,test
+OSQ-32582,Do researchers use historical population as an instrumental variable to describe the number of public buses in provinces in the two-stage least squares regression framework?,finance,Economics and business,Literature Understanding,32582,test
+OSQ-32984,"What is the historical distribution pattern of blue crab in the Mediterranean, and what factors contributed to its spread?",biology,Natural sciences,Literature Understanding,32984,test
+OSQ-33817,Why has adoption of AI tools in healthcare been slow?,medicine,Medicine and health,Literature Understanding,33817,test
+OSQ-34032,Can you please find survey papers on the topic of robotic navigation?,robotics,Computer science and engineering,Paper Finding,34032,test
+OSQ-34566,"How should educational initiatives address GDPR principles, patient rights, wearable risks and benefits, and privacy management to combat scams targeting elderly individuals' health data, considering varying digital literacy levels?",medicine,Medicine and health,Literature Understanding,34566,test
+OSQ-35790,what is the difference between full-f and delta-f gyrokinetic simulations?,physics,Natural sciences,Literature Understanding,35790,test
+OSQ-36534,What is the 3 cue system for teaching reading and is it effective?,education,Education and humanities,Literature Understanding,36534,test
+OSQ-37057,"When it comes to commercializing satellite remote sensing, what are the key core technologies that determine competitiveness?",earth sciences,Natural sciences,Literature Understanding,37057,test
+OSQ-37574,What role does air pressure play in the performance of solar panels?,engineering,Computer science and engineering,Literature Understanding,37574,test
+OSQ-37612,how can I analyze cyber threat intelligence?,computer science,Computer science and engineering,Literature Understanding,37612,test
+OSQ-41270,What are the earliest applications of quiver varieties in the mathematics and physics literature?,math,Other disciplines,Literature Understanding,41270,test
+OSQ-41613,what are patient values and preferences regarding mammography in patients aged 40-44?,medicine,Medicine and health,Literature Understanding,41613,test
+OSQ-42397,why is my correlation coeffcient is higher when i only investigate the early days of plant growth related to canopy area as when I investigate a longer period?,math,Other disciplines,Literature Understanding,42397,test
+OSQ-42931,has anyone used Kolmogorov Arnold Networks to approximate the Koopman Operator?,math,Other disciplines,Paper Finding,42931,test
+OSQ-43141,Are there any consensus paper (particularly Delphi consensus) focusing on milk and Gastrointestinal Health or other health implications of dairy consumption in infants or pregnant individuals?,medicine,Medicine and health,Paper Finding,43141,test
+OSQ-43351,does Olaparib work better to treat triple negative breast cancer in patients with CD79B overexpression and LYN overexpression compared to other patients?,medicine,Medicine and health,Literature Understanding,43351,test
+OSQ-43934,"what major factors influence the adoption of two-factor authentication technologies among young adults and its continued use given that convenience and enhanced security, are Attacks on user accounts have becoming more common and sophisticated, while mainstream adoption of artificial intelligence has made it easier for attackers to target users at a lower cost?",computer science,Computer science and engineering,Literature Understanding,43934,test
+OSQ-44847,how do I predict hydration layers on calcite?,engineering,Computer science and engineering,Literature Understanding,44847,test
+OSQ-45843,what are the best practices of formative assessment in higher education?,education,Education and humanities,Literature Understanding,45843,test
+OSQ-46332,what are the benefits of hiit training?,sports science,Medicine and health,Literature Understanding,46332,test
+OSQ-46676,Is it easier to accept AI's advice or human's advice?,psychology,Psychology and social sciences,Literature Understanding,46676,test
+OSQ-46948,what are the gaps in knowledge of polio transmission in Pakistan?,medicine,Medicine and health,Literature Understanding,46948,test
+OSQ-47022,Does the availability of buses lead populations to switch transportation modes and ride buses?,transportation studies,Computer science and engineering,Literature Understanding,47022,test
+OSQ-47435,How do runners affect by observing virtual runners?,psychology,Psychology and social sciences,Literature Understanding,47435,test
+OSQ-48434,How does air pressure impact wind energy generation and turbine operation at different altitudes?,engineering,Computer science and engineering,Literature Understanding,48434,test
+OSQ-48918,what paper addresses the reason the student does not reveal their use of Generative AI in their assignment because they are afraid of teacher giving them low grade because they used AI?,education,Education and humanities,Paper Finding,48918,test
+OSQ-49794,What amount of data is called a small sample in time series forecasting?,math,Other disciplines,Literature Understanding,49794,test
+OSQ-52202,Is collagen effective for tendon injury recovery?,medicine,Medicine and health,Literature Understanding,52202,test
+OSQ-52544,"How can educators ensure the development of high-quality, fair, and reliable multiple-choice questions (MCQs) to accurately measure student competency?",education,Education and humanities,Literature Understanding,52544,test
+OSQ-52683,"How many sporadic Costas Arrays are there of size n=26, n=27, n=28, and n=29?",math,Other disciplines,Literature Understanding,52683,test
+OSQ-53162,"How do community-led adaptive reuse initiatives contribute to the sustainable future of heritage sites in the Netherlands, balancing preservation with contemporary community needs across economic, social, and environmental dimensions?",environmental science,Natural sciences,Literature Understanding,53162,test
+OSQ-54365,Are there any highly cited papers that propose a method for determining one's dominant eye?,medicine,Medicine and health,Paper Finding,54365,test
+OSQ-54744,What does the technology-centered perspective on algorithmic management stipulate?,business,Economics and business,Literature Understanding,54744,test
+OSQ-55518,what challenges are research libraries facing today?,information science,Computer science and engineering,Literature Understanding,55518,test

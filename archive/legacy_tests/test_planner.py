@@ -1,9 +1,9 @@
-"""Offline unit tests for the refactored Planner (no API calls)."""
+"""Offline compatibility tests for the legacy subquestion Planner."""
 import types
 from unittest.mock import Mock
 
 import pytest
-from agent import planner
+from archive import legacy_planner as planner
 
 RQ = "How do research agents support literature exploration?"
 SQS = [planner.Subquestion(id=f"subq{i}", question=f"Question {i}?") for i in range(1, 4)]

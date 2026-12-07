@@ -87,13 +87,50 @@ def test_filters_and_limits(monkeypatch):
     assert 'to_publication_date:2025-12-31' in captured['params']['filter']
 
 
+def test_english_filter_composes_with_filters_and_excludes_unknown_languages(monkeypatch):
+    reply = response()
+    reply.json.return_value["results"] = [
+        {"id": "W1", "title": "English work", "language": "en"},
+        {"id": "W2", "title": "French work", "language": "fr"},
+        {"id": "W3", "title": "Unknown language"},
+    ]
+    get = Mock(return_value=reply)
+    monkeypatch.setattr(retrieval.requests, "get", get)
+    papers = retrieval.retrieve_publications("query", language="en", year_from=2020)
+    assert get.call_args.kwargs["params"]["filter"] == "language:en,from_publication_date:2020-01-01"
+    assert [paper["publication_id"] for paper in papers] == ["W1"]
+    assert papers[0]["abstract"] is None
+
+
+@pytest.mark.parametrize("work_types", [None, ("article", "letter")])
+def test_work_type_exclusions_apply_even_with_an_explicit_allowlist(monkeypatch, work_types):
+    excluded = ("editorial", "letter", "erratum", "other", "paratext", "retraction")
+    reply = response()
+    reply.json.return_value["results"] = [
+        {"id": f"W{index}", "title": "Excluded work", "language": "en", "type": work_type}
+        for index, work_type in enumerate(excluded, 1)
+    ] + [
+        {"id": "W7", "title": "Research article", "language": "en", "type": "article"},
+        {"id": "W8", "title": "Unknown type", "language": "en"},
+    ]
+    get = Mock(return_value=reply)
+    monkeypatch.setattr(retrieval.requests, "get", get)
+    papers = retrieval.retrieve_publications(
+        "query", language="en", work_types=work_types, excluded_work_types=excluded,
+    )
+    assert get.call_args.kwargs["params"]["filter"].split(",") == [
+        "language:en", *(f"type:!{work_type}" for work_type in excluded),
+    ]
+    assert [paper["publication_id"] for paper in papers] == ["W7", "W8"]
+
+
 def test_invalid_year_range():
     with pytest.raises(ValueError):
         retrieval.retrieve_publications('query', year_from=2025, year_to=2020)
 
 
 @pytest.mark.parametrize('retain', [False, True])
-def test_missing_abstract_retention_is_opt_in(monkeypatch, retain):
+def test_missing_abstract_retention_defaults_to_true(monkeypatch, retain):
     reply = response()
     reply.json.return_value['results'].append({
         'id': 'https://openalex.org/W2', 'title': 'Missing abstract',
@@ -101,14 +138,46 @@ def test_missing_abstract_retention_is_opt_in(monkeypatch, retain):
     })
     get = Mock(return_value=reply)
     monkeypatch.setattr(retrieval.requests, 'get', get)
-    options = {'retain_missing_abstracts': True} if retain else {}
+    options = {} if retain else {'retain_missing_abstracts': False}
     papers = retrieval.retrieve_publications('query', **options)
     assert [p['publication_id'] for p in papers] == (
         ['https://openalex.org/W1', 'https://openalex.org/W2'] if retain
         else ['https://openalex.org/W1'])
     if retain:
-        assert papers[1]['abstract'] == ''
-    assert 'has_abstract:true' in get.call_args.kwargs['params']['filter']
+        assert papers[1]['abstract'] is None
+        assert 'filter' not in get.call_args.kwargs['params']
+    else:
+        assert get.call_args.kwargs['params']['filter'] == 'has_abstract:true'
+
+
+@pytest.mark.parametrize('work_types,expected', [
+    (None, [('W1', 'article'), ('W2', 'book'), ('W3', None)]),
+    (('Article',), [('W1', 'article'), ('W3', None)]),
+])
+def test_optional_work_types_keep_unknown_types(monkeypatch, work_types, expected):
+    reply = response()
+    reply.json.return_value['results'] = [
+        {'id': 'W1', 'title': 'First', 'type': 'article'},
+        {'id': 'W2', 'abstract_inverted_index': {'Summary': [0]}, 'type': 'book'},
+        {'id': 'W3', 'title': '   '},
+    ]
+    get = Mock(return_value=reply)
+    monkeypatch.setattr(retrieval.requests, 'get', get)
+    papers = retrieval.retrieve_publications('query', work_types=work_types)
+    assert [(paper['publication_id'], paper['work_type']) for paper in papers] == expected
+    assert papers[-1]['title'] is None and papers[-1]['abstract'] is None
+    assert 'filter' not in get.call_args.kwargs['params']
+    if work_types is None:
+        assert papers[1]['title'] is None and papers[1]['abstract'] == 'Summary'
+
+
+def test_fixed_search_baseline_keeps_its_provider_filters(monkeypatch):
+    get = Mock(return_value=response())
+    monkeypatch.setattr(retrieval.requests, 'get', get)
+    retrieval.retrieve_baseline_publications('query')
+    assert get.call_args.kwargs['params']['filter'].split(',') == [
+        'has_abstract:true', 'type:' + '|'.join(retrieval.ALLOWED_WORK_TYPES),
+    ]
 
 
 @pytest.mark.parametrize('payload', [None, [], 'unexpected', {}, {'error': 'private'},
@@ -147,7 +216,7 @@ def test_valid_empty_results(monkeypatch):
 
 @pytest.mark.parametrize('field,value', [
     ('id', None), ('id', ''), ('id', 'https://example.org/W1'), ('id', 'W0'),
-    ('title', None), ('title', []), ('title', '   '),
+    ('title', []),
     ('doi', {}), ('type', []), ('publication_year', '2024'),
     ('publication_year', True), ('cited_by_count', -1), ('cited_by_count', 2.5),
     ('authorships', {}), ('authorships', [None]), ('authorships', [{'author': 'bad'}]),
@@ -195,10 +264,14 @@ def test_optional_null_metadata_and_extra_fields_are_supported(monkeypatch):
     paper = retrieval.retrieve_publications('query')[0]
     assert paper['publication_id'] == 'https://openalex.org/W1'
     assert paper['abstract'] == 'hello world'
-    assert paper['cited_by_count'] == 0
-    assert paper['doi'] == ''
+    assert paper['cited_by_count'] is None
+    assert paper['doi'] is None
+    assert paper['work_type'] is None
+    assert paper['publication_year'] is None
     record['authorships'] = None
     assert retrieval.retrieve_publications('query')[0]['authors'] == ''
+    record['cited_by_count'] = 0
+    assert retrieval.retrieve_publications('query')[0]['cited_by_count'] == 0
 
 
 def test_provider_cannot_exceed_requested_limit(monkeypatch):
@@ -207,3 +280,11 @@ def test_provider_cannot_exceed_requested_limit(monkeypatch):
     monkeypatch.setattr(retrieval.requests, 'get', Mock(return_value=reply))
     with pytest.raises(retrieval.OpenAlexResponseError, match='more results than requested'):
         retrieval.retrieve_publications('query', max_results=1)
+
+
+def test_controller_mode_retains_unidentified_records_for_diagnostics(monkeypatch):
+    reply = response()
+    reply.json.return_value["results"].append({"title": "A work without an identifier"})
+    monkeypatch.setattr(retrieval.requests, "get", Mock(return_value=reply))
+    papers = retrieval.retrieve_publications("query", include_unidentified=True)
+    assert [paper["publication_id"] for paper in papers] == ["https://openalex.org/W1", None]

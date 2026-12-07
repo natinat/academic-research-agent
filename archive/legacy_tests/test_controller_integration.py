@@ -1,6 +1,6 @@
 """Offline integration tests for the new Controller. No network calls.
 
-Run from project root: python -m pytest -q tests/test_controller_integration.py
+Run from project root: python -m pytest -q archive/legacy_tests/test_controller_integration.py
 """
 from copy import deepcopy
 from types import SimpleNamespace
@@ -18,9 +18,9 @@ except ImportError:
 
 import pytest
 
-from agent import controller as module
+from archive import legacy_controller as module
 from agent.planner import ResearchPlan, SearchQuery, Subquestion
-from agent.shared_state import ResearchState
+from archive.legacy_shared_state import ResearchState
 
 RQ = 'How can agents support academic literature exploration?'
 SQS = [Subquestion(id=f'subq{i}', question=f'Aspect {i}?') for i in range(1, 4)]
@@ -71,7 +71,11 @@ def harness(monkeypatch, tmp_path):
         return SimpleNamespace(model_dump=lambda: {'claims': [], 'evidence_gaps': [], 'limitations': [],
             'contradictions': [], 'recommendations': [], 'assessment': {'text': 'Evidence considered', 'citation_ids': ['W1']}, 'evidence_sufficient': False})
 
-    monkeypatch.setattr(module, 'plan_research', plan)
+    def initial_plan(controller, question):
+        return plan(module.LegacyPlannerRequest(original_rq=question, mode='initial'), tracker=controller.tracker)
+
+    monkeypatch.setattr(module.ResearchController, '_initial_plan', initial_plan)
+    monkeypatch.setattr(module, 'plan_legacy_research', plan)
     monkeypatch.setattr(module, 'search_openalex', retrieval)
     monkeypatch.setattr(module, 'evaluate_screening_batch', screening)
     monkeypatch.setattr(module, 'evaluate_assessment', assessment)
@@ -99,11 +103,28 @@ def test_coverage_met_stops_without_requery(harness):
     assert result['assessment_results']['evidence_sufficient'] is False
 
 
+def test_saved_legacy_plan_prevents_initial_replanning(harness, monkeypatch):
+    state = ResearchState(research_question=RQ, plan=INITIAL.model_dump()).model_dump()
+    controller = module.ResearchController(max_iterations=1, max_api_calls=50)
+    controller.queue_plan_queries(state)
+    for i in range(1, 4):
+        harness.results[f'initial {i}'] = [paper(f'subq{i}_a'), paper(f'subq{i}_b')]
+    initial_plan = Mock(side_effect=AssertionError('Saved plan should be reused'))
+    monkeypatch.setattr(controller, '_initial_plan', initial_plan)
+
+    result = controller.run(RQ, state)
+
+    initial_plan.assert_not_called()
+    assert result['plan'] == INITIAL.model_dump()
+    assert [entry['subquestion_id'] for entry in result['search_history']] == ['subq1', 'subq2', 'subq3']
+    assert result['execution']['status'] == 'coverage_met'
+
+
 def test_two_subquestion_plan_runs_with_existing_coverage_rules(harness, monkeypatch):
     narrow = INITIAL.model_copy(update={
         'subquestions': INITIAL.subquestions[:2], 'search_queries': INITIAL.search_queries[:2],
     })
-    monkeypatch.setattr(module, 'plan_research', lambda *args, **kwargs: narrow)
+    monkeypatch.setattr(module.ResearchController, '_initial_plan', lambda *_: narrow)
     for i in (1, 2):
         harness.results[f'initial {i}'] = [paper(f'subq{i}_a'), paper(f'subq{i}_b')]
     result = run()

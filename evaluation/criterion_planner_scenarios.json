@@ -1,0 +1,23 @@
+{
+  "research_question": "How do bedtime routines affect sleep duration and night waking in children aged 1 to 3 years?",
+  "fixed_analysis": {
+    "topics": [
+      {"topic_id": "T1", "label": "Sleep duration", "definition": "Length of sleep."},
+      {"topic_id": "T2", "label": "Night waking", "definition": "Awakenings during nighttime sleep."}
+    ],
+    "constraints": [
+      {"constraint_id": "C1", "type": "age", "description": "Children aged 1 to 3 years."}
+    ],
+    "required_evidence": "Findings linking bedtime routines to sleep duration or night waking."
+  },
+  "previous_queries": [
+    "How do bedtime routines affect sleep duration and night waking in children aged 1 to 3 years?",
+    "\"bedtime routines\" \"sleep duration\" night waking children 1 to 3 years"
+  ],
+  "assessed_publications": 10,
+  "requeries": {
+    "low_topic_coverage": {"T1": 5, "T2": 1, "C1": 7, "E1": 7},
+    "low_constraint_coverage": {"T1": 5, "T2": 5, "C1": 2, "E1": 7},
+    "low_evidence_coverage": {"T1": 5, "T2": 5, "C1": 7, "E1": 2}
+  }
+}

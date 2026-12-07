@@ -1,376 +1,367 @@
-"""Orchestrate preliminary academic literature exploration."""
+"""Orchestrate retrieval, screening, assessment and draft reporting."""
 
-import copy
-
-from agent.api_usage import APIUsageTracker, BudgetExceededError, UsageLimits
-from agent.openalex_retrieval import retrieve_publications as search_openalex
-from agent.planner import PlannerRequest, SearchQuery, plan_research
-from agent.screening_judge import evaluate_screening_batch
-from agent.report_write import write_report
-from agent.assessment_judge import ASSESSMENT_FORMAT_VERSION, evaluate_assessment
-from agent.planner import ResearchPlan
-from datetime import datetime
-from pathlib import Path
 from time import perf_counter
 
+from agent.api_usage import APIUsageTracker, BudgetExceededError, UsageLimits
+from agent.assessment_judge import ASSESSMENT_MODEL, EvidenceAssessment, evaluate_assessment
+from agent.controller_policy import classify_relevance, criterion_coverage, requery_instructions
+from agent.openalex_retrieval import EXCLUDED_WORK_TYPES, retrieve_publications
+from agent.planner import DuplicateQueryError, PlannerRequest, QueryPlan, analyse_research_question, plan_research, _query_key
+from agent.publication_validator import canonical_publication, canonical_work_id, validate_publication
+from agent.report_write import write_report
+from agent.screening_judge import SCREENING_MODEL, CriterionScreeningResult, evaluate_criterion_screening_batch
+from agent.shared_state import (
+    CRITERION_POLICY_VERSION, DEFAULT_OPENALEX_PAGE_SIZE, AssessmentResult, CollectionSettings, IterationRecord,
+    IterationUsage, Publication, QueryAttempt, ResearchQuestionAnalysis, ResearchState,
+    RetrievalSettings, RunConfiguration, ScreeningObservation, SearchRecord, UnidentifiedPublication,
+    derive_relevance, validate_retrieval_criteria,
+)
+
+POLICY_VERSION = CRITERION_POLICY_VERSION
+SCREENING_BATCH_SIZE = 4
+_UNSET = object()
+
+
+def resolve_run_configuration(
+    usage_limits: UsageLimits, collection_settings: CollectionSettings, **retrieval_overrides,
+) -> RunConfiguration:
+    """Resolve the settings shared by CLI and programmatic adaptive runs."""
+    return RunConfiguration(
+        usage_limits=usage_limits,
+        collection_settings=collection_settings,
+        retrieval_settings=RetrievalSettings(
+            language="en", excluded_work_types=EXCLUDED_WORK_TYPES, **retrieval_overrides,
+        ),
+    )
 
 
 class ResearchController:
-    def __init__(
-        self,
-        max_iterations=2,
-        max_api_calls=20,
-        max_tokens=15000,
-        max_results_per_query=3,
-    ):
-        self.max_iterations = max_iterations
-        self.max_api_calls = max_api_calls
-        self.max_tokens = max_tokens
-        self.max_results_per_query = max_results_per_query
-        self.tracker = None
+    """Run the workflow with resolved settings or the individual constructor options."""
 
-    def _check_budget(self):
-        self.tracker.check_budget()
+    def __init__(
+        self, max_iterations=UsageLimits.max_iterations, max_api_calls=UsageLimits.max_api_calls,
+        max_tokens=UsageLimits.max_tokens,
+        openalex_page_size=DEFAULT_OPENALEX_PAGE_SIZE, *,
+        min_topic_coverage=CollectionSettings.model_fields["min_topic_coverage"].default,
+        min_constraint_coverage=CollectionSettings.model_fields["min_constraint_coverage"].default,
+        min_evidence_coverage=CollectionSettings.model_fields["min_evidence_coverage"].default,
+        min_relevance_score=CollectionSettings.model_fields["min_relevance_score"].default,
+        planner_model=None, configuration: RunConfiguration | None = None,
+    ):
+        if configuration is None:
+            configuration = resolve_run_configuration(
+                UsageLimits(max_iterations=max_iterations, max_api_calls=max_api_calls, max_tokens=max_tokens),
+                CollectionSettings(
+                    min_topic_coverage=min_topic_coverage, min_constraint_coverage=min_constraint_coverage,
+                    min_evidence_coverage=min_evidence_coverage, min_relevance_score=min_relevance_score,
+                ),
+                openalex_page_size=openalex_page_size,
+            )
+        self.limits = configuration.usage_limits
+        self.settings = configuration.collection_settings
+        self.retrieval_settings = configuration.retrieval_settings
+        if planner_model is not None and not planner_model.strip():
+            raise ValueError("planner_model must not be blank")
+        self.planner_model = planner_model
+
+    @property
+    def openalex_page_size(self) -> int:
+        return self.retrieval_settings.openalex_page_size
+
+    def run(
+        self, research_question: str, state: ResearchState | None = None, *,
+        min_citations=_UNSET, year_from=_UNSET, year_to=_UNSET, work_types=_UNSET,
+    ) -> ResearchState:
+        """Return validated workflow state and its preliminary report, including partial runs."""
+        retrieval_settings = self.retrieval_settings
+        overrides = {
+            key: value for key, value in {
+                "min_citations": min_citations, "year_from": year_from, "year_to": year_to, "work_types": work_types,
+            }.items() if value is not _UNSET and value != getattr(retrieval_settings, key)
+        }
+        if overrides:
+            retrieval_settings = RetrievalSettings.model_validate({**retrieval_settings.model_dump(), **overrides})
+        if state is None:
+            state = ResearchState(
+                research_question=research_question, usage_limits=self.limits,
+                retrieval_settings=retrieval_settings, collection_settings=self.settings,
+            )
+        if (state.research_question != research_question or state.execution.status != "not_started"
+                or state.iteration_history):
+            raise ValueError("The controller requires fresh state matching the original research question")
+        state.retrieval_settings = retrieval_settings
+        state.collection_settings = self.settings
+        state.usage_limits = self.limits
+        state.policy_version = POLICY_VERSION
+        execution = state.execution
+        execution.status = "running"
+        counters = {"api_calls": execution.api_calls, "tokens_used": execution.tokens_used}
+        retrieval_before = counters.copy()
+        tracker = APIUsageTracker(counters, self.limits)
+        started = perf_counter()
+        stage = "research_question_analysis"
+        previous_queries = []
+        instructions = []
+
+        try:
+            analysis_before = counters.copy()
+            analysis_started = perf_counter()
+            try:
+                analysis = self._llm_call(tracker, analyse_research_question, research_question)
+                validate_retrieval_criteria(analysis.topics, analysis.constraints, analysis.required_evidence)
+            finally:
+                execution.planner_analysis_usage = IterationUsage(
+                    api_calls=counters["api_calls"] - analysis_before["api_calls"],
+                    tokens_used=counters["tokens_used"] - analysis_before["tokens_used"],
+                    elapsed_seconds=perf_counter() - analysis_started,
+                )
+            state.research_topics, state.research_constraints = analysis.topics, analysis.constraints
+            state.required_evidence = analysis.required_evidence
+
+            for number in range(1, self.limits.max_iterations + 1):
+                tracker.check_budget()
+                strategy = "Q0" if number == 1 else "Q2"
+                row = IterationRecord(
+                    iteration=number, search_strategy=strategy,
+                    selection_reason=("Original question verbatim." if number == 1
+                                      else " ".join(instructions)),
+                    coverage_before=criterion_coverage(state),
+                )
+                state.iteration_history.append(row)
+                execution.iteration, execution.search_strategy = number, strategy
+                before = counters.copy()
+                iteration_started = perf_counter()
+                try:
+                    stage = "planning"
+                    plan = self._plan(state, row, previous_queries, tracker)
+                    if plan is None:
+                        execution.termination_reason = "no_viable_query"
+                        break
+                    stage = "retrieval"
+                    returned = self._retrieve(state, row, plan, tracker)
+                    previous_queries.append(plan.query)
+
+                    stage = "publication_validation"
+                    pending = self._validate_publications(state, row, returned)
+                    stage = "screening"
+                    self._screen(state, row, analysis, pending, tracker)
+                    row.completed = True
+                finally:
+                    row.coverage_after = criterion_coverage(state)
+                    row.pending_screening_ids = [
+                        p.publication_id for p in state.publications if p.validation and p.validation.eligible
+                        and p.screening_basis is None
+                    ]
+                    row.usage = IterationUsage(
+                        api_calls=counters["api_calls"] - before["api_calls"],
+                        tokens_used=counters["tokens_used"] - before["tokens_used"],
+                        elapsed_seconds=perf_counter() - iteration_started,
+                    )
+
+                instructions = requery_instructions(row.coverage_after)
+                if not instructions:
+                    execution.termination_reason = "collection_target_met"
+                    print("Stop. Reason: sufficient coverage")
+                    break
+                execution.termination_reason = self._execution_limit(state, tracker)
+                if execution.termination_reason is not None:
+                    break
+        except BudgetExceededError:
+            execution.termination_reason = "budget_exhausted"
+        except (Exception, KeyboardInterrupt) as error:
+            execution.termination_reason = "execution_failure"
+            execution.failure_stage = stage
+            execution.error_type = type(error).__name__
+        finally:
+            execution.status = "failed" if execution.termination_reason == "execution_failure" else "completed"
+            execution.retrieval_usage = IterationUsage(
+                api_calls=counters["api_calls"] - retrieval_before["api_calls"],
+                tokens_used=counters["tokens_used"] - retrieval_before["tokens_used"],
+                elapsed_seconds=perf_counter() - started,
+            )
+
+        if execution.status == "failed":
+            state.assessment_results = AssessmentResult(
+                status="skipped_retrieval", explanation="Evidence collection failed before assessment."
+            )
+        else:
+            state.assessment_results = self._assess(state, tracker)
+        execution.api_calls = counters["api_calls"]
+        execution.tokens_used = counters["tokens_used"]
+        execution.runtime_seconds = perf_counter() - started
+        state.draft_report = write_report(state.model_dump(mode="json"))
+        return ResearchState.model_validate(state.model_dump())
 
     @staticmethod
-    def _query_key(query):
-        return " ".join(query.casefold().split())
-
-    
-    def coverage_counts(self, state):
-        """Count distinct relevant publications retrieved for each subquestion."""
-        return {sid: item['relevant_count'] for sid, item in self.retrieval_diagnostics(state).items()}
-
-    def retrieval_diagnostics(self, state):
-        """Describe accumulated unique evidence without treating unscreened as irrelevant."""
-        diagnostics = {}
-        for sq in state['plan'].get('subquestions', []):
-            publications = {p['publication_id']: p for p in state['publications']
-                            if sq['id'] in p.get('retrieved_for_subquestion_ids', [])}
-            retrieved = len(publications)
-            screened = sum(p.get('relevance_score') is not None for p in publications.values())
-            relevant = sum((p.get('relevance_score') or 0) >= 3 for p in publications.values())
-            diagnostics[sq['id']] = {
-                'subquestion_id': sq['id'], 'retrieved_count': retrieved,
-                'relevant_count': relevant, 'screened_count': screened,
-                'relevance_rate': relevant / retrieved if retrieved and screened == retrieved else None,
-            }
-        return diagnostics
-
-    def run(self, research_question, state, min_citations=0, year_from=None, year_to=None):
-        if type(min_citations) is not int or min_citations < 0:
-            raise ValueError("min_citations must be a non-negative integer.")
-        if year_from is not None and type(year_from) is not int:
-            raise ValueError("year_from must be an integer or None.")
-        if year_to is not None and type(year_to) is not int:
-            raise ValueError("year_to must be an integer or None.")
-        if year_from is not None and year_to is not None and year_from > year_to:
-            raise ValueError("year_from cannot exceed year_to.")
-        if self.max_iterations < 1:
-            raise ValueError("max_iterations must be at least 1.")
-        self.min_citations, self.year_from, self.year_to = min_citations, year_from, year_to
-        start_time = perf_counter()
-        state["research_question"] = research_question
-        state["execution"]["status"] = "running"
-        self.tracker = APIUsageTracker(
-            state["execution"],
-            UsageLimits(max_api_calls=self.max_api_calls, max_tokens=self.max_tokens),
-        )
+    def _llm_call(tracker, operation, *args, **kwargs):
+        tracker.check_budget()
+        before = tracker.execution["api_calls"]
         try:
-            if not state["plan"]:
-                plan = plan_research(
-                    PlannerRequest(original_rq=research_question, mode="initial"),
-                    tracker=self.tracker,
-                )
-                state["plan"] = plan.model_dump()
-                state["plan_history"].append(copy.deepcopy(state["plan"]))
-                self.queue_plan_queries(state)
-            elif state["plan"].get("research_question") != research_question:
-                raise ValueError("Saved plan does not match research question")
-
-            while state["execution"]["iteration"] < self.max_iterations:
-                self._check_budget()
-                if not state["pending_search_queries"]:
-                    state["execution"]["status"] = "no_new_queries"
-                    break
-                state["execution"]["iteration"] += 1
-                self.retrieve_publications(state)
-                self.deduplicate_publications(state)
-                self.evaluate_screening(state)
-
-                diagnostics = self.retrieval_diagnostics(state)
-                counts = {sid: item['relevant_count'] for sid, item in diagnostics.items()}
-                targets = [sqid for sqid, count in counts.items() if count < 2]
-                if not targets:
-                    state["execution"]["status"] = "coverage_met"
-                    break
-                if state["execution"]["iteration"] >= self.max_iterations:
-                    state["execution"]["status"] = "operational_limit_reached"
-                    break
-
-                # The Planner does not alter subquestions or the original plan.
-                history = [
-                    SearchQuery(query=item["query"], subquestion_ids=item.get(
-                        "subquestion_ids", [item["subquestion_id"]]
-                    )) for item in state["search_history"]
-                ]
-                next_queries = plan_research(
-                    PlannerRequest(
-                        original_rq=research_question,
-                        mode="requery",
-                        targets=targets,
-                        existing_subquestions=state["plan"]["subquestions"],
-                        queries_already_run=history,
-                        target_diagnostics=[diagnostics[sid] for sid in targets],
-                    ),
-                    tracker=self.tracker,
-                )
-                self._queue_search_queries(
-                    state, [q.model_dump() for q in next_queries.search_queries],
-                    allowed_ids=targets,
-                )
-                if not state["pending_search_queries"]:
-                    state["execution"]["status"] = "no_new_queries"
-                    break
-            if state["execution"]["status"] == "running":
-                state["execution"]["status"] = "operational_limit_reached"
+            return operation(*args, tracker=tracker, **kwargs)
         except BudgetExceededError:
-            state["execution"]["status"] = "operational_limit_reached"
+            raise
         except Exception:
-            state["execution"]["status"] = "failed"
+            # The SDK may raise before exposing response usage.
+            if tracker.execution["api_calls"] == before:
+                tracker.record_openai_response(None)
+            raise
+
+    def _plan(self, state, row, previous_queries, tracker):
+        strategy = row.search_strategy
+        attempt = QueryAttempt(strategy=strategy, selection_reason=row.selection_reason, outcome="accepted")
+        row.query_attempts.append(attempt)
+        if strategy == "Q0":
+            plan = QueryPlan(query=state.research_question, justification=row.selection_reason)
+            attempt.query, attempt.justification = plan.query, plan.justification
+            return plan
+
+        print("Requery with Q2")
+        before = tracker.execution["api_calls"]
+        try:
+            request = PlannerRequest(
+                research_question=state.research_question, search_strategy=strategy,
+                research_topics=state.research_topics, research_constraints=state.research_constraints,
+                required_evidence=state.required_evidence, coverage_diagnostics=row.coverage_before,
+                previous_queries=previous_queries,
+            )
+            options = {"model": self.planner_model} if self.planner_model is not None else {}
+            plan = QueryPlan.model_validate(self._llm_call(tracker, plan_research, request, **options))
+            attempt.query, attempt.justification = plan.query, plan.justification
+            if _query_key(plan.query) not in {_query_key(query) for query in previous_queries}:
+                return plan
+            attempt.outcome = "duplicate"
+        except DuplicateQueryError as error:
+            attempt.outcome = "duplicate"
+            attempt.query, attempt.justification = error.plan.query, error.plan.justification
+        except (Exception, KeyboardInterrupt) as error:
+            attempt.outcome = "budget_interrupted" if isinstance(error, BudgetExceededError) else "failed"
+            attempt.error_type = type(error).__name__
             raise
         finally:
-            # Keep successful retrievals if a later request fails or hits budget
-            # before the normal deduplication/screening stage is reached.
-            if state.get("_new_publications"):
-                self.deduplicate_publications(state)
-            state.pop("_new_publications", None)
-            state["execution"]["runtime_seconds"] = round(perf_counter() - start_time, 2)
-            counts = self.coverage_counts(state)
-            state['retrieval_diagnostics'] = self.retrieval_diagnostics(state)
-            state["execution"]["unresolved_subquestion_ids"] = [
-                sqid for sqid, count in counts.items() if count < 2
-            ]
-            state["assessment_results"] = {
-                "coverage_counts": counts,
-                "subquestions_needing_search": state["execution"]["unresolved_subquestion_ids"],
-                "justification": "Operational coverage only; semantic evidence assessment pending.",
-            }
+            attempt.api_calls = tracker.execution["api_calls"] - before
+        return None
 
-        # One post-loop semantic assessment. If budget is exhausted, retain
-        # deterministic coverage and report the missing synthesis transparently.
-        relevant = [p for p in state["publications"] if (p.get("relevance_score") or 0) >= 3]
-        state['assessment_results'].update(
-            assessment_format_version=ASSESSMENT_FORMAT_VERSION, assessment_status='pending')
+    def _retrieve(self, state, row, plan, tracker):
+        started = perf_counter()
+        before = tracker.execution["api_calls"]
         try:
-            synthesis = evaluate_assessment(
-                plan=ResearchPlan.model_validate(state["plan"]),
-                publications=relevant,
-                publication_mappings={
-                    sq["id"]: [
-                        p["publication_id"]
-                        for p in relevant
-                        if sq["id"] in p.get("retrieved_for_subquestion_ids", [])
-                    ]
-                    for sq in state["plan"]["subquestions"]
-                },
-                coverage_counts=state["assessment_results"]["coverage_counts"],
-                execution_status=state["execution"]["status"],
-                tracker=self.tracker,
+            tracker.check_budget()
+            returned = retrieve_publications(
+                query=plan.query, max_results=state.retrieval_settings.openalex_page_size,
+                tracker=tracker, include_unidentified=True,
+                **state.retrieval_settings.model_dump(exclude={"openalex_page_size"}),
             )
-            if synthesis is not None:
-                state["assessment_results"].update(synthesis.model_dump(), assessment_status='completed')
-            else:
-                state['assessment_results'].update(
-                    assessment_status='no_evidence', evidence_sufficient=False,
-                    justification='No screened-relevant publications were available for synthesis.')
-        except BudgetExceededError:
-            state['assessment_results']['assessment_status'] = 'skipped_budget'
-            state["assessment_results"]["justification"] = (
-                "Post-loop assessment skipped: API budget exhausted; coverage counts remain available."
+        except (Exception, KeyboardInterrupt) as error:
+            row.search = SearchRecord(
+                query=plan.query, justification=plan.justification, error_type=type(error).__name__,
+                outcome="budget_interrupted" if isinstance(error, BudgetExceededError) else "failed",
+                request_attempts=tracker.execution["api_calls"] - before, elapsed_seconds=perf_counter() - started,
             )
-        except Exception as error:
-            state['assessment_results'].update(
-                assessment_status='failed', failure_type=type(error).__name__,
-                justification='Post-loop assessment failed; no completed synthesis is available.')
-            state['execution']['status'] = 'failed'
             raise
-        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        output_path = Path(__file__).resolve().parents[1] / "reports" / f"literature_report_{timestamp}.txt"
-        state["draft_report"] = write_report(state, output_path=output_path)
-        return state
+        row.search = SearchRecord(
+            query=plan.query, justification=plan.justification, outcome="completed",
+            request_attempts=tracker.execution["api_calls"] - before, elapsed_seconds=perf_counter() - started,
+        )
+        return returned
 
-    def _queue_search_queries(self, state, queries, allowed_ids=None):
-        """Queue unique searches while retaining all intended subquestion IDs."""
-        allowed = set(allowed_ids) if allowed_ids is not None else None
-        valid = {sq["id"] for sq in state["plan"]["subquestions"]}
-        history = {self._query_key(r["query"]) for r in state["search_history"]}
-        pending = {
-            self._query_key(item["query"]): item
-            for item in state["pending_search_queries"]
-        }
-        for entry in queries:
-            ids = list(dict.fromkeys(entry["subquestion_ids"]))
-            if allowed is not None:
-                ids = [sqid for sqid in ids if sqid in allowed]
-            if not ids:
-                continue
-            if set(ids) - valid:
-                raise ValueError("Query references unknown subquestions")
-            query = entry["query"].strip()
-            key = self._query_key(query)
-            if not key or key in history:
-                continue
-            if key in pending:
-                current = pending[key]
-                current_ids = current.get("subquestion_ids") or [current["subquestion_id"]]
-                current["subquestion_ids"] = list(dict.fromkeys(current_ids + ids))
+    @staticmethod
+    def _validate_publications(state, row, returned):
+        identified = []
+        for rank, metadata in enumerate(returned, 1):
+            if canonical_work_id(metadata.get("publication_id")) is None:
+                row.search.unidentified.append(UnidentifiedPublication(
+                    rank=rank, validation=validate_publication(metadata),
+                ))
             else:
-                item = {
-                    "query": query,
-                    "subquestion_ids": ids,
-                    # Retain legacy field until shared_state.py is updated.
-                    "subquestion_id": ids[0],
-                }
-                state["pending_search_queries"].append(item)
-                pending[key] = item
+                identified.append(metadata)
+                row.search.unmerged_publication_ids.append(canonical_work_id(metadata["publication_id"]))
+        row.search.publication_ids = state.merge_publications(canonical_publication(item) for item in identified)
+        row.search.unmerged_publication_ids.clear()
+        touched = set(row.search.publication_ids)
+        pending = []
+        for publication in state.publications:
+            if publication.publication_id in touched:
+                validation = validate_publication(publication)
+                publication.validation = validation
+                row.validation_changes[publication.publication_id] = validation
+                if not validation.eligible and publication.screening_basis is None:
+                    publication.screening_basis = "not_assessable"
+                    publication.screened_iteration = row.iteration
+            if publication.validation and publication.validation.eligible and publication.screening_basis is None:
+                pending.append(publication)
+        return pending
 
-    def queue_plan_queries(self, state):
-        self._queue_search_queries(state, state["plan"]["search_queries"])
-
-    def retrieve_publications(self, state):
-        """Retrieve the current query queue before research-level assessment."""
-        state["_new_publications"] = []
-
-        # Finish all currently planned queries before assessing evidence.
-        # Budget checks still apply to every retrieval call.
-        max_queries_per_iteration = len(state["pending_search_queries"])
-
-        for _ in range(max_queries_per_iteration):
-            if not state["pending_search_queries"]:
-                break
-
-            self._check_budget()
-
-            item = state["pending_search_queries"][0]
-
-            publications = search_openalex(
-                query=item["query"],
-                max_results=self.max_results_per_query,
-                min_citations=self.min_citations,
-                year_from=self.year_from,
-                year_to=self.year_to,
-                tracker=self.tracker,
+    def _screen(self, state, row, analysis, pending, tracker):
+        positions = {publication.publication_id: index for index, publication in enumerate(state.publications)}
+        for start in range(0, len(pending), SCREENING_BATCH_SIZE):
+            batch = pending[start:start + SCREENING_BATCH_SIZE]
+            result = self._llm_call(
+                tracker, evaluate_criterion_screening_batch, state.research_question, analysis,
+                [publication.model_dump() for publication in batch],
             )
+            state.execution.screening_model = SCREENING_MODEL
+            result = CriterionScreeningResult.model_validate(result)
+            by_id = {item.publication_id: item for item in result.results}
+            if len(result.results) != len(batch) or set(by_id) != {p.publication_id for p in batch}:
+                raise ValueError("Screening results do not match the requested batch")
+            topic_ids = {topic.topic_id for topic in state.research_topics}
+            constraint_ids = {constraint.constraint_id for constraint in state.research_constraints}
+            assessed = []
+            for publication in batch:
+                item = by_id[publication.publication_id]
+                if item.screening_basis == "not_assessable":
+                    raise ValueError("Eligible publications require a completed screening assessment")
+                item.validate_criterion_ids(topic_ids, constraint_ids)
+                category = classify_relevance(item)
+                score, relevant = derive_relevance(category, state.collection_settings.min_relevance_score)
+                observation = ScreeningObservation(
+                    **item.model_dump(exclude={"publication_id"}),
+                    relevance_category=category, relevance_score=score, is_relevant=relevant,
+                    topic_ids=item.confirmed_topic_ids,
+                )
+                assessed.append((Publication.model_validate({
+                    **publication.model_dump(), **observation.model_dump(), "screened_iteration": row.iteration,
+                }), observation))
+            for publication, observation in assessed:
+                state.publications[positions[publication.publication_id]] = publication
+                row.screening[publication.publication_id] = observation
 
-            state["pending_search_queries"].pop(0)
+    def _assess(self, state: ResearchState, tracker: APIUsageTracker) -> AssessmentResult:
+        relevant = state.relevant_publications()
+        if not relevant:
+            return AssessmentResult(status="no_evidence")
 
-            state["search_history"].append({
-                "query": item["query"],
-                "subquestion_id": item["subquestion_id"],
-                "subquestion_ids": item.get("subquestion_ids", [item["subquestion_id"]]),
-                "iteration": state["execution"]["iteration"],
-                "results_count": len(publications),
-            })
-
-            for publication in publications:
-                authors = publication.get("authors", [])
-
-                if isinstance(authors, str):
-                    authors = [
-                        author.strip()
-                        for author in authors.split(";")
-                        if author.strip()
-                    ]
-
-                state["_new_publications"].append({
-                    "publication_id": publication["publication_id"],
-                    "title": publication.get("title", ""),
-                    "abstract": publication.get("abstract", ""),
-                    "authors": authors,
-                    "publication_year": publication.get("publication_year"),
-                    "doi": publication.get("doi") or None,
-                    "work_type": publication.get("work_type"),
-                    "cited_by_count": publication.get("cited_by_count"),
-                    "relevance_score": None,
-                    "relevance_justification": None,
-                    "key_findings": [],
-                    "gaps_by_subquestion": {},
-                    "retrieved_for_subquestion_ids": list(dict.fromkeys(
-                        item.get("subquestion_ids") or [item["subquestion_id"]]
-                    )),
-                })
-
-    def deduplicate_publications(self, state):
-        """Merge retrieval associations across queries and prior iterations."""
-        by_id = {}
-        by_doi = {}
-
-        def doi_key(publication):
-            doi = publication.get("doi")
-            if not doi:
-                return None
-            return doi.strip().casefold().removeprefix("https://doi.org/").removeprefix("http://doi.org/").removeprefix("doi:")
-
-        def index(publication):
-            if publication.get("publication_id"):
-                by_id[publication["publication_id"]] = publication
-            if doi_key(publication):
-                by_doi[doi_key(publication)] = publication
-
-        for publication in state["publications"]:
-            index(publication)
-
-        for publication in state.get("_new_publications", []):
-            publication_id = publication.get("publication_id")
-            existing = (by_id.get(publication_id) if publication_id else None)
-            if existing is None:
-                existing = by_doi.get(doi_key(publication)) if doi_key(publication) else None
-            if existing is None:
-                state["publications"].append(publication)
-                index(publication)
-                continue
-
-            old_ids = existing.get("retrieved_for_subquestion_ids", [])
-            new_ids = list(dict.fromkeys(
-                old_ids + publication.get("retrieved_for_subquestion_ids", [])
-            ))
-            if new_ids != old_ids:
-                existing["retrieved_for_subquestion_ids"] = new_ids
-            # Preserve the canonical ID already used by publication_mappings.
-            if publication_id:
-                by_id[publication_id] = existing
-            if doi_key(publication):
-                by_doi[doi_key(publication)] = existing
-        state["_new_publications"] = []
-
-    def evaluate_screening(self, state):
-        """Screen only publications that have not yet been evaluated."""
-        batch_size = 4
-
-        pending = [
-            p for p in state["publications"]
-            if p.get("relevance_score") is None
-        ]
-
-        for start in range(0, len(pending), batch_size):
-            batch = pending[start:start + batch_size]
-
-            result = evaluate_screening_batch(
-                research_question=state["research_question"],
-                subquestions=state["plan"]["subquestions"],
-                publications=batch,
-                tracker=self.tracker,
+        before = tracker.execution.copy()
+        started = perf_counter()
+        try:
+            analysis = ResearchQuestionAnalysis(
+                topics=state.research_topics, constraints=state.research_constraints,
+                required_evidence=state.required_evidence,
             )
+            result = self._llm_call(
+                tracker, evaluate_assessment, state.research_question, analysis.model_dump(mode="json"),
+                [publication.model_dump(mode="json") for publication in relevant],
+                state.iteration_history[-1].coverage_after.model_dump(mode="json"),
+            )
+            assessment = AssessmentResult(status="completed", synthesis=EvidenceAssessment.model_validate(result))
+        except BudgetExceededError:
+            return AssessmentResult(status="skipped_budget", explanation="No API budget remained for assessment.")
+        except (Exception, KeyboardInterrupt) as error:
+            state.execution.status = "failed"
+            state.execution.failure_stage = "assessment"
+            state.execution.error_type = type(error).__name__
+            assessment = AssessmentResult(status="failed", explanation="The Assessment Judge did not return a valid result.")
+        assessment.model = ASSESSMENT_MODEL
+        assessment.usage = IterationUsage(
+            api_calls=tracker.execution["api_calls"] - before["api_calls"],
+            tokens_used=tracker.execution["tokens_used"] - before["tokens_used"],
+            elapsed_seconds=perf_counter() - started,
+        )
+        return assessment
 
-            publications_by_id = {
-                p["publication_id"]: p for p in batch
-            }
-
-            for item in result.results:
-                publication = publications_by_id[item.publication_id]
-
-                publication["relevance_score"] = item.relevance_score
-                publication["relevance_justification"] = item.relevance_justification
-                publication["key_findings"] = item.key_findings
-                publication["gaps_by_subquestion"] = item.gaps_by_subquestion
+    def _execution_limit(self, state, tracker):
+        if state.execution.iteration >= self.limits.max_iterations:
+            return "iteration_limit_reached"
+        if not tracker.remaining_api_calls() or not tracker.remaining_tokens():
+            return "budget_exhausted"
+        return None

@@ -1,7 +1,7 @@
-"""Structural and human-review evaluation of the active Planner.
+"""Structural and human-review evaluation of the historical subquestion Planner.
 
 --list/--validate are offline. --plans scores supplied raw JSON plans offline.
-Without --plans, evaluation calls the active planner once per selected case.
+Without --plans, evaluation calls the legacy subquestion planner once per selected case.
 Excel inputs use the Planner evaluation worksheet; XLSX outputs preserve the
 workbook and populate results alongside a JSON companion.
 Qualitative scores are left blank for human reviewers; no quality is inferred
@@ -18,7 +18,7 @@ from openpyxl import load_workbook
 
 from evaluation.current_schema import ensure_columns
 
-from agent.planner import MIN_SUBQUESTIONS, MAX_SUBQUESTIONS, PlannerRequest, ResearchPlan, _canonicalise_query_ids, _query_key, plan_research
+from archive.legacy_planner import MIN_SUBQUESTIONS, MAX_SUBQUESTIONS, PlannerRequest, ResearchPlan, _canonicalise_query_ids, _query_key, plan_research
 
 DEFAULT_INPUT = Path(__file__).with_name('planner_scenarios.json')
 CRITERIA = {
@@ -443,7 +443,7 @@ def main(argv=None):
         else:
             source = 'active_planner_return'
             try:
-                # The active planner validates/normalises before returning. Rejected
+                # The legacy planner validates/normalises before returning. Rejected
                 # response bodies are unavailable here; never fabricate a raw plan.
                 plan = plan_research(request)
                 outcome = evaluate_plan(request, plan.model_dump())

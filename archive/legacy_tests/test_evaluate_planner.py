@@ -5,8 +5,8 @@ from unittest.mock import Mock
 
 import pytest
 
-from agent.planner import ResearchPlan
-from evaluation import evaluate_planner as evaluator
+from archive.legacy_planner import PlannerRequest, ResearchPlan
+from archive.legacy_evaluation import evaluate_planner as evaluator
 
 
 def valid_plan(request):
@@ -22,7 +22,6 @@ def valid_plan(request):
 
 
 def test_resolved_requery_retains_diagnostics_with_actual_ids():
-    from agent.planner import PlannerRequest
     request = PlannerRequest(original_rq='Question?', mode='requery', targets=['subq12'],
         existing_subquestions=[{'id': f'subq1{i}', 'question': text} for i, text in enumerate(
             ['First aspect?', 'Second aspect?', 'Third aspect?'], 1)],

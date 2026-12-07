@@ -1,4 +1,4 @@
-"""Offline migration checks for current evaluations and preserved workbooks."""
+"""Offline checks for historical subquestion evaluators and preserved workbooks."""
 import hashlib
 import importlib
 import json
@@ -8,14 +8,13 @@ from unittest.mock import Mock
 import pytest
 from openpyxl import Workbook, load_workbook
 
-from agent.assessment_judge import EvidenceAssessment
-from agent.screening_judge import BatchScreeningResult, ScreeningItem
-from evaluation import evaluate_assessment as assessment
-from evaluation import evaluate_evidence_sufficiency as evidence
-from evaluation import evaluate_screening as synthetic
-from evaluation import evaluate_screening_sample as screening
+from archive.legacy_assessment_judge import EvidenceAssessment
+from archive.legacy_screening_judge import BatchScreeningResult, ScreeningItem
+from archive.legacy_evaluation import evaluate_legacy_assessment as assessment
+from archive.legacy_evaluation import evaluate_screening as synthetic
+from archive.legacy_evaluation import evaluate_screening_sample as screening
 
-DATA = Path(__file__).resolve().parents[1] / 'evaluation' / 'data'
+DATA = Path(__file__).resolve().parents[2] / 'evaluation' / 'data'
 
 
 def assessment_result():
@@ -55,7 +54,7 @@ def screening_workbook(path):
     wb.close()
 
 
-def test_assessment_uses_current_signature_and_preserves_old_columns(tmp_path, monkeypatch):
+def test_format_two_assessment_preserves_old_columns(tmp_path, monkeypatch):
     source, output = tmp_path / 'input.xlsx', tmp_path / 'output.xlsx'
     assessment_workbook(source)
     before = source.read_bytes()
@@ -162,23 +161,6 @@ def test_synthetic_screening_uses_retrieval_gap_contract(monkeypatch):
     synthetic.main([])
 
 
-def test_current_sufficiency_evaluator_writes_semantic_outputs(tmp_path, monkeypatch):
-    output = tmp_path / 'results.json'
-    judge = Mock(return_value=assessment_result())
-    monkeypatch.setattr(evidence, 'evaluate_assessment', judge)
-    assert evidence.main(['--validate']) == 0
-    judge.assert_not_called()
-    assert evidence.main(['--output', str(output)]) == 0
-    saved = json.loads(output.read_text())
-    assert len(saved) == len(evidence.load_cases(evidence.DEFAULT_INPUT))
-    assert all(row['assessment_format_version'] == 2 for row in saved)
-    assert all('decision' not in (row['assessment'] or {}) for row in saved)
-    assert next(row for row in saved if row['case'] == 'no_evidence')['assessment_status'] == 'no_evidence'
-    assert judge.call_count == len(saved) - 1
-    with pytest.raises(SystemExit):
-        evidence.main(['--output', str(output)])
-
-
 @pytest.mark.parametrize('name', ['evaluate_relevance', 'evaluate_sufficiency', 'evaluate_sufficiency_test2',
                                  'evaluate_sufficiency_consolidated', 'evaluate_sufficiency_revise_plan'])
 def test_legacy_evaluator_imports_do_not_call_apis(name, monkeypatch):
@@ -202,7 +184,7 @@ def test_current_assessment_requires_explicit_legacy_input(monkeypatch, capsys):
     judge.assert_not_called()
 
 
-def test_current_assessment_accepts_current_headers_and_row_status(tmp_path, monkeypatch):
+def test_format_two_assessment_accepts_shorter_headers_and_row_status(tmp_path, monkeypatch):
     source, output = tmp_path / 'current.xlsx', tmp_path / 'out.xlsx'
     assessment_workbook(source)
     wb = load_workbook(source)
@@ -352,18 +334,6 @@ def test_version_two_assessment_template_example_validates_without_calls(monkeyp
     columns = {c.value for c in wb[assessment.TAB][1]}
     assert set(assessment.OUTPUT_HEADERS) <= columns
     wb.close()
-
-
-def test_sufficiency_preflight_rejects_missing_abstract(tmp_path, monkeypatch):
-    data = json.loads(evidence.DEFAULT_INPUT.read_text())
-    del data['cases'][-1]['publications'][0]['abstract']
-    source = tmp_path / 'bad.json'
-    source.write_text(json.dumps(data))
-    judge = Mock(side_effect=AssertionError('Unexpected paid call'))
-    monkeypatch.setattr(evidence, 'evaluate_assessment', judge)
-    with pytest.raises(ValueError, match='nonempty abstract'):
-        evidence.main(['--input', str(source), '--output', str(tmp_path / 'out.json')])
-    judge.assert_not_called()
 
 
 @pytest.mark.parametrize('column,value', [('abstract', ''), ('human_relevance_1_4', 5), ('retrieved_for_SQ', 'UNKNOWN')])

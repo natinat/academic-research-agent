@@ -7,12 +7,12 @@ import subprocess
 from pathlib import Path
 
 from openai import OpenAI
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import AliasChoices, BaseModel, ConfigDict, Field, model_validator
 
 from agent.api_usage import APIUsageTracker, BudgetExceededError, UsageLimits
 from agent.baseline_report import SYNTHESIS_INSTRUCTIONS, save_outputs, synthesis_response_format
 from agent.fixed_search import prepare_queries, select_publications
-from agent.openalex_retrieval import ALLOWED_WORK_TYPES, MAX_ABSTRACT_WORDS, retrieve_publications
+from agent.openalex_retrieval import ALLOWED_WORK_TYPES, MAX_ABSTRACT_WORDS, retrieve_baseline_publications
 
 ADAPTIVE_BASE_COMMIT = "32fb556e30d59e2a6e995e23b5c464494af7658d"
 RETRIEVAL_POLICY = {"work_types": ALLOWED_WORK_TYPES, "has_abstract": True,
@@ -24,20 +24,26 @@ def implementation_version():
     """Fingerprint executable sources, including uncommitted work; never read env."""
     root = Path(__file__).resolve().parents[1]
     digest = hashlib.sha256()
-    for path in sorted((root / "agent").glob("*.py")) + [root / "requirements.txt"]:
+    sources = sorted((root / "agent").glob("*.py"))
+    sources.extend([root / "archive" / "legacy_planner.py", root / "requirements.txt"])
+    for path in sources:
         digest.update(str(path.relative_to(root)).encode() + b"\0" + path.read_bytes())
     revision = subprocess.run(["git", "rev-parse", "HEAD"], cwd=root, capture_output=True, text=True)
     return {"git_head": revision.stdout.strip() if revision.returncode == 0 else None,
-            "source_sha256": digest.hexdigest(), "scope": "agent/*.py and requirements.txt"}
+            "source_sha256": digest.hexdigest(),
+            "scope": "agent/*.py, archive/legacy_planner.py, and requirements.txt"}
 
 
 class BaselineConfig(BaseModel):
     model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
     model: str = "gpt-4o-mini"
     max_queries: int = Field(default=4, ge=1, le=20)
-    max_results_per_query: int = Field(default=20, ge=1, le=100)
+    openalex_page_size: int = Field(
+        default=20, ge=1, le=100,
+        validation_alias=AliasChoices("openalex_page_size", "max_results_per_query"),
+    )
     max_selected: int = Field(default=8, ge=1, le=8)
-    max_api_calls: int = Field(default=20, ge=2)
+    max_api_calls: int = Field(default=UsageLimits.max_api_calls, ge=2)
     max_tokens: int = Field(default=60000, ge=1)
     max_output_tokens: int = Field(default=2000, ge=16)
     min_citations: int = Field(default=0, ge=0)
@@ -152,8 +158,8 @@ def run_baseline(question, output_dir, *, queries=None, config=None):
             state["search_history"].append(record)
             attempts_before = execution["api_calls"]
             try:
-                publications = retrieve_publications(
-                    query, max_results=config.max_results_per_query,
+                publications = retrieve_baseline_publications(
+                    query, max_results=config.openalex_page_size,
                     min_citations=config.min_citations, year_from=config.year_from, year_to=config.year_to,
                     tracker=tracker, retain_missing_abstracts=True)
                 batches.append((query, publications))
@@ -197,7 +203,9 @@ def main(argv=None):
     parser.add_argument("--query", action="append", help="Repeat for an ordered, predefined query set; default: question")
     parser.add_argument("--output-dir", required=True, help="New directory for this run")
     parser.add_argument("--model", default="gpt-4o-mini")
-    for name in ("max_queries", "max_results_per_query", "max_selected", "max_api_calls", "max_tokens", "max_output_tokens", "min_citations", "year_from", "year_to"):
+    parser.add_argument("--openalex-page-size", "--max-results-per-query", type=int,
+                        default=BaselineConfig.model_fields["openalex_page_size"].default)
+    for name in ("max_queries", "max_selected", "max_api_calls", "max_tokens", "max_output_tokens", "min_citations", "year_from", "year_to"):
         parser.add_argument("--" + name.replace("_", "-"), type=int, default=BaselineConfig.model_fields[name].default)
     for name in ("input_usd_per_million", "output_usd_per_million", "retrieval_usd_per_call"):
         parser.add_argument("--" + name.replace("_", "-"), type=float)

@@ -1,6 +1,6 @@
 """Offline tests for agent.main; all external services are mocked.
 
-Run: python -m pytest -q tests/test_main.py
+Run: python -m pytest -q archive/legacy_tests/test_main.py
 """
 from types import SimpleNamespace
 import json
@@ -17,8 +17,8 @@ except ImportError:
 
 import pytest
 
-from agent import main as entry
-from agent.shared_state import ResearchState
+from archive import legacy_main as entry
+from archive.legacy_shared_state import ResearchState
 
 
 @pytest.fixture
@@ -61,19 +61,23 @@ def invoke(harness, *args):
 
 def test_parser_defaults():
     args = entry.build_parser().parse_args([])
-    assert (args.max_iterations, args.max_api_calls, args.max_tokens, args.max_results_per_query) == (1, 20, 15000, 3)
+    assert (args.max_iterations, args.max_api_calls, args.max_tokens, args.openalex_page_size) == (1, 20, 15000, 3)
+
+
+def test_parser_accepts_older_openalex_page_size_flag():
+    assert entry.build_parser().parse_args(["--max-results-per-query", "7"]).openalex_page_size == 7
 
 
 def test_custom_limits_passed_to_controller(harness):
     assert invoke(harness, "--max-iterations", "3", "--max-api-calls", "12",
-                  "--max-tokens", "8000", "--max-results-per-query", "2") == 0
+                  "--max-tokens", "8000", "--openalex-page-size", "2") == 0
     assert harness["controller_init"] == [{
         "max_iterations": 3, "max_api_calls": 12,
-        "max_tokens": 8000, "max_results_per_query": 2,
+        "max_tokens": 8000, "openalex_page_size": 2,
     }]
 
 
-@pytest.mark.parametrize("flag", ["--max-iterations", "--max-api-calls", "--max-tokens", "--max-results-per-query"])
+@pytest.mark.parametrize("flag", ["--max-iterations", "--max-api-calls", "--max-tokens", "--openalex-page-size"])
 def test_nonpositive_limits_rejected_before_any_calls(harness, flag):
     with pytest.raises(ValueError, match="must be at least 1"):
         invoke(harness, flag, "0")
@@ -183,8 +187,15 @@ def test_structured_input_preserves_question_and_filters(harness):
                   "--year-from", "2020", "--year-to", "2025") == 0
     assert harness["parser"] == []
     call = harness["controller_run"][0]
-    assert call["research_question"] == "Investigate agents since 2020"
+    assert call["research_question"] == "  Investigate agents since 2020  "
     assert (call["min_citations"], call["year_from"], call["year_to"]) == (7, 2020, 2025)
+
+
+def test_structured_input_preserves_verbatim_question(harness):
+    question = "  How do remote teams collaborate?\n"
+    assert entry.main(["--question", question, "--structured-input", "--reports-dir", str(harness["dir"])]) == 0
+    call = harness["controller_run"][0]
+    assert call["research_question"] == call["state"]["research_question"] == question
 
 
 def test_structured_input_defaults(harness):

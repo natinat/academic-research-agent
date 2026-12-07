@@ -1,5 +1,36 @@
 # Planner evaluation rubric
 
+## Research question analysis
+
+Review the original question alongside the Planner's fixed topics, explicit
+constraints, and required evidence. Score whether the topics cover the question
+without overlap or invented scope, whether each constraint preserves the
+question's specificity, and whether the evidence description identifies the
+relationship, finding, or outcome needed. Record a rationale for each score.
+
+## Criterion-based Q2 planner
+
+Review accepted Q2 queries from an evaluator report or saved production run. For each query, use the
+original question, fixed topics and constraints, required evidence, the
+coverage diagnostics, earlier searches, and
+the recorded query and justification. Use the 1–5 scale below, with a rationale
+for each rating. Leave unavailable ratings blank.
+
+| Criterion | What to inspect |
+| --- | --- |
+| Terminology preservation | The query retains the original terms for essential concepts and uses meaningful phrase boundaries. |
+| Constraint preservation | Every explicit constraint remains represented with the original specificity. |
+| Research question alignment | The search retains the question's intent, essential concepts and requested scope. |
+| Responsiveness to coverage | The phrase choice addresses the flagged topic, individual constraint or evidence gap. The justification should explain the choices in light of earlier searches. |
+
+Review examples with low topic, constraint, and evidence coverage. Rate
+the query and justification together. Record the Planner model and the run and
+iteration identifiers alongside the ratings so another reviewer can inspect
+the same inputs. Semantic review is separate from syntax checks and retrieval
+effectiveness.
+
+## Historical subquestion planner
+
 Structural validity and planning quality are reported separately. Neither is retrieval effectiveness or factual accuracy. These scenarios are a small fixed inspection set, not a representative sample or a collection of gold-standard plans.
 
 Review each saved `request`, returned `plan`, and scenario `review_focus`. Fill the appropriate `human_review.criteria` scores and rationales, plus reviewer and date, in a separate copy of the results file. Do not award quality scores to failed or unavailable plans. Unreviewed scores must remain `null`, not zero.

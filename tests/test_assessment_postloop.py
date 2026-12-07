@@ -1,102 +1,215 @@
-"""Offline tests: run with python -m pytest -q tests/test_assessment_postloop.py"""
+"""Offline tests for criterion-based post-loop assessment."""
+
+import json
+from copy import deepcopy
 from types import SimpleNamespace
 from unittest.mock import Mock
+
 import pytest
-from agent.assessment_judge import EvidenceAssessment, evaluate_assessment
-from agent.planner import ResearchPlan, Subquestion, SearchQuery
+from pydantic import ValidationError
 
-RQ = "How can research agents support academic literature exploration?"
-PLAN = ResearchPlan(
-    research_question=RQ,
-    subquestions=[Subquestion(id="subq1", question="How does retrieval work?")],
-    search_queries=[SearchQuery(query="academic retrieval agents", subquestion_ids=["subq1"])],
-    reasoning="Test plan",
-)
-PAPERS = [{"publication_id": "W1", "title": "Paper 1", "relevance_score": 4,
-           "abstract": "Finding from the supplied abstract.", "key_findings": ["Finding"], "gaps_by_subquestion": {"subq1": []}}]
+from agent import assessment_judge as judge
+from agent.api_usage import APIUsageTracker, BudgetExceededError, UsageLimits
+from agent.report_write import write_report
 
 
-def assessment_result(sufficient):
-    claim = {"text": "W1 supports retrieval.", "citation_ids": ["W1"]}
-    return EvidenceAssessment(claims=[claim], evidence_gaps=[], limitations=[],
-        contradictions=[], recommendations=[], assessment=claim, evidence_sufficient=sufficient)
+QUESTION = "How can research agents support academic literature exploration?"
 
 
-def test_postloop_assessment_checks_abstracts_and_synthesises_once(monkeypatch):
-    from agent import assessment_judge as module
-    expected = assessment_result(False)
-    parse = Mock(return_value=SimpleNamespace(output_parsed=expected))
-    monkeypatch.setattr(module.client.responses, "parse", parse)
-    actual = evaluate_assessment(PLAN, PAPERS, {"subq1": ["W1"]}, {"subq1": 1}, "operational_limit_reached")
-    assert actual == expected
-    assert parse.call_count == 1
-    import json
-    context = json.loads(parse.call_args.kwargs['input'][1]['content'])
-    assert context['publications'][0]['abstract'] == PAPERS[0]['abstract']
-    assert context['publications'][0]['key_findings'] == ['Finding']
-    assert 'First compare each provisional finding' in parse.call_args.kwargs['input'][0]['content']
-    assert "search_queries" not in actual.model_dump()
-    assert actual.evidence_sufficient is False
-    assert "search_queries" not in actual.model_dump()
+@pytest.fixture
+def assessment_input():
+    analysis = {
+        "topics": [{"topic_id": "T1", "label": "Retrieval", "definition": "Finding academic papers."}],
+        "constraints": [{"constraint_id": "C1", "type": "context", "description": "Academic literature."}],
+        "required_evidence": "Reported retrieval outcomes.",
+    }
+    publications = [{
+        "publication_id": "W1",
+        "title": "Paper 1",
+        "abstract": "The benchmark found improved retrieval accuracy.",
+        "screening_basis": "title_and_abstract",
+        "is_relevant": True,
+        "relevance_score": 4,
+        "key_findings": ["Improved retrieval accuracy."],
+        "publication_gaps": ["No replication reported."],
+        "treatment_types": ["Benchmark comparison"],
+        "authors": ["Author outside the request contract"],
+    }]
+    coverage = {"criteria": [
+        {"criterion_id": "T1", "coverage_rate": 1.0, "threshold_met": True},
+        {"criterion_id": "C1", "coverage_rate": 1.0, "threshold_met": True},
+        {"criterion_id": "E1", "coverage_rate": 0.0, "threshold_met": False},
+    ]}
+    return analysis, publications, coverage
 
 
-def test_rejects_inconsistent_coverage(monkeypatch):
-    from agent import assessment_judge as module
-    parse = Mock()
-    monkeypatch.setattr(module.client.responses, "parse", parse)
-    with pytest.raises(ValueError, match="Coverage count inconsistent"):
-        evaluate_assessment(PLAN, PAPERS, {"subq1": ["W1"]}, {"subq1": 2}, "coverage_met")
+@pytest.fixture
+def response_payload():
+    finding = {"text": "The benchmark found improved retrieval accuracy.", "citation_ids": ["W1"]}
+    return {
+        "topic_assessments": [dict(finding, criterion_id="T1")],
+        "constraint_assessments": [dict(finding, criterion_id="C1")],
+        "required_evidence_assessment": dict(finding, criterion_id="E1"),
+        "treatment_type_assessment": {"text": "Only one approach was assessed.", "citation_ids": ["W1"]},
+        "executive_summary": finding.copy(),
+        "evidence_sufficient": False,
+        "synthesised_findings": [finding.copy()],
+        "evidence_strengths": [],
+        "evidence_limitations": [],
+        "evidence_gaps": [],
+        "consistency_assessment": {"text": "There is no comparable evidence.", "citation_ids": []},
+        "future_recommendations": [],
+    }
+
+
+@pytest.fixture
+def parse(monkeypatch, response_payload):
+    response = SimpleNamespace(
+        output_parsed=judge.EvidenceAssessment.model_validate(response_payload),
+        usage=SimpleNamespace(total_tokens=42),
+    )
+    parse = Mock(return_value=response)
+    monkeypatch.setattr(judge, "client", SimpleNamespace(responses=SimpleNamespace(parse=parse)))
+    return parse
+
+
+@pytest.mark.parametrize("sufficient", [False, True])
+def test_assessment_sends_fixed_inputs_once_without_recalculating_coverage(assessment_input, parse, sufficient):
+    analysis, publications, coverage = assessment_input
+    before = deepcopy(assessment_input)
+    parse.return_value.output_parsed.evidence_sufficient = sufficient
+    counts = {"api_calls": 0, "tokens_used": 0}
+    tracker = APIUsageTracker(counts, UsageLimits())
+
+    result = judge.evaluate_assessment(QUESTION, *assessment_input, tracker=tracker)
+
+    assert result.evidence_sufficient is sufficient
+    assert assessment_input == before
+    parse.assert_called_once()
+    request = parse.call_args.kwargs
+    assert request["model"] == "gpt-6-luna"
+    assert request["text_format"] is judge.EvidenceAssessment
+    assert request["temperature"] == 0
+    assert request["reasoning"] == {"effort": "none"} and request["service_tier"] == "default"
+    assert "Check screening findings and gaps against titles and abstracts" in request["input"][0]["content"]
+    assert json.loads(request["input"][1]["content"]) == {
+        "research_question": QUESTION,
+        "topics": analysis["topics"],
+        "constraints": analysis["constraints"],
+        "required_evidence": {"criterion_id": "E1", "description": analysis["required_evidence"]},
+        "coverage": coverage,
+        "publications": [{
+            key: value for key, value in publications[0].items() if key not in {"authors", "is_relevant"}
+        }],
+    }
+    assert counts == {"api_calls": 1, "tokens_used": 42}
+
+
+def test_no_publications_skips_api(assessment_input, parse):
+    analysis, _, coverage = assessment_input
+    assert judge.evaluate_assessment(QUESTION, analysis, [], coverage) is None
     parse.assert_not_called()
 
 
-def test_rejects_unseen_mapped_paper():
-    with pytest.raises(ValueError, match="Unknown mapped publication"):
-        evaluate_assessment(PLAN, PAPERS, {"subq1": ["W2"]}, {"subq1": 1}, "operational_limit_reached")
+@pytest.mark.parametrize("issue, error", [
+    ("missing_evidence", "Required evidence must be supplied"),
+    ("duplicate_criterion", "duplicate criterion IDs"),
+    ("missing_coverage", "Final coverage must contain every fixed criterion exactly once"),
+    ("duplicate_coverage", "Final coverage must contain every fixed criterion exactly once"),
+    ("duplicate_publication", "Duplicate publication IDs"),
+    ("not_relevant", "Only Controller-selected relevant publications"),
+])
+def test_invalid_inputs_fail_before_api(assessment_input, parse, issue, error):
+    analysis, publications, coverage = assessment_input
+    if issue == "missing_evidence":
+        analysis["required_evidence"] = " "
+    elif issue == "duplicate_criterion":
+        analysis["constraints"][0]["constraint_id"] = "T1"
+    elif issue == "missing_coverage":
+        coverage["criteria"].pop()
+    elif issue == "duplicate_coverage":
+        coverage["criteria"][-1] = coverage["criteria"][0].copy()
+    elif issue == "duplicate_publication":
+        publications.append(publications[0].copy())
+    else:
+        publications[0]["is_relevant"] = False
 
-
-def test_rejects_low_relevance_paper():
-    papers = [{**PAPERS[0], "relevance_score": 2}]
-    with pytest.raises(ValueError, match="screened-relevant"):
-        evaluate_assessment(PLAN, papers, {"subq1": ["W1"]}, {"subq1": 1}, "operational_limit_reached")
-
-
-def test_sufficiency_can_be_true_without_changing_execution_status(monkeypatch):
-    from agent import assessment_judge as module
-    expected = assessment_result(True)
-    parse = Mock(return_value=SimpleNamespace(output_parsed=expected))
-    monkeypatch.setattr(module.client.responses, "parse", parse)
-    result = evaluate_assessment(PLAN, PAPERS, {"subq1": ["W1"]}, {"subq1": 1}, "operational_limit_reached")
-    assert result.evidence_sufficient is True
-    assert parse.call_count == 1
-
-
-def test_no_publications_skips_api(monkeypatch):
-    from agent import assessment_judge as module
-    parse = Mock(side_effect=AssertionError('No evidence must not call API'))
-    monkeypatch.setattr(module.client.responses, 'parse', parse)
-    assert evaluate_assessment(PLAN, [], {'subq1': []}, {'subq1': 0}, 'no_new_queries') is None
+    with pytest.raises(ValueError, match=error):
+        judge.evaluate_assessment(QUESTION, *assessment_input)
     parse.assert_not_called()
 
 
-@pytest.mark.parametrize('abstract', [None, '', '   '])
-def test_missing_abstract_fails_before_api(monkeypatch, abstract):
-    from agent import assessment_judge as module
-    parse = Mock()
-    monkeypatch.setattr(module.client.responses, 'parse', parse)
-    with pytest.raises(ValueError, match='nonempty abstract'):
-        evaluate_assessment(PLAN, [{**PAPERS[0], 'abstract': abstract}],
-                            {'subq1': ['W1']}, {'subq1': 1}, 'coverage_met')
+def test_title_only_context_can_be_sent_without_abstract(assessment_input, parse):
+    _, publications, _ = assessment_input
+    publications[0].update(abstract=None, screening_basis="title_only", key_findings=[], publication_gaps=[])
+    parse.return_value.output_parsed.synthesised_findings = []
+
+    judge.evaluate_assessment(QUESTION, *assessment_input)
+
+    publication, = json.loads(parse.call_args.kwargs["input"][1]["content"])["publications"]
+    assert publication["screening_basis"] == "title_only"
+    assert publication["abstract"] is None
+    assert "Use title-only records as context" in parse.call_args.kwargs["input"][0]["content"]
+
+
+@pytest.mark.parametrize("issue, error", [
+    ("missing_topic", "each fixed criterion exactly once"),
+    ("unknown_constraint", "each fixed criterion exactly once"),
+    ("wrong_evidence", "Required evidence assessment must use E1"),
+    ("unknown_citation", "unknown publication ID"),
+    ("duplicate_citation", "Duplicate citation IDs"),
+    ("uncited_finding", "Synthesised findings require publication citations"),
+    ("missing_response", "returned no parsed result"),
+])
+def test_rejects_invalid_model_responses(assessment_input, parse, response_payload, issue, error):
+    if issue == "missing_topic":
+        response_payload["topic_assessments"].clear()
+    elif issue == "unknown_constraint":
+        response_payload["constraint_assessments"][0]["criterion_id"] = "C9"
+    elif issue == "wrong_evidence":
+        response_payload["required_evidence_assessment"]["criterion_id"] = "E2"
+    elif issue == "unknown_citation":
+        response_payload["executive_summary"]["citation_ids"] = ["W9"]
+    elif issue == "duplicate_citation":
+        response_payload["synthesised_findings"][0]["citation_ids"] = ["W1", "W1"]
+    elif issue == "uncited_finding":
+        response_payload["synthesised_findings"][0]["citation_ids"] = []
+    parse.return_value.output_parsed = (
+        None if issue == "missing_response" else judge.EvidenceAssessment.model_validate(response_payload)
+    )
+    counts = {"api_calls": 0, "tokens_used": 0}
+    tracker = APIUsageTracker(counts, UsageLimits())
+
+    with pytest.raises(ValueError, match=error):
+        judge.evaluate_assessment(QUESTION, *assessment_input, tracker=tracker)
+    assert counts == {"api_calls": 1, "tokens_used": 42}
+
+
+@pytest.mark.parametrize("field", [
+    "synthesised_findings", "evidence_strengths", "evidence_limitations", "evidence_gaps",
+    "future_recommendations",
+])
+def test_assessment_schema_rejects_a_third_item_in_each_report_list(response_payload, field):
+    response_payload[field] = [{"text": f"Item {i}", "citation_ids": ["W1"]} for i in range(3)]
+    with pytest.raises(ValidationError, match="at most 2 items") as error:
+        judge.EvidenceAssessment.model_validate(response_payload)
+    assert error.value.errors()[0]["loc"] == (field,)
+
+
+def test_budget_check_prevents_api_call(assessment_input, parse):
+    tracker = APIUsageTracker({"api_calls": 1, "tokens_used": 0}, UsageLimits(max_api_calls=1))
+    with pytest.raises(BudgetExceededError):
+        judge.evaluate_assessment(QUESTION, *assessment_input, tracker=tracker)
     parse.assert_not_called()
 
 
-def test_dynamic_schema_restricts_citations_and_is_closed():
-    from agent.baseline_report import synthesis_response_format
-    from openai.lib._pydantic import to_strict_json_schema
-    from tests.api_schema_checks import assert_closed_schema
-    model = synthesis_response_format(PAPERS)
-    assert_closed_schema(to_strict_json_schema(model))
-    payload = assessment_result(False).model_dump()
-    assert model.model_validate(payload).claims[0].citation_ids == ['W1']
-    payload['claims'][0]['citation_ids'] = ['W999']
-    with pytest.raises(ValueError):
-        model.model_validate(payload)
+def test_completed_assessment_can_be_rendered_as_markdown(assessment_input, parse):
+    result = judge.evaluate_assessment(QUESTION, *assessment_input)
+    report = write_report({
+        "research_question": QUESTION,
+        "assessment_results": {"status": "completed", "synthesis": result.model_dump(mode="json")},
+    })
+
+    assert "**Evidence sufficiency:** Insufficient." in report
+    assert "- The benchmark found improved retrieval accuracy. [W1]" in report
+    assert "**Consistency:** There is no comparable evidence." in report

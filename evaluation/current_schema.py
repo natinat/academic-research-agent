@@ -3,9 +3,6 @@ import json
 import re
 from pathlib import Path
 
-from agent.planner import ResearchPlan, Subquestion
-
-
 def output_path(source, output, suffix):
     source = Path(source)
     destination = Path(output) if output else source.with_name(source.stem + suffix + source.suffix)
@@ -39,6 +36,8 @@ def subquestion_ids(value):
 
 def assessment_inputs(research_question, subquestions, publications, mappings):
     """Adapt supplied scenario associations, without inventing semantic support."""
+    from archive.legacy_planner import ResearchPlan, Subquestion
+
     plan = ResearchPlan(
         research_question=research_question,
         subquestions=[Subquestion(id=sid, question=question) for sid, question in subquestions],

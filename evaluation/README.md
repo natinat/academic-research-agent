@@ -1,72 +1,94 @@
 # Judge evaluations
 
-Use `evaluation/data/assessment_evaluation_template_v2.xlsx` for new assessment evaluations. The original template remains preserved. The new workbook has blank scenario rows, current format-2 output columns, a synthetic example containing abstracts, and human-review guidance for abstract grounding, citation support and gap/limitation distinctions. Human scores remain blank; no quality scores are assigned automatically.
-
-```bash
-# Offline validation of the included synthetic example:
-python -m evaluation.evaluate_assessment --input evaluation/data/assessment_evaluation_template_v2.xlsx --tab Example --rows 2 --validate
-
-# After filling the Assessment evaluation sheet, validate all your scenarios:
-python -m evaluation.evaluate_assessment --input evaluation/data/assessment_evaluation_template_v2.xlsx --validate
-
-# Live paid evaluation; output must be a new file:
-python -m evaluation.evaluate_assessment --input evaluation/data/assessment_evaluation_template_v2.xlsx --output reports/assessment_evaluation_v2_results.xlsx
-```
-
-Each attempted row is checkpointed. A failed model call or invalid response sets `assessment_status=failed`, saves `assessment_error_type`, and clears current prediction fields in the new output copy. Successful rows and human annotations remain preserved. Preflight failures still prevent all calls and do not create output files. An empty-evidence scenario is an explicit `no_evidence` outcome, not an API failure.
-
-Assessment evaluations now use format 2. Every supplied publication must include a nonempty `abstract`; missing abstracts fail preflight before any judge calls. Workbook results retain existing columns/annotations and add structured assessment fields, `assessment_format_version` and `assessment_status`. An empty evidence scenario is recorded as `no_evidence` with insufficient evidence and no fabricated synthesis or API request. Returned citations are constrained to the scenario's supplied publication IDs.
-
-Historical prose input requires `--legacy-input`. The adapter preserves source abstracts and converts `SQ1`-style IDs to `subq1` only in memory. The historical workbook is now under `archive/assessement_evaluation_sample.xlsx`; source files are never rewritten. Its truncated row 2 still correctly fails validation. Sufficiency evaluation defaults to `evidence_scenarios_v2.json`, whose abstracts are explicitly authored synthetic fixtures, not real publication evidence. Original scenarios remain in `evidence_scenarios.json` and require explicit abstracts before use with the current judge.
-
-Initial plans now accept 2–4 subquestions; planner validation and the existing `initial_subquestion_count` metric share the same range. Historical results and annotations are preserved. Positional requery targets remain strict: a case requesting position 3 or 4 cannot run against an original plan with only two subquestions. It receives a clear dependency-resolution explanation instead of silently redirecting the target. An explicit `target_positions: "all"` follows all actual subquestions. Review the existing RUN2/RUN3/RUN4 positional scenarios when evaluating newly generated original plans; the current confirmed targets are unchanged.
-
-Planner requery JSON requests may optionally supply `target_diagnostics`: one record per target with `subquestion_id`, nonnegative integer `retrieved_count`, `screened_count`, `relevant_count`, and `relevance_rate` (fraction 0–1). Counts must satisfy relevant <= screened <= retrieved. The rate must equal relevant/retrieved for fully screened, nonempty retrievals and must be null otherwise. These are simulated retrieval outcomes in planner-only evaluations; the evaluator does not run OpenAlex to produce them. When resolving reference IDs against the original plan, diagnostics follow the same target mapping. Existing workbooks and JSON scenarios default to an empty diagnostics list and remain supported; their evaluations do not test the new count-guided behavior. No workbook columns or historical results are rewritten. Use JSON scenarios to evaluate diagnostics explicitly.
+The active Planner, Screening Judge and Assessment Judge default to GPT-6 Luna. Their current evaluations use fixed topics, constraints and required evidence. Historical subquestion workbooks, fixtures and results remain available for reproducing earlier evaluations.
 
 Run package commands from the repository root. `--list`/`--validate` commands below do not call APIs. Actual judge evaluations call OpenAI and require your own key; they are not run automatically by tests.
 
 ## Current judge interfaces
 
-| Evaluator | Current component | Inputs and outputs |
+| Evaluator | Component | Inputs and outputs |
 | --- | --- | --- |
-| `evaluate_planner` | Planner | Fixed initial/requery requests; structural metrics, offline saved-plan evaluation and blank human-review rubric fields. |
-| `evaluate_screening` | Screening Judge | Synthetic titles/abstracts with explicit retrieval associations; checks relevance, findings presence and per-subquestion gap structure. |
-| `evaluate_screening_sample` | Screening Judge | Workbook inputs; adds `current_*` result columns and a separate current relevance metrics sheet. |
-| `evaluate_assessment` | Post-loop Assessment Judge | Workbook scenario evidence and supplied associations; adds semantic `assessment_*` fields. |
-| `evaluate_evidence_sufficiency` | Post-loop Assessment Judge | Explicit JSON findings/gaps scenarios with synthetic sufficiency hypotheses; saves all seven semantic response fields. |
+| `evaluate_criterion_planner` | Production Planner | Question analysis, verbatim Q0, Q2 with fixed criteria and coverage gaps, and blank semantic review fields. |
+| `evaluate_topic_screening` | Production Screening Judge | Fixed topics, constraints, required evidence and validator-assigned screening bases. Exports blind annotations and compares model statuses with labelled cases. |
+| `evaluate_assessment` | Current Assessment Judge | Format-3 workbook inputs, cited synthesis and blank human review fields. |
+| `evaluate_evidence_sufficiency` | Current Assessment Judge | Criterion JSON scenarios or saved Controller state, with structured synthesis and usage. |
+| `run_comparison` | Current agent and fixed-search baseline | Matched inputs, separate outputs and claim-level human review. |
 
-The Screening Judge returns `relevance_score`, `relevance_justification`, `key_findings` and `gaps_by_subquestion`. It does not predict semantic mappings or a separate limitations field. Retrieval associations are supplied inputs, not predictions or human mapping labels.
+The current Assessment Judge returns criterion and treatment-type assessments, a cited executive summary, a sufficiency verdict, findings, strengths, limitations, gaps, consistency and recommendations. Coverage represents the screened set. Qualitative synthesis uses the relevant subset.
 
-The Assessment Judge returns synthesis, evidence strengths/limitations, contradictions, future directions, justification and `evidence_sufficient`. It does not return stop/refine/revise actions or new search queries. Coverage counts are supplied context, not evidence-sufficiency ground truth.
+## Criterion-based screening evaluation
 
-## Validate inputs offline
+The production Screening Judge uses GPT-6 Luna with reasoning effort `none`, temperature 0, and the standard service tier.
+
+Use the [criterion annotation template](data/screening_topic_annotation_template.csv) or export a blind CSV from saved state. The CSV and model results use the same fixed topics, constraints, required evidence, and validator-assigned screening basis. To supply reviewed criteria explicitly, pass `--analysis fixed_analysis.json` to both commands. Include the exact `research_question`, `topics`, `constraints`, and `required_evidence`. Use an empty constraints list when applicable.
 
 ```bash
-python -m evaluation.evaluate_planner --list
-python -m evaluation.evaluate_planner --validate
-python -m evaluation.evaluate_screening --list
-python -m evaluation.evaluate_screening --validate
-python -m evaluation.evaluate_screening_sample --input evaluation/data/screening_judge_deduplicated_76.xlsx --validate
-python -m evaluation.evaluate_screening_sample --input evaluation/data/screening_judge_deduplicated_76_results.xlsx --validate
-python -m evaluation.evaluate_assessment --input archive/assessement_evaluation_sample.xlsx --list
-python -m evaluation.evaluate_assessment --input archive/assessement_evaluation_sample.xlsx --rows 3 --legacy-input --validate
+# Offline. Populates publication context and leaves all human fields blank.
+python -m evaluation.evaluate_topic_screening template --state reports/research_state.json --output reports/screening_annotations_v2.csv
+
+# Paid. Reuses the saved publications and fixed inputs, with no new retrieval or question analysis.
+python -m evaluation.evaluate_topic_screening screen --state reports/research_state.json --output reports/screening_judge_v2.json
+```
+
+Record each topic and constraint in `human_topic_matches` and `human_constraint_matches` as a JSON list of objects with `criterion_id`, `status`, and `justification`. Use one object with the same fields for `human_evidence_match`. Use `Yes`, `No`, or `Unknown` independently for each criterion. Record only explicitly supported methodology. Ground up to three findings and two publication gaps in the available abstract, distinguishing reported limitations from information missing relative to the question. Title-only records leave findings and gaps empty. Samples with historical criteria lacking required evidence still use the earlier annotation columns.
+
+The separate paid `analyze-question` mode uses the Planner and saves the question, proposed topics, constraints, and required evidence for review. Each mode requires a new output file. Compare publication judgments using `publication_id`.
+
+The [synthetic benchmark](criterion_screening_scenarios.json) covers positive, negative and null findings, a study protocol without results, partial age overlap, a geographical mismatch, and title-only, abstract-only and unassessable records. Benchmark reports compare statuses per criterion ID and aggregate agreement by criterion type. Missing or invalid responses are listed separately. Review extract quality and justifications against the text; status agreement is limited to these synthetic cases.
+
+```bash
+python -m evaluation.evaluate_topic_screening benchmark --validate
+python -m evaluation.evaluate_topic_screening benchmark --results reports/screening_saved.json --output reports/screening_offline_benchmark.json
+# Paid. Runs only screening on the synthetic metadata.
+python -m evaluation.evaluate_topic_screening benchmark --live --output reports/screening_benchmark.json
+```
+
+Saved benchmark results must use the exact benchmark question and criteria and be in the Screening Judge report format with the `publications` array. Use `--input` to supply a different labelled synthetic fixture.
+
+## Production Planner evaluation
+
+```bash
+python -m evaluation.evaluate_criterion_planner --validate
+python -m evaluation.evaluate_criterion_planner --responses saved_planner_responses.json --output reports/criterion_planner_offline.json
+# Paid. Question analysis and each selected Q2 case use one Planner call apiece.
+python -m evaluation.evaluate_criterion_planner --live --output reports/criterion_planner_live.json
+```
+
+The [Planner scenarios](criterion_planner_scenarios.json) exercise question analysis, verbatim Q0, and Q2 with separate topic, constraint, and evidence coverage gaps. Q2 uses fixed reviewed analysis, synthetic coverage counts, and search history. The supplied counts describe confirmed matches; remaining assessments represent unknown matches. Select an individual case with `--case NAME`. A saved response file maps case names to analysis objects or `QueryPlan` objects. Reports preserve the exact requests, outputs, and structural validation outcomes and leave the semantic ratings blank. Apply the review rubric to question analysis and Q2 outputs. [Planner rubric](planner_rubric.md)
+
+## Current Assessment Judge evaluation
+
+Use the [format-3 workbook template](data/assessment_evaluation_template_v3.xlsx) or the [JSON scenarios](evidence_scenarios_v3.json). The workbook includes four synthetic examples with blank human ratings.
+
+```bash
+python -m evaluation.evaluate_assessment --input evaluation/data/assessment_evaluation_template_v3.xlsx --validate
 python -m evaluation.evaluate_evidence_sufficiency --validate
+python -m evaluation.evaluate_evidence_sufficiency --state reports/research_state.json --validate
+
+python -m evaluation.evaluate_assessment --input evaluation/data/assessment_evaluation_template_v3.xlsx --live --output reports/assessment_v3.xlsx
+python -m evaluation.evaluate_evidence_sufficiency --live --output reports/sufficiency_v3.json
+python -m evaluation.evaluate_evidence_sufficiency --state reports/research_state.json --live --output reports/assessment_replay.json
 ```
 
-Known source-data issue: assessment row 2 references S020, S022, S023, S024, S025, S028, S029, S032, S033 and S034, which are missing from its exported evidence. Excel cell truncation is a possible cause. The evaluator rejects the incomplete scenario before calling OpenAI. Supply complete evidence (JSON publication records are supported) to evaluate that row. Row 3 validates with the explicit legacy adapter. Other rows must pass current abstract validation individually; row 4 contains evidence without a usable abstract and is rejected rather than inventing verification context.
+Workbook inputs use `research_question`, `scenario_description`, `analysis`, `coverage`, and `publications`. The last three cells contain JSON. Supply the original fixed criteria, the final Controller coverage snapshot, and the selected publication records with `is_relevant: true`, screening basis and all criterion assessments. Coverage may include more publications than the relevant subset. Title-only records must have empty findings and gaps. Use `--rows` to select workbook rows or `--case` to select JSON scenarios. The JSON runner also accepts a single input object with `research_question`, `analysis`, `coverage`, and `publications`.
 
-## Run current evaluations deliberately (paid API calls)
+Both tools validate all selected inputs before live calls, preserve exact criterion and publication IDs, and check returned references. Empty evidence is recorded as `no_evidence` without a model call. Live outputs go to a new file, preserve human annotations, and record the model, usage, status and synthesis. Use the supplied abstracts to assess claim support and the sufficiency verdict manually. The synthetic hypotheses are review aids.
+
+## Historical evaluations
+
+The [historical evaluation commands](../archive/legacy_evaluation/) retain their subquestion or format-2 contracts. They use the original workbooks and labels.
 
 ```bash
-python -m evaluation.evaluate_screening --scenario 1 --output reports/screening_synthetic_current.json
-python -m evaluation.evaluate_screening_sample --input evaluation/data/screening_judge_deduplicated_76.xlsx --limit 4 --output reports/screening_current.xlsx
-python -m evaluation.evaluate_assessment --input archive/assessement_evaluation_sample.xlsx --rows 3 --legacy-input --output reports/assessment_current.xlsx
-python -m evaluation.evaluate_evidence_sufficiency --output reports/evidence_sufficiency_current.json
+python -m archive.legacy_evaluation.evaluate_planner --validate
+python -m archive.legacy_evaluation.evaluate_screening --validate
+python -m archive.legacy_evaluation.evaluate_screening_sample --input evaluation/data/screening_judge_deduplicated_76.xlsx --validate
+python -m archive.legacy_evaluation.evaluate_legacy_assessment --input evaluation/data/assessment_evaluation_template_v2.xlsx --tab Example --rows 2 --validate
+python -m archive.legacy_evaluation.evaluate_legacy_assessment --input archive/assessement_evaluation_sample.xlsx --rows 3 --legacy-input --validate
 ```
 
-Create the `reports/` directory if needed for other tooling; these evaluators create output parents automatically. Outputs must be separate files. Assessment/JSON evaluations refuse existing output files. Screening also refuses an existing output unless `--resume` is explicitly selected. Resume skips only predictions marked with the current `gaps_v1` schema; historical judge scores are never treated as current results.
+The archived prose workbook's row 2 is missing mapped publications and fails preflight. Use the historical adapter with complete exported evidence when reproducing that evaluation.
 
-### Planner evaluation
+### Historical subquestion Planner evaluation
 
 `evaluate_planner.py` uses six fixed requests in `planner_scenarios.json`: three initial planning cases (literature exploration, child sleep and financial fraud) and three requery cases (one, several and all existing targets). Review guidance is separate from the request sent to the planner; it is not a gold-standard answer or an extra model prompt.
 
@@ -87,8 +109,8 @@ The earlier 16-case output is historical and is not rewritten. The initial audit
 To regenerate only the requeries, reuse the populated initial results:
 
 ```bash
-python -m evaluation.evaluate_planner --input evaluation/data/planner_evaluation_sample_evaluated.xlsx --reuse-initial-results evaluation/data/planner_evaluation_sample_evaluated.json --validate
-python -m evaluation.evaluate_planner --input evaluation/data/planner_evaluation_sample_evaluated.xlsx --reuse-initial-results evaluation/data/planner_evaluation_sample_evaluated.json --output evaluation/data/planner_evaluation_sample_requery_evaluated.xlsx
+python -m archive.legacy_evaluation.evaluate_planner --input evaluation/data/planner_evaluation_sample_evaluated.xlsx --reuse-initial-results evaluation/data/planner_evaluation_sample_evaluated.json --validate
+python -m archive.legacy_evaluation.evaluate_planner --input evaluation/data/planner_evaluation_sample_evaluated.xlsx --reuse-initial-results evaluation/data/planner_evaluation_sample_evaluated.json --output evaluation/data/planner_evaluation_sample_requery_evaluated.xlsx
 ```
 
 The second command makes four paid planner calls and requires approval before execution. It makes no initial-planning calls. Cached initial requests and plans are revalidated, and the workbook must agree with its previous JSON results. Initial/narrow/broad rows and their original JSON outcomes are carried over unchanged. The separate output contains updated requery inputs/results and a `Requery rerun metrics` sheet; its aggregate summary includes the reused initial outcomes. The previous files are not overwritten. Human review annotations are retained; review any old requery quality notes against the newly generated plans. `--reuse-initial-results` is not combined with `--case` or `--plans`.
@@ -97,19 +119,19 @@ The second command makes four paid planner calls and requires approval before ex
 Offline scenario validation:
 
 ```bash
-python -m evaluation.evaluate_planner --validate
+python -m archive.legacy_evaluation.evaluate_planner --validate
 ```
 
 Planner workbooks are also supported directly. For your filled sample:
 
 ```bash
-python -m evaluation.evaluate_planner --input evaluation/data/planner_evaluation_sample.xlsx --validate
+python -m archive.legacy_evaluation.evaluate_planner --input evaluation/data/planner_evaluation_sample.xlsx --validate
 ```
 
 After approval for paid calls:
 
 ```bash
-python -m evaluation.evaluate_planner --input evaluation/data/planner_evaluation_sample.xlsx --output evaluation/data/planner_evaluation_sample_evaluated.xlsx
+python -m archive.legacy_evaluation.evaluate_planner --input evaluation/data/planner_evaluation_sample.xlsx --output evaluation/data/planner_evaluation_sample_evaluated.xlsx
 ```
 
 The evaluator reads only the request columns from `Planner evaluation` (or `--tab`): `case_name`, `mode`, `original_research_question`, plus the JSON-list fields `targets_json`, `existing_subquestions_json`, `queries_already_run_json` and local `review_focus_json`. It preflights all cases before calls. Human annotations and rubric sheets are not sent to the planner.
@@ -119,7 +141,7 @@ XLSX output preserves the original sheets and human-review values, populates ret
 Offline evaluation of saved raw responses:
 
 ```bash
-python -m evaluation.evaluate_planner --plans path/to/plans.json --output reports/planner_offline.json
+python -m archive.legacy_evaluation.evaluate_planner --plans path/to/plans.json --output reports/planner_offline.json
 ```
 
 The `--plans` file is a JSON object mapping each selected scenario name to a raw `ResearchPlan` object (research_question, subquestions, search_queries and reasoning). Use `--case NAME` to select a subset. All selected names must be present. The evaluator reports both raw structural checks and checks after the active planner's unambiguous case/whitespace ID normalisation. It preserves the supplied raw objects.
@@ -127,7 +149,7 @@ The `--plans` file is a JSON object mapping each selected scenario name to a raw
 A deliberate live evaluation would use the following command; it makes one planner call per selected case and requires approval for paid API testing:
 
 ```bash
-python -m evaluation.evaluate_planner --case initial_literature --output reports/planner_live.json
+python -m archive.legacy_evaluation.evaluate_planner --case initial_literature --output reports/planner_live.json
 ```
 
 Outputs must be new files; results are checkpointed after each case. No other agent stage is called. In live mode, the active planner validates before returning, so rejected raw responses are unavailable. Such rejections are counted separately without fabricated raw metrics. A service error is saved and stops further requests. The evaluator does not retry failed cases itself; the existing SDK settings are unchanged.
@@ -136,9 +158,9 @@ Quantitative results include structural acceptance over attempted cases, status 
 
 Qualitative fields remain blank for human review: RQ alignment, initial subquestion coverage/distinctness, query usefulness and requery novelty. Follow [planner_rubric.md](planner_rubric.md), record the reviewer and rationale, and retain `null` for unreviewed scores. Structural acceptance does not assign a quality score. Retrieval effectiveness requires a separate labelled retrieval evaluation and is outside this evaluator.
 
-### Screening evaluation (updated separately)
+### Historical subquestion screening
 
-Previous versions are archived as `archive/evaluate_screening.py` and `archive/evaluate_screening_sample.py`. Active replacements keep the same names under `evaluation/` and use only the current Screening Judge schema. They do not import archived code or change the judge prompts/model.
+The subquestion screening commands in `archive/legacy_evaluation/` reproduce the historical judge with relevance scores and per-subquestion gaps. Use `evaluate_topic_screening` for current criterion-based screening.
 
 The synthetic evaluator retains the source abstracts and relevance/findings hypotheses but removes obsolete mapping and limitations expectations. Explicit retrieval associations are fixture inputs. It checks current scores, findings presence, gap keys and gap structure; semantic gap accuracy still requires human review. `--output` optionally writes a new JSON results file after each scenario. A failed automated hypothesis check produces exit code 1; malformed responses are rejected before writing a successful result.
 
@@ -150,47 +172,21 @@ Both the `screening evaluation` sheet in the original 75-record file and the `Sc
 
 For `--resume`, saved predictions must have the current schema marker, complete valid result fields and an input fingerprint. Original source inputs must match the output copy, and fingerprints must still match the research question, subquestion definitions and publication inputs. Changed/corrupted results or old outputs without fingerprints are rejected before additional API calls; choose a new output for those runs. Human/provisional/old judge annotations are not part of model inputs.
 
-The input must include `retrieved_for_SQ` or `retrieved_for_subquestion_ids`. IDs may be comma/semicolon-separated or a JSON list. Human labels, old judge mappings and provisional AI annotations are never passed to the current judge. Rows must have unique publication IDs.
+The input must include `retrieved_for_SQ` or `retrieved_for_subquestion_ids`. IDs may be comma/semicolon-separated or a JSON list. Human labels, old judge mappings and provisional AI annotations are never passed to the historical judge. Rows must have unique publication IDs.
 
 For the simple sample workbook, use `human_relevance_1_4` for scores 1–4 and include a `Subquestions` sheet with `subquestion_id` and `subquestion_text`. No manual findings/gap labels are required for qualitative review. A blank `jung_identified_gaps` display column is populated with the generated gap dictionary in the output copy. Existing notes in that column are retained; the complete model output is always in `current_gaps_by_subquestion`. Human relevance labels and review notes are never included in judge inputs.
 
 ```bash
-python -m evaluation.evaluate_screening_sample --input "/path/to/screening_evaluation_sample.xlsx" --validate
+python -m archive.legacy_evaluation.evaluate_screening_sample --input "/path/to/screening_evaluation_sample.xlsx" --validate
 ```
 
-The matching remote-work subquestion definitions are also available in `evaluation/screening_sample_subquestions.json` for the optional `--subquestions` argument.
+The matching remote-work subquestion definitions are also available in `archive/legacy_evaluation/screening_sample_subquestions.json` for the optional `--subquestions` argument.
 
-Relevance precision/recall/F1 and 1–4 MAE retain the existing threshold of 3. They use only current predictions and populated supplied human-relevance columns. Those labels still require independent annotation review. Historical mapping metrics remain in the workbook but are not regenerated or reported as performance of the current judge. Gap/findings quality requires manual review; no gap-accuracy metric is invented in the absence of human gap labels.
+Relevance precision/recall/F1 and 1–4 MAE retain the existing threshold of 3. They use predictions from the historical screening contract and populated human-relevance columns. Those labels still require independent annotation review. Historical mapping metrics remain in the workbook but are not regenerated or reported as performance of the current judge. Gap/findings quality requires manual review; no gap-accuracy metric is invented in the absence of human gap labels.
 
-### Assessment evaluation (updated separately)
+### Historical assessment workbooks
 
-The previous working evaluator is archived at `archive/evaluate_assessment.py`. The replacement is `evaluation/evaluate_assessment.py` and imports only active/shared evaluation components; it does not depend on the archived implementation.
-
-Preferred worksheet headers are `research_question`, `subquestions`, `scenario_description`, `publication_mappings`, and `publications`. `subquestions` and `publications` contain JSON arrays; `publication_mappings` contains a JSON object of subquestion IDs to publication ID lists. The old header aliases `all_existing_subquestions` and `screened_publication_evidence` are accepted too. An optional `execution_status` column overrides the `--execution-status` argument; otherwise the context is `evaluation_scenario`.
-
-A publication record supplies explicit current-schema evidence, for example:
-
-```json
-{
-  "publication_id": "P1",
-  "title": "Example screened study",
-  "abstract": "The supplied publication abstract used to check the extracted statements.",
-  "relevance_score": 4,
-  "key_findings": ["An explicitly extracted finding."],
-  "gaps_by_subquestion": {"subq1": ["An explicitly extracted evidence gap."]}
-}
-```
-
-Scores must be 3 or 4 because the current Assessment Judge receives screened-relevant publications only. Missing findings/gaps are rejected rather than invented. Subquestion keys, coverage associations and referenced publications are checked before any API calls. All selected rows must pass this preflight; an invalid later row prevents calls for earlier rows too.
-
-Current output headers are derived from `EvidenceAssessment`: claims, evidence gaps, limitations, contradictions, recommendations, cited assessment and `evidence_sufficient`. Each statement has text and citation IDs. Format version and completion status identify the assessment contract and whether synthesis was available. Coverage counts, status context and conversion notes are added separately. Historical human labels and controller-action columns remain intact in the output copy and are never sent to the judge or treated as current predictions. Outputs must be new files; the source and prior results are not overwritten. Successful rows are saved incrementally if a later API call fails.
-
-The supplied old workbook uses prose evidence. Reading it requires explicit `--legacy-input`. That adapter retains the prior pre-screened relevance-4 assumption and abstract fallback where extracted findings are absent; both are recorded in `assessment_input_notes`. Legacy study limitations are not invented as subquestion gaps. For a fully current-schema experiment, provide JSON with actual extracted findings and gaps instead. Supplied legacy associations are only scenario coverage context, not validated semantic-support or retrieval labels.
-
-
-### Current sufficiency scenarios
-
-`evidence_scenarios_v2.json` contains explicitly synthetic abstracts and extracted evidence for coverage with gaps, no evidence, conflicting findings and complementary comparative evidence; `evidence_scenarios.json` preserves the prior fixtures. Boolean sufficiency labels are hypotheses for inspection, not independently validated accuracy targets. Legacy action labels are not translated into sufficiency labels.
+`evaluate_legacy_assessment` retains format-2 synthesis for the original workbook inputs. The prose adapter requires `--legacy-input`, preserves source abstracts and records its assumptions in `assessment_input_notes`. The earlier [version-1](../archive/legacy_evaluation/evidence_scenarios.json) and [version-2](../archive/legacy_evaluation/evidence_scenarios_v2.json) scenario files are archived.
 
 ## Preserved legacy experiments
 
@@ -198,15 +194,16 @@ The following retain their historical judges, fixtures, rubrics and methodology.
 
 - `archive/evaluate_relevance.py` uses `archive.relevance_judge` (the historical 1–5 score), including its original result CSV path/overwrite behavior. It is not a benchmark of the current 1–4 Screening Judge.
 - The archived `evaluate_sufficiency`, `evaluate_sufficiency_test2`, `evaluate_sufficiency_consolidated` and `evaluate_sufficiency_revise_plan` scripts use `archive.sufficiency_judge`, which predicts legacy actions. Their expected decisions do not apply to the current post-loop Assessment Judge.
-- `mock_assessment_responses.json` and `data/mock_assessment_responses.json` are historical fixtures, retained for archived experiments rather than rewritten as current-schema ground truth.
-- `prepare_sufficiency_publications` remains the OpenAlex data-collection helper. It performs retrieval, not judge evaluation, and retains its original candidate CSV output behavior.
+- The [mock assessment responses](../archive/legacy_evaluation/mock_assessment_responses.json) and the copy in `evaluation/data/` are historical fixtures.
+- `prepare_sufficiency_publications` collects current OpenAlex candidate metadata with the Controller's language and type filters. Pass `--question`, optional reviewed `--query` values and a new `--output` CSV. It records query provenance and screening eligibility without making an LLM call.
 
 All supplied datasets and saved results are preserved. New current-schema outputs should be compared only with appropriate current annotations, not silently pooled with old judge scores/actions.
 
 ## Regression checks
 
 ```bash
-python -m pytest -q tests
+python -m pytest -q
+python -m pytest -q archive/legacy_tests
 ```
 
 Evaluation tests use temporary output workbooks and mocked judge responses with sockets blocked. They check the supplied workbook layouts, current function arguments, gap propagation, absence of label leakage, preservation of historical columns, explicit resume behavior and rejection of incomplete evidence before API calls.

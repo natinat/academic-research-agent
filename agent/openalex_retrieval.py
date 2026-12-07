@@ -4,7 +4,9 @@ import csv
 import os
 import re
 import time
+from collections.abc import Sequence
 from pathlib import Path
+from typing import Literal
 
 import requests
 from dotenv import load_dotenv
@@ -16,6 +18,7 @@ ALLOWED_WORK_TYPES = [
     "article", "book-chapter", "conference-paper", "dissertation",
     "peer-review", "preprint", "report", "review", "software-paper",
 ]
+EXCLUDED_WORK_TYPES = ("editorial", "letter", "erratum", "other", "paratext", "retraction")
 MAX_ABSTRACT_WORDS = 300
 RETRYABLE_STATUS_CODES = {429, 500, 502, 503, 504}
 
@@ -24,7 +27,7 @@ class OpenAlexResponseError(ValueError):
     """An HTTP-success response contained invalid publication data."""
 
 
-def _validated_results(response, max_results):
+def _validated_results(response, max_results, *, include_unidentified=False):
     """Validate consumed fields without copying API payloads into errors.
 
     Reject the entire batch on malformed data, rather than silently treating it
@@ -47,11 +50,11 @@ def _validated_results(response, max_results):
         if not isinstance(work, dict):
             invalid('publication record')
         pid = work.get('id')
-        if not isinstance(pid, str) or not re.fullmatch(r'(?:https?://openalex\.org/)?W[1-9][0-9]*', pid):
+        if not include_unidentified and (
+            not isinstance(pid, str) or not re.fullmatch(r'(?:https?://openalex\.org/)?W[1-9][0-9]*', pid)
+        ):
             invalid('id')
-        if not isinstance(work.get('title'), str) or not work['title'].strip():
-            invalid('title')
-        for field in ('doi', 'type'):
+        for field in ('title', 'doi', 'type'):
             value = work.get(field)
             if value is not None and not isinstance(value, str):
                 invalid(field)
@@ -114,14 +117,20 @@ def retrieve_publications(
     tracker=None,
     max_retries=2,
     retry_delay=1.0,
-    retain_missing_abstracts=False,
+    retain_missing_abstracts=True,
+    work_types: Sequence[str] | None = None,
+    excluded_work_types: Sequence[str] = (),
+    language: Literal["en"] | None = None,
+    include_unidentified=False,
+    _additional_filters: tuple[str, ...] = (),
 ):
     """Retrieve publications; each HTTP attempt is budget-checked and counted if tracker is supplied.
 
     The Controller should pass its APIUsageTracker and must NOT separately count
     the retrieval request. When called standalone, tracker may be omitted.
-    retain_missing_abstracts keeps returned records with empty abstracts for
-    baseline exclusion reporting; the OpenAlex has_abstract filter is unchanged.
+    Incomplete works are retained by default. An explicit work-type filter
+    applies to the returned page so works with no reported type remain eligible.
+    Pass language="en" to restrict retrieval to English as classified by OpenAlex.
     """
     if not isinstance(query, str) or not query.strip():
         raise ValueError("query must be a non-empty string")
@@ -139,15 +148,37 @@ def retrieve_publications(
         raise ValueError("max_retries must be a non-negative integer")
     if retry_delay < 0:
         raise ValueError("retry_delay must be non-negative")
+    if work_types is not None and (
+        isinstance(work_types, (str, bytes)) or not isinstance(work_types, Sequence)
+        or any(not isinstance(value, str) or not value.strip() for value in work_types)
+    ):
+        raise ValueError("work_types must be a sequence of nonblank publication types")
+    allowed_types = {value.strip().casefold() for value in work_types or ()}
+    if (
+        isinstance(excluded_work_types, (str, bytes)) or not isinstance(excluded_work_types, Sequence)
+        or any(not isinstance(value, str) or not re.fullmatch(r"[a-z]+(?:-[a-z]+)*", value)
+               for value in excluded_work_types)
+    ):
+        raise ValueError("excluded_work_types must be a sequence of OpenAlex type codes")
+    excluded_types = dict.fromkeys(excluded_work_types)
+    if language not in (None, "en"):
+        raise ValueError('language must be "en" or None')
 
-    filters = ["has_abstract:true", f"type:{'|'.join(ALLOWED_WORK_TYPES)}"]
+    filters = list(_additional_filters)
+    if language is not None:
+        filters.append(f"language:{language}")
+    filters.extend(f"type:!{work_type}" for work_type in excluded_types)
+    if not retain_missing_abstracts and "has_abstract:true" not in filters:
+        filters.append("has_abstract:true")
     if min_citations > 0:
         filters.append(f"cited_by_count:>{min_citations - 1}")
     if year_from is not None:
         filters.append(f"from_publication_date:{year_from}-01-01")
     if year_to is not None:
         filters.append(f"to_publication_date:{year_to}-12-31")
-    params = {"search": query, "filter": ",".join(filters), "per_page": max_results, "page": 1}
+    params = {"search": query, "per_page": max_results, "page": 1}
+    if filters:
+        params["filter"] = ",".join(filters)
     api_key = os.getenv("OPENALEX_API_KEY")
     if api_key:
         params["api_key"] = api_key
@@ -171,24 +202,42 @@ def retrieve_publications(
             time.sleep(retry_delay * (2 ** attempt))
 
     publications = []
-    for work in _validated_results(response, max_results):
+    for work in _validated_results(response, max_results, include_unidentified=include_unidentified):
+        if language is not None and work.get("language") != language:
+            continue
+        work_type = _available_text(work.get("type"))
+        type_code = work_type.strip().casefold() if work_type else None
+        if type_code in excluded_types or (allowed_types and type_code and type_code not in allowed_types):
+            continue
         abstract = truncate_abstract(reconstruct_abstract(work.get("abstract_inverted_index")))
         if not abstract.strip() and not retain_missing_abstracts:
             continue
+        authors = [
+            name for item in (work.get("authorships") or [])
+            if (name := (item.get("author") or {}).get("display_name")) and name.strip()
+        ]
         publications.append({
-            "publication_id": work.get("id", ""),
-            "title": work.get("title", ""),
-            "abstract": abstract,
-            "authors": "; ".join(
-                (item.get("author") or {}).get("display_name") or ""
-                for item in (work.get("authorships") or [])
-            ),
+            "publication_id": work.get("id"),
+            "title": _available_text(work.get("title")),
+            "abstract": abstract or None,
+            "authors": "; ".join(authors),
             "publication_year": work.get("publication_year"),
-            "doi": work.get("doi") or "",
-            "work_type": work.get("type", ""),
-            "cited_by_count": work.get("cited_by_count") or 0,
+            "doi": _available_text(work.get("doi")),
+            "work_type": work_type,
+            "cited_by_count": work.get("cited_by_count"),
         })
     return publications
+
+
+def _available_text(value: str | None) -> str | None:
+    return value if value and value.strip() else None
+
+
+def retrieve_baseline_publications(query, **options):
+    """Keep the original provider filters for fixed-search baseline reruns."""
+    return retrieve_publications(
+        query, **options, _additional_filters=("has_abstract:true", f"type:{'|'.join(ALLOWED_WORK_TYPES)}"),
+    )
 
 
 def save_to_csv(publications, filename):

@@ -1,117 +1,224 @@
-"""One post-loop assessment: verify screened extracts against abstracts, then synthesise.
-
-Uses the baseline's structured output contract, without a second extraction API call.
-"""
+"""Post-loop qualitative evidence assessment; one LLM call, no retrieval decisions."""
 import json
+from typing import Annotated
+
 from dotenv import load_dotenv
 from openai import OpenAI
-from agent.api_usage import APIUsageTracker
-from agent.planner import ResearchPlan
-from agent.baseline_report import BaselineSynthesis, SYNTHESIS_INSTRUCTIONS, synthesis_response_format
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
-ASSESSMENT_FORMAT_VERSION = 2
-# Stable import name, now representing the version-2 output contract.
-EvidenceAssessment = BaselineSynthesis
+from agent.api_usage import APIUsageTracker
+
+ASSESSMENT_FORMAT_VERSION = 3
+ASSESSMENT_MODEL = "gpt-6-luna"
+NonBlank = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
+
+
+class AssessmentModel(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+class CitedStatement(AssessmentModel):
+    text: NonBlank
+    citation_ids: list[NonBlank]
+
+
+class CriterionAssessment(CitedStatement):
+    criterion_id: NonBlank
+
+
+class EvidenceAssessment(AssessmentModel):
+    """Qualitative assessment and concise report content."""
+
+    topic_assessments: list[CriterionAssessment]
+    constraint_assessments: list[CriterionAssessment]
+    required_evidence_assessment: CriterionAssessment
+    treatment_type_assessment: CitedStatement
+    executive_summary: CitedStatement
+    evidence_sufficient: bool
+    synthesised_findings: list[CitedStatement] = Field(max_length=2)
+    evidence_strengths: list[CitedStatement] = Field(max_length=2)
+    evidence_limitations: list[CitedStatement] = Field(max_length=2)
+    evidence_gaps: list[CitedStatement] = Field(max_length=2)
+    consistency_assessment: CitedStatement
+    future_recommendations: list[CitedStatement] = Field(max_length=2)
+
+
+ADAPTIVE_ASSESSMENT_INSTRUCTIONS = """
+# Role
+Assess the retrieved evidence collectively against the research question.
+Coverage describes all screened publications; qualitative assessment concerns
+only the supplied relevant publications. Do not recalculate coverage, change
+screening decisions or initiate retrieval.
+
+# Evidence grounding
+- Check screening findings and gaps against titles and abstracts. Discard
+  unsupported extracts and qualify overstatements, scope and causal claims.
+- Do not repeat publication-level screening or exhaustive extraction.
+- Missing information is not proof that an aspect was not investigated.
+- Use title-only records as context, not as evidence of reported findings.
+
+# Qualitative assessment
+1. Topics: Assess breadth and depth of findings for each topic.
+2. 2. Constraints: Assess applicability to each specified constraint.
+   Distinguish full and partial alignment and whether matching
+   subgroup findings are reported.
+   When assessing numerical constraints, consider both explicit
+   numerical values and semantically equivalent descriptions.
+   Partial alignment requires overlap beyond a shared boundary
+   value. For example, age ranges of 0–5 and 5–12 do not qualify
+   as partial alignment, whereas 3–8 and 5–12 do.
+   Recognise commonly understood population categories, such as
+   infants, toddlers, adolescents and adults, when their meaning
+   establishes full or partial alignment with the specified
+   constraint.
+   Do not require explicit numerical values when semantic
+   alignment can be established.
+   Do not infer constraint alignment from indirect indicators,
+   such as mean age, author affiliation or publication location.
+3. Required evidence: Assess directness and strength independently
+   of topic and constraint alignment. A positive match does not
+   establish overall evidence sufficiency.
+4. Treatment types: Assess appropriateness, diversity and balance. Distinguish
+   observational exposures from interventions. Greater diversity is not always
+   better. State when not applicable or not reported.
+5. Findings: Synthesise supported results, preserving context, qualifications
+   and positive, negative and null findings.
+7. Limitations: Identify factors affecting confidence in or
+   applicability of existing findings. Unlike gaps, limitations
+   concern existing evidence. Avoid duplication across categories.
+8. Strengths: Identify supported evidence strengths, such as direct
+   measurement, sample size, complementary findings or methodological
+   diversity. Do not merely repeat findings.
+   Avoid expressing the same concern in both categories.
+9. Evidence sufficient: True only when the evidence supports a
+   qualified answer addressing the question and its scope.
+   Coverage thresholds alone do not establish sufficiency.
+
+# Report outputs
+- Executive summary: Answer the question with relevant qualifications.
+- Evidence sufficient: True only when evidence supports a qualified answer
+  addressing the question and its scope, regardless of coverage thresholds.
+- Synthesised findings: Up to 2 distinct supported findings.
+- Evidence strengths: Up to 2 supported strengths.
+- Evidence limitations: Up to 2 limitations affecting confidence or applicability.
+- Evidence gaps: Up to 2 persistent gaps in the retrieved evidence.
+- Consistency assessment: Describe agreement, contradictions or insufficient comparability in up to 2 sentences.
+  Distinguish contradictory findings from insufficient comparability. Differences in populations, settings or
+  methodologies do not alone establish inconsistency.
+- Future recommendations: Up to 2 directions addressing supported gaps or
+  limitations. Advisory only.
+Include treatment diversity in strengths, limitations or recommendations where
+relevant. Avoid unnecessary repetition; the summary may synthesise key findings.
+
+# Output rules
+- Return only the structured assessment, with exactly one assessment per fixed
+  criterion using its original ID.
+- Limit each statement to 2 concise sentences. Prioritise significance over
+  quantity; return empty lists when no items are supported.
+- Cite necessary, exact publication IDs without duplicates.
+- Cite supporting publications for all publication-derived claims.
+- Every synthesised finding must have supporting citations.
+- Empty citations are permitted for collection-level metrics,
+  unavailable evidence or non-applicable assessments when no
+  specific publication supports the statement.
+"""
+
 
 load_dotenv()
-client = OpenAI()
+client: OpenAI | None = None
 
-ADAPTIVE_ASSESSMENT_INSTRUCTIONS = SYNTHESIS_INSTRUCTIONS + """
 
-ADAPTIVE WORKFLOW — VERIFICATION AND SYNTHESIS IN ONE RESPONSE:
-- The supplied screening key_findings and gaps_by_subquestion are provisional
-  publication-level extracts, NOT independently established facts.
-- First compare each provisional finding and gap with that publication's title
-  and abstract. Discard contradicted or unsupported extracts; qualify overstatements,
-  population mismatches, outcome mismatches and causal claims. Do not assume a
-  screening relevance score proves a finding is supported.
-- Then synthesise the verified or appropriately qualified extracts across the
-  supplied publications. Do not repeat the same finding as multiple claims.
-- Use the abstracts to check the screening extracts, NOT to redo exhaustive
-  publication-level extraction. This verification and synthesis are one API call.
-- An evidence gap means evidence missing or insufficient IN THE RETRIEVED SAMPLE
-  relative to the original research question or a subquestion. It is not a
-  claim that the broader literature lacks evidence.
-- A limitation means a methodological, measurement, population, setting or
-  generalisability constraint that affects confidence in a reported finding.
-  Do not duplicate the same statement in both gaps and limitations: express
-  distinct implications where warranted.
-- Recommendations must address supported gaps or limitations, not speculative
-  literature-wide absences. Cite the publications that establish the concern.
-- Retrieval associations indicate search targets, not demonstrated support for
-  a subquestion. Coverage counts are operational context, not sufficiency proof.
-- Keep the EXACT baseline output categories and citation rules. Return only
-  the structured synthesis; do not expose internal verification notes.
-"""
+def _get_client() -> OpenAI:
+    global client
+    if client is None:
+        client = OpenAI()
+    return client
+
+
+def validate_assessment_output(result: EvidenceAssessment, topic_ids: set[str],
+                               constraint_ids: set[str], publication_ids: set[str]) -> None:
+    """Validate criterion and citation references against the supplied assessment inputs."""
+    for items, expected in ((result.topic_assessments, topic_ids),
+                            (result.constraint_assessments, constraint_ids)):
+        ids = [item.criterion_id for item in items]
+        if len(ids) != len(expected) or set(ids) != expected:
+            raise ValueError("Assessment must include each fixed criterion exactly once")
+    if result.required_evidence_assessment.criterion_id != "E1":
+        raise ValueError("Required evidence assessment must use E1")
+    statements = [*result.topic_assessments, *result.constraint_assessments,
+                  result.required_evidence_assessment, result.treatment_type_assessment,
+                  result.executive_summary, *result.synthesised_findings,
+                  *result.evidence_strengths, *result.evidence_limitations,
+                  *result.evidence_gaps, result.consistency_assessment,
+                  *result.future_recommendations]
+    for item in statements:
+        if set(item.citation_ids) - publication_ids:
+            raise ValueError("Assessment cites an unknown publication ID")
+        if len(item.citation_ids) != len(set(item.citation_ids)):
+            raise ValueError("Duplicate citation IDs in assessment statement")
+    if any(not item.citation_ids for item in result.synthesised_findings):
+        raise ValueError("Synthesised findings require publication citations")
 
 
 def evaluate_assessment(
-    plan: ResearchPlan,
+    research_question: str,
+    analysis: dict,
     publications: list[dict],
-    publication_mappings: dict[str, list[str]],
-    coverage_counts: dict[str, int],
-    execution_status: str,
+    coverage: dict,
     tracker: APIUsageTracker | None = None,
 ) -> EvidenceAssessment | None:
-    """One final LLM call; screened extracts are checked against their abstracts."""
-    sqids = [sq.id for sq in plan.subquestions]
-    if len(sqids) != len(set(sqids)):
-        raise ValueError("Duplicate subquestion IDs")
-    if set(publication_mappings) - set(sqids):
-        raise ValueError("Unknown subquestion IDs in publication mappings")
-    if set(coverage_counts) != set(sqids):
-        raise ValueError("Coverage counts must include exactly the planned subquestions")
-    by_id = {p["publication_id"]: p for p in publications}
-    if len(by_id) != len(publications):
-        raise ValueError("Duplicate publication IDs")
-    if any((p.get("relevance_score") or 0) < 3 for p in publications):
-        raise ValueError("Only screened-relevant publications may be assessed")
-    for sqid in sqids:
-        mapped = publication_mappings.get(sqid, [])
-        if set(mapped) - set(by_id):
-            raise ValueError(f"Unknown mapped publication for {sqid}")
-        if coverage_counts[sqid] != len(set(mapped)):
-            raise ValueError(f"Coverage count inconsistent with mappings for {sqid}")
+    """Consume serialized fixed criteria, relevant publications and final coverage.
 
+    Caller supplies Controller-selected relevant publications and the final
+    CoverageSnapshot.model_dump(mode='json'). No coverage is recalculated.
+    """
     if not publications:
         return None
-    for publication in publications:
-        for field in ('title', 'abstract'):
-            value = publication.get(field)
-            if not isinstance(value, str) or not value.strip():
-                raise ValueError(f'Assessment verification requires a nonempty {field} for every publication.')
-
+    topics = analysis["topics"]
+    constraints = analysis["constraints"]
+    evidence = analysis["required_evidence"]
+    if not isinstance(evidence, str) or not evidence.strip():
+        raise ValueError("Required evidence must be supplied")
+    topic_ids = {t["topic_id"] for t in topics}
+    constraint_ids = {c["constraint_id"] for c in constraints}
+    expected = topic_ids | constraint_ids | {"E1"}
+    if not topics or len(expected) != len(topics) + len(constraints) + 1:
+        raise ValueError("Missing topics or duplicate criterion IDs")
+    coverage_ids = [c["criterion_id"] for c in coverage["criteria"]]
+    if len(coverage_ids) != len(expected) or set(coverage_ids) != expected:
+        raise ValueError("Final coverage must contain every fixed criterion exactly once")
+    publication_ids = {p["publication_id"] for p in publications}
+    if len(publication_ids) != len(publications):
+        raise ValueError("Duplicate publication IDs")
+    if any(p.get("is_relevant") is not True for p in publications):
+        raise ValueError("Only Controller-selected relevant publications may be assessed")
+    fields = ("publication_id", "title", "abstract", "screening_basis",
+              "topic_matches", "constraint_matches", "evidence_match",
+              "key_findings", "publication_gaps", "research_methodology",
+              "treatment_type", "treatment_types", "relevance_score", "relevance_category")
     context = {
-        "research_question": plan.research_question,
-        "subquestions": [sq.model_dump() for sq in plan.subquestions],
-        "coverage_counts": coverage_counts,
-        "execution_status": execution_status,
-        "publications": [
-            {
-                "publication_id": p["publication_id"],
-                "title": p.get("title"),
-                "abstract": p.get("abstract"),
-                "key_findings": p.get("key_findings", []),
-                "gaps_by_subquestion": p.get("gaps_by_subquestion", {}),
-                "relevance_score": p.get("relevance_score"),
-                "retrieved_for_subquestion_ids": p.get("retrieved_for_subquestion_ids", []),
-            }
-            for p in publications
-        ],
+        "research_question": research_question,
+        "topics": topics,
+        "constraints": constraints,
+        "required_evidence": {"criterion_id": "E1", "description": evidence},
+        "coverage": coverage,
+        "publications": [{k: p[k] for k in fields if k in p} for p in publications],
     }
     if tracker is not None:
         tracker.check_budget()
-    response = client.responses.parse(
-        model="gpt-4o-mini",
-        input=[
-            {"role": "system", "content": ADAPTIVE_ASSESSMENT_INSTRUCTIONS},
-            {"role": "user", "content": json.dumps(context, ensure_ascii=False)},
-        ],
-        text_format=synthesis_response_format(publications),
+    response = _get_client().responses.parse(
+        model=ASSESSMENT_MODEL,
+        input=[{"role": "system", "content": ADAPTIVE_ASSESSMENT_INSTRUCTIONS},
+               {"role": "user", "content": json.dumps(context, ensure_ascii=False)}],
+        text_format=EvidenceAssessment,
         temperature=0,
+        reasoning={"effort": "none"},
+        service_tier="default",
     )
     if tracker is not None:
         tracker.record_openai_response(response)
-    if response.output_parsed is None:
+    result = response.output_parsed
+    if result is None:
         raise ValueError("Assessment Judge returned no parsed result")
-    return response.output_parsed
+    validate_assessment_output(result, topic_ids, constraint_ids, publication_ids)
+    return result

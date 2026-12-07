@@ -1,5 +1,5 @@
-"""Offline checks for current screening evaluator inputs and saved results."""
-from agent.screening_judge import BatchScreeningResult
+"""Offline checks for historical subquestion screening inputs and results."""
+from archive.legacy_screening_judge import BatchScreeningResult
 
 
 def validate_inputs(research_question, subquestions, publications):

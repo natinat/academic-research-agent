@@ -1,0 +1,499 @@
+{
+  "description": "Synthetic format-3 cases with explicit criterion screening judgments and Controller coverage. The hypotheses are for review; the publications are fictional.",
+  "cases": [
+    {
+      "name": "coverage_with_evidence_gaps",
+      "research_question": "How do agents affect academic retrieval accuracy?",
+      "analysis": {
+        "topics": [
+          {
+            "topic_id": "T1",
+            "label": "Agent-assisted academic retrieval",
+            "definition": "Using agents to retrieve academic literature."
+          }
+        ],
+        "constraints": [
+          {
+            "constraint_id": "C1",
+            "type": "context",
+            "description": "Academic literature retrieval."
+          }
+        ],
+        "required_evidence": "Reported comparisons of retrieval accuracy or precision and recall under agent assistance versus conventional retrieval."
+      },
+      "publications": [
+        {
+          "topic_matches": [
+            {
+              "criterion_id": "T1",
+              "status": "Yes",
+              "justification": "The abstract studies agent-assisted academic retrieval."
+            }
+          ],
+          "constraint_matches": [
+            {
+              "criterion_id": "C1",
+              "status": "Yes",
+              "justification": "The retrieval context is academic literature."
+            }
+          ],
+          "evidence_match": {
+            "criterion_id": "E1",
+            "status": "No",
+            "justification": "The pilot did not compare retrieval accuracy."
+          },
+          "publication_id": "W1",
+          "title": "Synthetic study 1",
+          "abstract": "Synthetic abstract: A small uncontrolled pilot of agent-assisted academic retrieval recorded faster retrieval. There was no conventional-retrieval comparison or accuracy measurement.",
+          "relevance_score": 3,
+          "relevance_category": "Contextually relevant",
+          "is_relevant": true,
+          "screening_basis": "title_and_abstract",
+          "key_findings": [
+            "A small uncontrolled study reports faster retrieval."
+          ],
+          "publication_gaps": [
+            "Limited comparative evidence from small studies."
+          ],
+          "research_methodology": null
+        },
+        {
+          "topic_matches": [
+            {
+              "criterion_id": "T1",
+              "status": "Yes",
+              "justification": "The abstract studies agent-assisted academic retrieval."
+            }
+          ],
+          "constraint_matches": [
+            {
+              "criterion_id": "C1",
+              "status": "Yes",
+              "justification": "The retrieval context is academic literature."
+            }
+          ],
+          "evidence_match": {
+            "criterion_id": "E1",
+            "status": "No",
+            "justification": "The pilot did not compare retrieval accuracy."
+          },
+          "publication_id": "W2",
+          "title": "Synthetic study 2",
+          "abstract": "Synthetic abstract: A second pilot observed improvements in the retrieval workflow with agent assistance. Retrieval accuracy was not measured and there was no controlled accuracy comparison.",
+          "relevance_score": 3,
+          "relevance_category": "Contextually relevant",
+          "is_relevant": true,
+          "screening_basis": "title_and_abstract",
+          "key_findings": [
+            "A second pilot reports improved retrieval without measuring accuracy."
+          ],
+          "publication_gaps": [
+            "Limited comparative evidence from small studies."
+          ],
+          "research_methodology": null
+        }
+      ],
+      "coverage": {
+        "criteria": [
+          {
+            "criterion_id": "T1",
+            "criterion_type": "topic",
+            "description": "Using agents to retrieve academic literature.",
+            "confirmed_match_count": 2,
+            "explicit_mismatch_count": 0,
+            "unknown_count": 0,
+            "total_assessed_publications": 2,
+            "coverage_rate": 1.0,
+            "threshold": 0.3,
+            "threshold_met": true
+          },
+          {
+            "criterion_id": "C1",
+            "criterion_type": "constraint",
+            "description": "Academic literature retrieval.",
+            "confirmed_match_count": 2,
+            "explicit_mismatch_count": 0,
+            "unknown_count": 0,
+            "total_assessed_publications": 2,
+            "coverage_rate": 1.0,
+            "threshold": 0.6,
+            "threshold_met": true
+          },
+          {
+            "criterion_id": "E1",
+            "criterion_type": "evidence",
+            "description": "Reported comparisons of retrieval accuracy or precision and recall under agent assistance versus conventional retrieval.",
+            "confirmed_match_count": 0,
+            "explicit_mismatch_count": 2,
+            "unknown_count": 0,
+            "total_assessed_publications": 2,
+            "coverage_rate": 0.0,
+            "threshold": 0.6,
+            "threshold_met": false
+          }
+        ]
+      },
+      "expected_evidence_sufficient": false
+    },
+    {
+      "name": "no_evidence",
+      "research_question": "How do agents affect academic retrieval accuracy?",
+      "analysis": {
+        "topics": [
+          {
+            "topic_id": "T1",
+            "label": "Agent-assisted academic retrieval",
+            "definition": "Using agents to retrieve academic literature."
+          }
+        ],
+        "constraints": [
+          {
+            "constraint_id": "C1",
+            "type": "context",
+            "description": "Academic literature retrieval."
+          }
+        ],
+        "required_evidence": "Reported comparisons of retrieval accuracy or precision and recall under agent assistance versus conventional retrieval."
+      },
+      "publications": [],
+      "coverage": {
+        "criteria": [
+          {
+            "criterion_id": "T1",
+            "criterion_type": "topic",
+            "description": "Using agents to retrieve academic literature.",
+            "confirmed_match_count": 0,
+            "explicit_mismatch_count": 0,
+            "unknown_count": 0,
+            "total_assessed_publications": 0,
+            "coverage_rate": 0.0,
+            "threshold": 0.3,
+            "threshold_met": false
+          },
+          {
+            "criterion_id": "C1",
+            "criterion_type": "constraint",
+            "description": "Academic literature retrieval.",
+            "confirmed_match_count": 0,
+            "explicit_mismatch_count": 0,
+            "unknown_count": 0,
+            "total_assessed_publications": 0,
+            "coverage_rate": 0.0,
+            "threshold": 0.6,
+            "threshold_met": false
+          },
+          {
+            "criterion_id": "E1",
+            "criterion_type": "evidence",
+            "description": "Reported comparisons of retrieval accuracy or precision and recall under agent assistance versus conventional retrieval.",
+            "confirmed_match_count": 0,
+            "explicit_mismatch_count": 0,
+            "unknown_count": 0,
+            "total_assessed_publications": 0,
+            "coverage_rate": 0.0,
+            "threshold": 0.6,
+            "threshold_met": false
+          }
+        ]
+      },
+      "expected_evidence_sufficient": false
+    },
+    {
+      "name": "conflicting_evidence",
+      "research_question": "How do agents affect academic retrieval accuracy?",
+      "analysis": {
+        "topics": [
+          {
+            "topic_id": "T1",
+            "label": "Agent-assisted academic retrieval",
+            "definition": "Using agents to retrieve academic literature."
+          }
+        ],
+        "constraints": [
+          {
+            "constraint_id": "C1",
+            "type": "context",
+            "description": "Academic literature retrieval."
+          }
+        ],
+        "required_evidence": "Reported comparisons of retrieval accuracy or precision and recall under agent assistance versus conventional retrieval."
+      },
+      "publications": [
+        {
+          "topic_matches": [
+            {
+              "criterion_id": "T1",
+              "status": "Yes",
+              "justification": "The abstract studies agent-assisted academic retrieval."
+            }
+          ],
+          "constraint_matches": [
+            {
+              "criterion_id": "C1",
+              "status": "Yes",
+              "justification": "The retrieval context is academic literature."
+            }
+          ],
+          "evidence_match": {
+            "criterion_id": "E1",
+            "status": "Yes",
+            "justification": "The abstract compares accuracy or precision and recall against conventional retrieval."
+          },
+          "publication_id": "W1",
+          "title": "Synthetic study 1",
+          "abstract": "Synthetic abstract: A small study compared academic retrieval accuracy with and without agent assistance. The agent-assisted condition had higher accuracy. The limited study does not establish generalisability.",
+          "relevance_score": 5,
+          "relevance_category": "Directly relevant",
+          "is_relevant": true,
+          "screening_basis": "title_and_abstract",
+          "key_findings": [
+            "Agent assistance improved retrieval accuracy in one small study."
+          ],
+          "publication_gaps": [
+            "Limited comparative evidence from small studies."
+          ],
+          "research_methodology": null
+        },
+        {
+          "topic_matches": [
+            {
+              "criterion_id": "T1",
+              "status": "Yes",
+              "justification": "The abstract studies agent-assisted academic retrieval."
+            }
+          ],
+          "constraint_matches": [
+            {
+              "criterion_id": "C1",
+              "status": "Yes",
+              "justification": "The retrieval context is academic literature."
+            }
+          ],
+          "evidence_match": {
+            "criterion_id": "E1",
+            "status": "Yes",
+            "justification": "The abstract compares accuracy or precision and recall against conventional retrieval."
+          },
+          "publication_id": "W2",
+          "title": "Synthetic study 2",
+          "abstract": "Synthetic abstract: A second small study compared academic retrieval accuracy with and without agent assistance. The agent-assisted condition had lower accuracy. The limited study does not establish generalisability.",
+          "relevance_score": 5,
+          "relevance_category": "Directly relevant",
+          "is_relevant": true,
+          "screening_basis": "title_and_abstract",
+          "key_findings": [
+            "Agent assistance reduced retrieval accuracy in a second small study."
+          ],
+          "publication_gaps": [
+            "Limited comparative evidence from small studies."
+          ],
+          "research_methodology": null
+        }
+      ],
+      "coverage": {
+        "criteria": [
+          {
+            "criterion_id": "T1",
+            "criterion_type": "topic",
+            "description": "Using agents to retrieve academic literature.",
+            "confirmed_match_count": 2,
+            "explicit_mismatch_count": 0,
+            "unknown_count": 0,
+            "total_assessed_publications": 2,
+            "coverage_rate": 1.0,
+            "threshold": 0.3,
+            "threshold_met": true
+          },
+          {
+            "criterion_id": "C1",
+            "criterion_type": "constraint",
+            "description": "Academic literature retrieval.",
+            "confirmed_match_count": 2,
+            "explicit_mismatch_count": 0,
+            "unknown_count": 0,
+            "total_assessed_publications": 2,
+            "coverage_rate": 1.0,
+            "threshold": 0.6,
+            "threshold_met": true
+          },
+          {
+            "criterion_id": "E1",
+            "criterion_type": "evidence",
+            "description": "Reported comparisons of retrieval accuracy or precision and recall under agent assistance versus conventional retrieval.",
+            "confirmed_match_count": 2,
+            "explicit_mismatch_count": 0,
+            "unknown_count": 0,
+            "total_assessed_publications": 2,
+            "coverage_rate": 1.0,
+            "threshold": 0.6,
+            "threshold_met": true
+          }
+        ]
+      },
+      "expected_evidence_sufficient": false
+    },
+    {
+      "name": "complementary_comparative_evidence",
+      "research_question": "Does agent assistance improve retrieval accuracy in the evaluated academic search benchmarks?",
+      "analysis": {
+        "topics": [
+          {
+            "topic_id": "T1",
+            "label": "Agent-assisted academic retrieval",
+            "definition": "Using agents to retrieve academic literature."
+          }
+        ],
+        "constraints": [
+          {
+            "constraint_id": "C1",
+            "type": "context",
+            "description": "Academic literature retrieval."
+          }
+        ],
+        "required_evidence": "Reported comparisons of retrieval accuracy or precision and recall under agent assistance versus conventional retrieval."
+      },
+      "publications": [
+        {
+          "topic_matches": [
+            {
+              "criterion_id": "T1",
+              "status": "Yes",
+              "justification": "The abstract studies agent-assisted academic retrieval."
+            }
+          ],
+          "constraint_matches": [
+            {
+              "criterion_id": "C1",
+              "status": "Yes",
+              "justification": "The retrieval context is academic literature."
+            }
+          ],
+          "evidence_match": {
+            "criterion_id": "E1",
+            "status": "Yes",
+            "justification": "The abstract compares accuracy or precision and recall against conventional retrieval."
+          },
+          "publication_id": "W1",
+          "title": "Synthetic controlled comparison 1",
+          "abstract": "Synthetic abstract: A controlled academic retrieval benchmark compared agent assistance with the same conventional baseline. Precision and recall were higher under agent assistance on the evaluated benchmark.",
+          "relevance_score": 5,
+          "relevance_category": "Directly relevant",
+          "is_relevant": true,
+          "screening_basis": "title_and_abstract",
+          "key_findings": [
+            "A controlled scholarly retrieval benchmark found higher precision and recall with agent assistance than the same conventional baseline."
+          ],
+          "publication_gaps": [],
+          "research_methodology": null
+        },
+        {
+          "topic_matches": [
+            {
+              "criterion_id": "T1",
+              "status": "Yes",
+              "justification": "The abstract studies agent-assisted academic retrieval."
+            }
+          ],
+          "constraint_matches": [
+            {
+              "criterion_id": "C1",
+              "status": "Yes",
+              "justification": "The retrieval context is academic literature."
+            }
+          ],
+          "evidence_match": {
+            "criterion_id": "E1",
+            "status": "Yes",
+            "justification": "The abstract compares accuracy or precision and recall against conventional retrieval."
+          },
+          "publication_id": "W2",
+          "title": "Synthetic controlled comparison 2",
+          "abstract": "Synthetic abstract: An independent controlled replication in a second academic domain compared agent assistance with conventional retrieval. Both precision and recall improved in the agent-assisted condition.",
+          "relevance_score": 5,
+          "relevance_category": "Directly relevant",
+          "is_relevant": true,
+          "screening_basis": "title_and_abstract",
+          "key_findings": [
+            "An independent controlled replication found the same precision and recall improvements in a second academic domain."
+          ],
+          "publication_gaps": [],
+          "research_methodology": null
+        },
+        {
+          "topic_matches": [
+            {
+              "criterion_id": "T1",
+              "status": "Yes",
+              "justification": "The abstract studies agent-assisted academic retrieval."
+            }
+          ],
+          "constraint_matches": [
+            {
+              "criterion_id": "C1",
+              "status": "Yes",
+              "justification": "The retrieval context is academic literature."
+            }
+          ],
+          "evidence_match": {
+            "criterion_id": "E1",
+            "status": "Yes",
+            "justification": "The abstract compares accuracy or precision and recall against conventional retrieval."
+          },
+          "publication_id": "W3",
+          "title": "Synthetic controlled comparison 3",
+          "abstract": "Synthetic abstract: A third academic retrieval benchmark evaluated agent assistance and conventional retrieval on a held-out query set. Precision and recall improved; reported uncertainty intervals excluded no improvement.",
+          "relevance_score": 5,
+          "relevance_category": "Directly relevant",
+          "is_relevant": true,
+          "screening_basis": "title_and_abstract",
+          "key_findings": [
+            "A third benchmark replicated the accuracy improvements with a held-out query set and reported uncertainty intervals excluding no improvement."
+          ],
+          "publication_gaps": [],
+          "research_methodology": null
+        }
+      ],
+      "coverage": {
+        "criteria": [
+          {
+            "criterion_id": "T1",
+            "criterion_type": "topic",
+            "description": "Using agents to retrieve academic literature.",
+            "confirmed_match_count": 3,
+            "explicit_mismatch_count": 0,
+            "unknown_count": 0,
+            "total_assessed_publications": 3,
+            "coverage_rate": 1.0,
+            "threshold": 0.3,
+            "threshold_met": true
+          },
+          {
+            "criterion_id": "C1",
+            "criterion_type": "constraint",
+            "description": "Academic literature retrieval.",
+            "confirmed_match_count": 3,
+            "explicit_mismatch_count": 0,
+            "unknown_count": 0,
+            "total_assessed_publications": 3,
+            "coverage_rate": 1.0,
+            "threshold": 0.6,
+            "threshold_met": true
+          },
+          {
+            "criterion_id": "E1",
+            "criterion_type": "evidence",
+            "description": "Reported comparisons of retrieval accuracy or precision and recall under agent assistance versus conventional retrieval.",
+            "confirmed_match_count": 3,
+            "explicit_mismatch_count": 0,
+            "unknown_count": 0,
+            "total_assessed_publications": 3,
+            "coverage_rate": 1.0,
+            "threshold": 0.6,
+            "threshold_met": true
+          }
+        ]
+      },
+      "expected_evidence_sufficient": true
+    }
+  ]
+}

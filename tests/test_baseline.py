@@ -47,7 +47,7 @@ def test_baseline_full_workflow_and_outputs(tmp_path, services):
     get, factory, client = services
     destination = tmp_path / 'baseline'
     config = baseline.BaselineConfig(min_citations=5, year_from=2020, year_to=2025,
-                                     max_selected=1, max_results_per_query=4)
+                                     max_selected=1, openalex_page_size=4)
     state = baseline.run_baseline('Sleep question?', destination,
                                   queries=['routine sleep', 'screen time sleep'], config=config)
     assert state['execution']['status'] == 'completed'

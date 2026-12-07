@@ -1,4 +1,5 @@
 """Offline checks for paired orchestration; production workflows stay separate."""
+import csv
 import json
 from pathlib import Path
 from unittest.mock import Mock
@@ -12,8 +13,8 @@ from evaluation import run_comparison as comparison
 def runs(monkeypatch):
     calls = []
 
-    def adaptive(arguments):
-        calls.append(('adaptive', arguments))
+    def adaptive(arguments, *, configuration):
+        calls.append(('adaptive', arguments, configuration))
         directory = Path(arguments[arguments.index('--reports-dir') + 1])
         directory.mkdir()
         (directory / 'research_state_test.json').write_text(json.dumps({
@@ -49,7 +50,7 @@ def manifest(tmp_path):
 def test_matching_inputs_separate_outputs_and_manifest(tmp_path, runs):
     assert invoke(tmp_path, '--min-citations', '5', '--year-from', '2020',
                   '--year-to', '2025', '--max-api-calls', '12', '--max-tokens', '9000',
-                  '--max-results-per-query', '2', '--max-iterations', '2') == 0
+                  '--openalex-page-size', '2', '--max-iterations', '2') == 0
     assert [call[0] for call in runs] == ['adaptive', 'baseline']
     arguments = runs[0][1]
     question, options = runs[1][1:]
@@ -57,11 +58,18 @@ def test_matching_inputs_separate_outputs_and_manifest(tmp_path, runs):
     assert arguments[arguments.index('--question') + 1] == question
     assert '--structured-input' in arguments
     config = options['config']
+    adaptive_config = runs[0][2]
     for name in ('min_citations', 'year_from', 'year_to', 'max_api_calls',
-                 'max_tokens', 'max_results_per_query'):
-        assert int(arguments[arguments.index('--' + name.replace('_', '-')) + 1]) == getattr(config, name)
+                 'max_tokens', 'openalex_page_size'):
+        assert '--' + name.replace('_', '-') not in arguments
+        settings = adaptive_config.usage_limits if name in ('max_api_calls', 'max_tokens') else adaptive_config.retrieval_settings
+        assert getattr(settings, name) == getattr(config, name)
+    assert adaptive_config.usage_limits.max_iterations == 2
     assert options['queries'] == [question]
     saved = manifest(tmp_path)
+    adaptive_saved = saved['adaptive_settings']
+    assert adaptive_saved['usage_limits'] == adaptive_config.model_dump(mode='json')['usage_limits']
+    assert adaptive_saved['retrieval_settings'] == adaptive_config.model_dump(mode='json')['retrieval_settings']
     assert saved['runs']['adaptive']['status'] == 'coverage_met'
     assert saved['runs']['baseline']['status'] == 'completed'
     assert saved['runs']['adaptive']['execution']['api_calls'] == 9
@@ -70,6 +78,22 @@ def test_matching_inputs_separate_outputs_and_manifest(tmp_path, runs):
     assert Path(saved['runs']['baseline']['report_path']).read_text() == 'Baseline report'
     assert Path(saved['runs']['adaptive']['human_review_path']).name == 'human_review.csv'
     assert Path(saved['runs']['adaptive']['human_review_path']).is_file()
+
+
+def test_comparison_defaults_to_shared_adaptive_allowances(tmp_path, runs):
+    from agent.api_usage import UsageLimits
+    from agent.baseline import BaselineConfig
+    from agent.shared_state import RetrievalSettings
+
+    assert invoke(tmp_path) == 0
+    adaptive_config = runs[0][2]
+    paired_baseline = runs[1][2]['config']
+    assert adaptive_config.usage_limits == UsageLimits()
+    assert adaptive_config.usage_limits.max_iterations == 2
+    assert paired_baseline.max_api_calls == UsageLimits().max_api_calls
+    assert paired_baseline.max_tokens == UsageLimits().max_tokens
+    assert paired_baseline.openalex_page_size == RetrievalSettings().openalex_page_size
+    assert BaselineConfig().max_tokens == 60000 and BaselineConfig().openalex_page_size == 20
 
 
 def test_existing_adaptive_review_annotations_are_preserved(tmp_path):
@@ -84,6 +108,41 @@ def test_existing_adaptive_review_annotations_are_preserved(tmp_path):
     assert review.read_text() == 'Existing annotations'
 
 
+def test_current_adaptive_output_links_state_and_exports_version_three_claims(tmp_path):
+    source = tmp_path / 'research_state_test.json'
+    source.write_text(json.dumps({
+        'research_question': 'Question?',
+        'execution': {'status': 'completed'},
+        'draft_report': 'Draft',
+        'assessment_results': {'status': 'completed', 'model': 'gpt-6-luna', 'synthesis': {
+            'executive_summary': {'text': 'Supported summary', 'citation_ids': ['W1']},
+            'evidence_sufficient': False,
+            'evidence_gaps': [{'text': 'Collection gap', 'citation_ids': []}],
+        }},
+        'publications': [
+            {'publication_id': 'W1', 'is_relevant': True, 'abstract': 'Selected evidence'},
+            {'publication_id': 'W2', 'is_relevant': False, 'abstract': 'Excluded evidence'},
+        ],
+    }))
+    result = comparison._adaptive_outputs(tmp_path)
+    assert result['assessment_status'] == 'completed' and result['assessment_model'] == 'gpt-6-luna'
+    report = Path(result['report_path'])
+    assert report.name == 'report.md'
+    assert '[Supporting publication data](research_state_test.json)' in report.read_text()
+    with Path(result['human_review_path']).open(newline='') as file:
+        rows = list(csv.DictReader(file))
+    assert [row['kind'] for row in rows] == ['executive_summary', 'evidence_gaps']
+    assert all(row['evidence'] == 'W1: Selected evidence' and not row['score'] for row in rows)
+
+
+def test_adaptive_dispatch_uses_active_cli(monkeypatch):
+    from agent import main
+    active_main = Mock(return_value=0)
+    monkeypatch.setattr(main, 'main', active_main)
+    assert comparison.run_adaptive(['--structured-input']) == 0
+    active_main.assert_called_once_with(['--structured-input'])
+
+
 def test_predefined_queries_only_affect_baseline(tmp_path, runs):
     invoke(tmp_path, '--query', 'first search', '--query', 'second search')
     assert runs[1][2]['queries'] == ['first search', 'second search']
@@ -93,7 +152,7 @@ def test_predefined_queries_only_affect_baseline(tmp_path, runs):
 @pytest.mark.parametrize('extra', [
     ['--max-iterations', '0'], ['--max-api-calls', '1'], ['--min-citations', '-1'],
     ['--year-from', '2025', '--year-to', '2020'], ['--query', '   '],
-    ['--max-results-per-query', '101'],
+    ['--openalex-page-size', '101'],
 ])
 def test_invalid_settings_rejected_before_runs(tmp_path, runs, extra):
     with pytest.raises(SystemExit):
@@ -112,7 +171,7 @@ def test_existing_comparison_is_never_overwritten(tmp_path, runs):
 
 
 def test_adaptive_failure_still_runs_baseline(tmp_path, runs, monkeypatch):
-    def fail(arguments):
+    def fail(arguments, *, configuration):
         directory = Path(arguments[arguments.index('--reports-dir') + 1])
         directory.mkdir()
         (directory / 'failed_research_state_test.json').write_text(json.dumps({
@@ -129,7 +188,7 @@ def test_adaptive_failure_still_runs_baseline(tmp_path, runs, monkeypatch):
 
 
 def test_corrupt_adaptive_output_still_runs_baseline(tmp_path, runs, monkeypatch):
-    def fail(arguments):
+    def fail(arguments, *, configuration):
         directory = Path(arguments[arguments.index('--reports-dir') + 1])
         directory.mkdir()
         (directory / 'research_state_test.json').write_text('invalid json')
