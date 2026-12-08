@@ -9,7 +9,7 @@ from pydantic import (
     field_validator, model_validator,
 )
 
-from agent.api_usage import UsageLimits
+from agent.api_usage import DEFAULT_OPENALEX_PAGE_SIZE, UsageLimits
 from agent.assessment_judge import EvidenceAssessment
 from agent.baseline_report import BaselineSynthesis
 from agent.fixed_search import normal_doi, work_id
@@ -194,7 +194,8 @@ class CoverageDiagnostic(StateModel):
     unknown_count: Count
     total_assessed_publications: Count
     coverage_rate: float = Field(ge=0, le=1)
-    threshold: CoverageThreshold
+    threshold: CoverageThreshold | None = None
+    match_target: int | None = Field(default=None, ge=1, strict=True)
     threshold_met: bool
 
     @model_validator(mode="after")
@@ -205,8 +206,16 @@ class CoverageDiagnostic(StateModel):
         rate = self.confirmed_match_count / total if total else 0.0
         if not isclose(self.coverage_rate, rate, rel_tol=1e-9):
             raise ValueError("Coverage rate must equal the fraction of confirmed matches")
-        if self.threshold_met != (self.coverage_rate >= self.threshold):
-            raise ValueError("Coverage threshold flag must reflect the recorded coverage rate")
+        if self.match_target is not None:
+            if self.threshold is not None:
+                raise ValueError("Count-based coverage must not specify a rate threshold")
+            met = self.confirmed_match_count >= self.match_target
+        else:
+            if self.threshold is None:
+                raise ValueError("Legacy coverage requires a rate threshold")
+            met = self.coverage_rate >= self.threshold
+        if self.threshold_met != met:
+            raise ValueError("Coverage threshold flag must reflect the recorded target")
         return self
 
 
@@ -487,7 +496,7 @@ class ExecutionState(StateModel):
 
 class RetrievalSettings(StateModel):
     openalex_page_size: int = Field(
-        default=3, strict=True, ge=1, le=100,
+        default=DEFAULT_OPENALEX_PAGE_SIZE, strict=True, ge=1, le=100,
         validation_alias=AliasChoices("openalex_page_size", "max_results_per_query"),
     )
     min_citations: Count = 0
@@ -502,9 +511,6 @@ class RetrievalSettings(StateModel):
         if self.year_from is not None and self.year_to is not None and self.year_from > self.year_to:
             raise ValueError("year_from cannot exceed year_to")
         return self
-
-
-DEFAULT_OPENALEX_PAGE_SIZE = RetrievalSettings.model_fields["openalex_page_size"].default
 
 
 class AssessmentResult(StateModel):
@@ -522,6 +528,8 @@ class AssessmentResult(StateModel):
 
 
 class CollectionSettings(StateModel):
+    # None preserves historical percentage-based runs; active controller sets 2.
+    min_matches_per_criterion: int | None = Field(default=None, ge=1, strict=True)
     min_topic_coverage: CoverageThreshold = 0.30
     min_constraint_coverage: CoverageThreshold = 0.60
     min_evidence_coverage: CoverageThreshold = 0.60

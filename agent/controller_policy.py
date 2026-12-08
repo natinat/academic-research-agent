@@ -19,6 +19,7 @@ def criterion_coverage(state: ResearchState) -> CoverageSnapshot:
     """Calculate coverage from the distinct currently assessed publications."""
     assessed = [publication for publication in state.publications if publication.evidence_match is not None]
     settings = state.collection_settings
+    match_target = settings.min_matches_per_criterion
     criteria = [
         ("topic", topic.topic_id, topic.definition, settings.min_topic_coverage)
         for topic in state.research_topics
@@ -46,7 +47,10 @@ def criterion_coverage(state: ResearchState) -> CoverageSnapshot:
             criterion_id=identifier, criterion_type=kind, description=description,
             confirmed_match_count=yes, explicit_mismatch_count=counts[kind, identifier, "No"],
             unknown_count=counts[kind, identifier, "Unknown"], total_assessed_publications=total,
-            coverage_rate=rate, threshold=threshold, threshold_met=rate >= threshold,
+            coverage_rate=rate,
+            threshold=threshold if match_target is None else None,
+            match_target=match_target,
+            threshold_met=(yes >= match_target if match_target is not None else rate >= threshold),
         )
 
     return CoverageSnapshot(criteria=[diagnostic(*criterion) for criterion in criteria])
@@ -61,7 +65,7 @@ def requery_instructions(snapshot: CoverageSnapshot) -> list[str]:
         instructions.append(f"Target the underrepresented research topics ({topics}).")
     constraints = ", ".join(item.criterion_id for item in unmet if item.criterion_type == "constraint")
     if constraints:
-        instructions.append(f"Emphasize the required research constraints with low match rates ({constraints}).")
+        instructions.append(f"Emphasize the required research constraints with unmet coverage targets ({constraints}).")
     if any(item.criterion_type == "evidence" for item in unmet):
         instructions.append("Emphasize the type of relationship or outcome described in the required evidence.")
     return instructions

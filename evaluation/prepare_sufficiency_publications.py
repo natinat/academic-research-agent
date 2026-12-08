@@ -5,10 +5,11 @@ import csv
 import json
 from pathlib import Path
 
+from agent.api_usage import DEFAULT_OPENALEX_PAGE_SIZE
 from agent.baseline_report import spreadsheet_text
 from agent.openalex_retrieval import EXCLUDED_WORK_TYPES, retrieve_publications
 from agent.publication_validator import METADATA_FIELDS, canonical_publication, validate_publication
-from agent.shared_state import DEFAULT_OPENALEX_PAGE_SIZE, ResearchState
+from agent.shared_state import ResearchState
 
 COLUMNS = ("research_question", "retrieval_queries", *METADATA_FIELDS, "screening_basis", "eligible")
 

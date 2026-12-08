@@ -7,14 +7,14 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
-from agent.api_usage import UsageLimits
+from agent.api_usage import DEFAULT_OPENALEX_PAGE_SIZE, UsageLimits
 from agent.baseline import BaselineConfig, implementation_version, run_baseline
 from agent.controller import resolve_run_configuration
 from agent.fixed_search import prepare_queries
 from agent.input_parser import ResearchInput
 from agent.baseline_report import save_adaptive_human_review
 from agent.report_write import write_report
-from agent.shared_state import CollectionSettings, DEFAULT_OPENALEX_PAGE_SIZE, RunConfiguration
+from agent.shared_state import CollectionSettings, RunConfiguration
 
 
 def run_adaptive(arguments, *, configuration: RunConfiguration | None = None):

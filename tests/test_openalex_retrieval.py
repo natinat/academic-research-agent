@@ -22,8 +22,10 @@ def tracker(limit=5):
 
 
 def test_production_fields_exclude_annotation_and_mislabel(monkeypatch):
-    monkeypatch.setattr(retrieval.requests, 'get', lambda *a, **k: response())
+    get = Mock(return_value=response())
+    monkeypatch.setattr(retrieval.requests, 'get', get)
     papers = retrieval.retrieve_publications('query', retry_delay=0)
+    assert get.call_args.kwargs['params']['per_page'] == 10
     assert len(papers) == 1
     assert papers[0]['abstract'] == 'hello world'
     assert not {'research_question', 'human_relevance_score', 'human_relevant'} & papers[0].keys()

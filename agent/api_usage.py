@@ -4,6 +4,13 @@
 from dataclasses import dataclass
 
 
+DEFAULT_OPENALEX_PAGE_SIZE = 10
+
+# Preserve the standalone baseline's historical allowances.
+BASELINE_OPENALEX_PAGE_SIZE = 20
+BASELINE_MAX_TOKENS = 60_000
+
+
 class BudgetExceededError(Exception):
     """Raised when the agent cannot make another API call."""
     pass
@@ -11,9 +18,9 @@ class BudgetExceededError(Exception):
 
 @dataclass
 class UsageLimits:
-    max_iterations: int = 2
+    max_iterations: int = 3
     max_api_calls: int = 20
-    max_tokens: int = 15000
+    max_tokens: int = 100_000
 
 
 class APIUsageTracker:

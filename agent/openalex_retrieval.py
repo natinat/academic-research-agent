@@ -11,6 +11,11 @@ from typing import Literal
 import requests
 from dotenv import load_dotenv
 
+if __package__:
+    from agent.api_usage import DEFAULT_OPENALEX_PAGE_SIZE
+else:
+    from api_usage import DEFAULT_OPENALEX_PAGE_SIZE
+
 load_dotenv()
 
 OPENALEX_URL = "https://api.openalex.org/works"
@@ -109,7 +114,7 @@ def truncate_abstract(abstract, max_words=MAX_ABSTRACT_WORDS):
 
 def retrieve_publications(
     query,
-    max_results=50,
+    max_results=DEFAULT_OPENALEX_PAGE_SIZE,
     min_citations=0,
     year_from=None,
     year_to=None,

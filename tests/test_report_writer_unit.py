@@ -91,20 +91,20 @@ def test_coverage_uses_latest_iteration_and_escapes_table_labels(state):
     assert "**Coverage thresholds met:** 1/2" in report
     assert f"| T1 — Search \\| screening methods | `{'█' * 15}{'░' * 5}` 75% | 30% |" in report
     assert f"| E1 — Comparative evidence | `{'█' * 5}{'░' * 15}` 25% | 60% |" in report
-    assert "**Coverage insufficient:** E1 — Comparative evidence." in report
+    assert "**Operational coverage targets unmet:** E1 — Comparative evidence." in report
 
 
 def test_assessment_sufficiency_is_independent_of_coverage(state):
     criteria = state["iteration_history"][-1]["coverage_after"]["criteria"]
     criteria[-1].update(coverage_rate=0.6, threshold_met=True)
     report = write_report(state)
-    assert "**Coverage sufficient.**" in report
+    assert "**Operational coverage targets met.**" in report
     assert "**Evidence sufficiency:** Insufficient." in report
 
     criteria[-1].update(coverage_rate=0.25, threshold_met=False)
     state["assessment_results"]["synthesis"]["evidence_sufficient"] = True
     report = write_report(state)
-    assert "**Coverage insufficient:** E1 — Comparative evidence." in report
+    assert "**Operational coverage targets unmet:** E1 — Comparative evidence." in report
     assert "**Evidence sufficiency:** Sufficient." in report
 
 
@@ -178,3 +178,26 @@ def test_writer_does_not_mutate_state(state):
     before = deepcopy(state)
     write_report(state)
     assert state == before
+
+
+def test_count_based_coverage_displays_fixed_targets_and_diagnostic_rates(state):
+    criteria = state["iteration_history"][-1]["coverage_after"]["criteria"]
+    criteria[0].update(confirmed_match_count=3, total_assessed_publications=4,
+                       match_target=2, threshold=None, coverage_rate=0.75, threshold_met=True)
+    criteria[1].update(confirmed_match_count=1, total_assessed_publications=4,
+                       match_target=2, threshold=None, coverage_rate=0.25, threshold_met=False)
+    report = write_report(state)
+    assert "**Coverage thresholds met:** 1/2" in report
+    assert r"| T1 — Search \| screening methods | 3/4 (75%) | 2 matches |" in report
+    assert "| E1 — Comparative evidence | 1/4 (25%) | 2 matches |" in report
+    assert "**Operational coverage targets unmet:** E1 — Comparative evidence." in report
+
+    # A low diagnostic rate does not invalidate a satisfied count target.
+    criteria[0].update(total_assessed_publications=20, coverage_rate=0.15)
+    criteria[1].update(confirmed_match_count=2, total_assessed_publications=20,
+                       coverage_rate=0.1, threshold_met=True)
+    report = write_report(state)
+    assert "**Coverage thresholds met:** 2/2" in report
+    assert "| E1 — Comparative evidence | 2/20 (10%) | 2 matches |" in report
+    assert "**Operational coverage targets met.**" in report
+    assert "**Evidence sufficiency:** Insufficient." in report

@@ -123,12 +123,12 @@ def by_id(snapshot):
 
 
 def test_planner_analysis_precedes_verbatim_q0_and_no_requery_is_needed(services):
-    services.searches.append([paper(1, abstract=None, cited_by_count=0)])
+    services.searches.append([paper(1, abstract=None, cited_by_count=0), paper(2)])
     state = controller.ResearchController().run(QUESTION)
     row, = state.iteration_history
     assert row.search_strategy == "Q0"
     assert row.search.query == QUESTION and row.query_attempts[0].api_calls == 0
-    assert services.visits == ["planner_analysis", ("retrieval", QUESTION), ("W1",)]
+    assert services.visits == ["planner_analysis", ("retrieval", QUESTION), ("W1", "W2")]
     assert state.execution.termination_reason == "collection_target_met"
     assert state.execution.api_calls == 4 and state.execution.tokens_used == 29
     analysis_usage = state.execution.planner_analysis_usage
@@ -176,7 +176,7 @@ def test_individual_constraint_coverage_guides_requery(services):
     row, _ = state.iteration_history
     entries = by_id(row.coverage_after)
     assert all(item.total_assessed_publications == 2 for item in entries.values())
-    assert all(item.coverage_rate == 0.5 and item.threshold_met for key, item in entries.items() if key != "C2")
+    assert all(item.coverage_rate == 0.5 and not item.threshold_met for key, item in entries.items() if key != "C2")
     assert (entries["T1"].explicit_mismatch_count, entries["T1"].unknown_count) == (1, 0)
     assert (entries["T2"].explicit_mismatch_count, entries["T2"].unknown_count) == (0, 1)
     assert entries["C2"].coverage_rate == 0 and not entries["C2"].threshold_met
@@ -184,14 +184,15 @@ def test_individual_constraint_coverage_guides_requery(services):
     assert state.publications[2].screening_basis == "not_assessable"
     request, = services.plans
     assert request.coverage_diagnostics == row.coverage_after
-    assert "required research constraints with low match rates (C2)" in state.iteration_history[1].selection_reason
+    assert "required research constraints with unmet coverage targets (C1, C2)" in state.iteration_history[1].selection_reason
     counts = state.retrieval_metrics().relevance_category_counts
     assert counts["Partially relevant"] == 1 and counts["Directly relevant"] == 3
+    assert all(item.match_target == 2 and item.threshold_met for item in state.iteration_history[-1].coverage_after.criteria)
     assert state.execution.termination_reason == "collection_target_met"
 
 
 def test_requery_can_reuse_q2_and_receives_fixed_inputs_and_coverage(services):
-    services.searches.extend([[], [paper(1)], [paper(2)]])
+    services.searches.extend([[], [paper(1)], [paper(2), paper(3)]])
     services.answers["W1"] = {
         "topic_matches": [match("T1", "Yes"), match("T2", "No")],
         "evidence_match": match("E1", "No"),
@@ -201,7 +202,7 @@ def test_requery_can_reuse_q2_and_receives_fixed_inputs_and_coverage(services):
     assert [row.search_strategy for row in state.iteration_history] == ["Q0", "Q2", "Q2"]
     assert all(item.coverage_rate == 0 and item.total_assessed_publications == 0 for item in first.coverage_after.criteria)
     assert third.coverage_before == second.coverage_after
-    assert by_id(third.coverage_after)["T2"].coverage_rate == 0.5
+    assert by_id(third.coverage_after)["T2"].coverage_rate == pytest.approx(2 / 3)
     assert by_id(third.coverage_after)["E1"].threshold_met
     assert state.execution.termination_reason == "collection_target_met"
     assert services.visits.count("planner_analysis") == 1 and len(services.plans) == 2
@@ -211,7 +212,7 @@ def test_requery_can_reuse_q2_and_receives_fixed_inputs_and_coverage(services):
     assert context["research_topics"] == TOPICS and context["research_constraints"] == CONSTRAINTS
     assert context["required_evidence"] == REQUIRED
     assert request.coverage_diagnostics == third.coverage_before
-    assert "underrepresented research topics (T2)" in third.selection_reason
+    assert "underrepresented research topics (T1, T2)" in third.selection_reason
     assert "relationship or outcome" in third.selection_reason
 
     assert services.plans[0].coverage_diagnostics == first.coverage_after
@@ -234,8 +235,8 @@ def test_stops_when_individual_targets_pass_without_joint_coverage(services):
     first, = state.iteration_history
     snapshot = first.coverage_after
     entries = by_id(snapshot)
-    assert entries["T2"].coverage_rate == 0.6 and entries["T2"].threshold == 0.3
-    assert entries["E1"].coverage_rate == entries["E1"].threshold == 0.6
+    assert entries["T2"].coverage_rate == 0.6 and entries["T2"].match_target == 2
+    assert entries["E1"].coverage_rate == 0.6 and entries["E1"].match_target == 2
     assert entries["C1"].coverage_rate == entries["C2"].coverage_rate == 0.8
     assert all(item.threshold_met for item in snapshot.targets)
     assert set(snapshot.model_dump()) == {"criteria"}
@@ -245,7 +246,7 @@ def test_stops_when_individual_targets_pass_without_joint_coverage(services):
 
 def test_no_explicit_constraints_make_constraint_coverage_inapplicable(services):
     services.constraints = []
-    services.searches.append([paper(1)])
+    services.searches.append([paper(1), paper(2)])
     state = controller.ResearchController().run(QUESTION)
     assert state.research_constraints == ()
     row, = state.iteration_history
@@ -450,7 +451,7 @@ def test_assessment_budget_skip_preserves_screening_and_report(services):
 
 
 def test_assessment_failure_preserves_retrieval_termination_and_draft_report(services):
-    services.searches.append([paper(1)])
+    services.searches.append([paper(1), paper(2)])
     services.assess.side_effect = ValueError("private response")
     state = controller.ResearchController().run(QUESTION)
     assert state.execution.status == "failed"
@@ -506,17 +507,18 @@ def test_invalid_configuration_prevents_workflow_execution(services, overrides):
 
 
 def test_cli_and_direct_controller_resolve_the_same_defaults(services, tmp_path):
-    services.searches.extend([[], [], [], []])
+    services.searches.extend([] for _ in range(6))
     direct = controller.ResearchController().run(QUESTION)
     assert main.main(["--structured-input", "--question", QUESTION, "--reports-dir", str(tmp_path)]) == 0
     cli = ResearchState.model_validate_json(next(tmp_path.iterdir()).read_text())
 
-    assert cli.usage_limits == direct.usage_limits == UsageLimits()
-    assert cli.usage_limits.max_iterations == len(cli.iteration_history) == len(direct.iteration_history) == 2
+    assert cli.usage_limits == direct.usage_limits == UsageLimits(max_iterations=3, max_api_calls=20, max_tokens=100_000)
+    assert len(cli.iteration_history) == len(direct.iteration_history) == 3
     assert cli.execution.termination_reason == direct.execution.termination_reason == "iteration_limit_reached"
-    assert cli.collection_settings == direct.collection_settings == CollectionSettings()
+    assert cli.collection_settings == direct.collection_settings == CollectionSettings(min_matches_per_criterion=2)
     assert cli.retrieval_settings == direct.retrieval_settings
-    assert cli.retrieval_settings.openalex_page_size == RetrievalSettings().openalex_page_size
+    assert cli.retrieval_settings.openalex_page_size == RetrievalSettings().openalex_page_size == 10
+    assert [search["max_results"] for search in services.search_settings] == [10] * 6
 
 
 def test_direct_overrides_replace_fresh_state_defaults(services):
@@ -546,13 +548,13 @@ def test_cli_preserves_prevalidated_comparison_configuration(services, tmp_path)
     state = ResearchState.model_validate_json(next(tmp_path.iterdir()).read_text())
     assert state.usage_limits == configuration.usage_limits
     assert state.retrieval_settings == configuration.retrieval_settings
-    assert state.collection_settings == configuration.collection_settings
+    assert state.collection_settings == CollectionSettings(min_evidence_coverage=0.75, min_matches_per_criterion=2)
     assert services.search_settings[0]["max_results"] == 6
     assert services.search_settings[0]["year_from"] == 2015
 
 
 def test_cli_saves_assessment_and_draft_report_in_state(services, tmp_path):
-    services.searches.append([paper(1)])
+    services.searches.append([paper(1), paper(2)])
     code = main.main(["--structured-input", "--question", QUESTION, "--reports-dir", str(tmp_path),
                       "--work-type", "article", "--min-topic-coverage", "0.5", "--min-relevance-score", "5",
                       "--openalex-page-size", "7", "--max-iterations", "3", "--max-api-calls", "10",
@@ -632,3 +634,23 @@ def test_parser_failure_saves_the_resolved_run_configuration(services, monkeypat
     assert state.retrieval_settings.openalex_page_size == 9
     assert state.collection_settings.min_evidence_coverage == 0.75
     assert state.execution.failure_stage == "input_parser" and not services.visits
+
+
+def test_count_target_is_not_reduced_by_lower_match_rate(services):
+    services.searches.extend([[paper(1), paper(2)], [paper(3), paper(4), paper(5)]])
+    services.answers["W1"] = {"evidence_match": match("E1", "No")}
+    for pid in ("W3", "W4", "W5"):
+        services.answers[pid] = {
+            "topic_matches": [match("T1", "No"), match("T2", "No")],
+            "constraint_matches": [match("C1", "No"), match("C2", "No")],
+            "evidence_match": match("E1", "Yes" if pid == "W3" else "Unknown"),
+        }
+    state = controller.ResearchController(max_iterations=2).run(QUESTION)
+    first, second = state.iteration_history
+    before, after = by_id(first.coverage_after), by_id(second.coverage_after)
+    assert before["T1"].coverage_rate == 1.0
+    assert after["T1"].coverage_rate == 0.4
+    assert before["T1"].confirmed_match_count == after["T1"].confirmed_match_count == 2
+    assert before["T1"].threshold_met and after["T1"].threshold_met
+    assert not before["E1"].threshold_met and after["E1"].threshold_met
+    assert state.execution.termination_reason == "collection_target_met"

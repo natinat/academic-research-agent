@@ -9,7 +9,7 @@ from pathlib import Path
 from openai import OpenAI
 from pydantic import AliasChoices, BaseModel, ConfigDict, Field, model_validator
 
-from agent.api_usage import APIUsageTracker, BudgetExceededError, UsageLimits
+from agent.api_usage import BASELINE_MAX_TOKENS, BASELINE_OPENALEX_PAGE_SIZE, APIUsageTracker, BudgetExceededError, UsageLimits
 from agent.baseline_report import SYNTHESIS_INSTRUCTIONS, save_outputs, synthesis_response_format
 from agent.fixed_search import prepare_queries, select_publications
 from agent.openalex_retrieval import ALLOWED_WORK_TYPES, MAX_ABSTRACT_WORDS, retrieve_baseline_publications
@@ -39,12 +39,12 @@ class BaselineConfig(BaseModel):
     model: str = "gpt-4o-mini"
     max_queries: int = Field(default=4, ge=1, le=20)
     openalex_page_size: int = Field(
-        default=20, ge=1, le=100,
+        default=BASELINE_OPENALEX_PAGE_SIZE, ge=1, le=100,
         validation_alias=AliasChoices("openalex_page_size", "max_results_per_query"),
     )
     max_selected: int = Field(default=8, ge=1, le=8)
     max_api_calls: int = Field(default=UsageLimits.max_api_calls, ge=2)
-    max_tokens: int = Field(default=60000, ge=1)
+    max_tokens: int = Field(default=BASELINE_MAX_TOKENS, ge=1)
     max_output_tokens: int = Field(default=2000, ge=16)
     min_citations: int = Field(default=0, ge=0)
     year_from: int | None = Field(default=None, ge=1, le=9999)

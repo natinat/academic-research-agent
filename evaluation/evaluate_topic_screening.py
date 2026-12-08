@@ -12,11 +12,14 @@ from agent.baseline_report import spreadsheet_text
 from agent.planner import analyse_research_question
 from agent.publication_validator import validate_publication
 from agent.screening_judge import (
-    LEGACY_SCREENING_MODEL, SCREENING_MODEL, CriterionScreeningItem,
-    evaluate_criterion_screening_batch, evaluate_screening_batch,
+    SCREENING_MODEL, CriterionScreeningItem, evaluate_criterion_screening_batch,
 )
-from agent.shared_state import ResearchQuestionAnalysis, ResearchState, determine_screening_basis
+from agent.shared_state import (
+    ResearchQuestionAnalysis, ResearchState, determine_screening_basis, validate_retrieval_criteria,
+)
 from evaluation import screening_benchmark
+
+DEFAULT_BATCH_SIZE = 4
 
 INPUT_COLUMNS = (
     "publication_id", "research_question", "fixed_topics", "fixed_constraints", "screening_basis", "title", "abstract",
@@ -100,21 +103,16 @@ def _screen_criterion_sample(question, analysis, batch, tracker):
     ]
 
 
-def _screen_sample(question, analysis, publications):
+def _screen_sample(question, analysis, publications, *, batch_size=DEFAULT_BATCH_SIZE):
     counters = {"api_calls": 0, "tokens_used": 0}
     tracker = APIUsageTracker(counters, UsageLimits())
     rows, errors = [], []
     started = perf_counter()
-    for start in range(0, len(publications), 4):
-        batch = publications[start:start + 4]
+    for start in range(0, len(publications), batch_size):
+        batch = publications[start:start + batch_size]
         batch_started = perf_counter()
         try:
-            if analysis.required_evidence is not None:
-                screened = _screen_criterion_sample(question, analysis, batch, tracker)
-            else:
-                screened = evaluate_screening_batch(
-                    question, analysis.topics, batch, tracker, research_constraints=analysis.constraints,
-                ).results
+            screened = _screen_criterion_sample(question, analysis, batch, tracker)
         except Exception as error:
             errors.append({
                 "publication_ids": [work["publication_id"] for work in batch],
@@ -126,7 +124,7 @@ def _screen_sample(question, analysis, publications):
             rows.extend(item.model_dump() for item in screened)
     return {
         "research_question": question, **analysis.model_dump(mode="json"),
-        "model": SCREENING_MODEL if analysis.required_evidence is not None else LEGACY_SCREENING_MODEL,
+        "model": SCREENING_MODEL,
         "publications": rows, "errors": errors, "elapsed_seconds": perf_counter() - started, **counters,
     }
 
@@ -140,7 +138,9 @@ def main(argv=None) -> int:
         command = modes.add_parser(mode, help="Export offline review rows." if mode == "template" else
                                    "Run publication screening only on saved metadata.")
         command.add_argument("--state", type=Path, required=mode == "screen")
-        command.add_argument("--analysis", type=Path, help="Reviewed fixed topics and constraints for this question.")
+        command.add_argument("--analysis", type=Path, help="Reviewed topics, constraints and required evidence.")
+        if mode == "screen":
+            command.add_argument("--batch-size", type=int, default=DEFAULT_BATCH_SIZE)
     for command in modes.choices.values():
         command.add_argument("--output", type=Path, required=True)
     benchmark = modes.add_parser("benchmark", help="Compare criterion assessments with labelled synthetic cases.")
@@ -150,7 +150,10 @@ def main(argv=None) -> int:
     benchmark_mode.add_argument("--results", type=Path, help="Compare saved screening results offline.")
     benchmark_mode.add_argument("--live", action="store_true", help="Run the current Screening Judge with paid API calls.")
     benchmark.add_argument("--output", type=Path, help="Write results and reference comparisons to a new JSON file.")
+    benchmark.add_argument("--batch-size", type=int, default=DEFAULT_BATCH_SIZE)
     args = parser.parse_args(argv)
+    if args.mode in {"screen", "benchmark"} and args.batch_size < 1:
+        parser.error("--batch-size must be positive")
     if args.mode == "benchmark":
         question, analysis, works, reference = screening_benchmark.load_benchmark(args.input)
         if args.validate:
@@ -163,7 +166,7 @@ def main(argv=None) -> int:
             comparison = screening_benchmark.compare_results(question, analysis, reference, saved)
         with args.output.open("x", encoding="utf-8") as file:
             if saved is None:
-                results = _screen_sample(question, analysis, works)
+                results = _screen_sample(question, analysis, works, batch_size=args.batch_size)
                 comparison = screening_benchmark.compare_results(question, analysis, reference, results)
             else:
                 results = saved
@@ -185,8 +188,12 @@ def main(argv=None) -> int:
     if args.mode == "template":
         write_template(args.output, question, analysis, publications)
         return 0
+    try:
+        validate_retrieval_criteria(analysis.topics, analysis.constraints, analysis.required_evidence)
+    except ValueError as error:
+        parser.error(f"{error}. Supply reviewed criteria with --analysis for older states.")
     with args.output.open("x", encoding="utf-8") as file:
-        results = _screen_sample(question, analysis, publications)
+        results = _screen_sample(question, analysis, publications, batch_size=args.batch_size)
         json.dump(results, file, indent=2, ensure_ascii=False)
     return int(bool(results["errors"]))
 

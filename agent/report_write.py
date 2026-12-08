@@ -63,11 +63,14 @@ def _render_coverage(lines: list[str], state: dict) -> None:
         return
     met = sum(c.get("threshold_met") is True for c in criteria)
     lines.extend([f"**Coverage thresholds met:** {met}/{len(criteria)}", "",
-                  "| Criterion | Coverage (bar) | Threshold |", "|---|---|---:|"])
+                  "| Criterion | Confirmed matches / assessed (rate) | Target |", "|---|---|---:|"])
     for c in criteria:
         rate, threshold = c.get("coverage_rate"), c.get("threshold")
         label = f"{c.get('criterion_id', '')} — {c.get('description', '')}"
-        if isinstance(rate, (int, float)) and isinstance(threshold, (int, float)):
+        if c.get("match_target") is not None:
+            display = f"{c.get('confirmed_match_count', 0)}/{c.get('total_assessed_publications', 0)} ({rate:.0%})"
+            target = f"{c['match_target']} matches"
+        elif isinstance(rate, (int, float)) and isinstance(threshold, (int, float)):
             # Text bars render in ordinary Markdown without external dependencies.
             n = round(rate * 20)
             bar = "█" * n + "░" * (20 - n)
@@ -80,9 +83,9 @@ def _render_coverage(lines: list[str], state: dict) -> None:
              for c in criteria if c.get("threshold_met") is False]
     lines.append("")
     if met == len(criteria):
-        lines.append("**Coverage sufficient.**")
+        lines.append("**Operational coverage targets met.**")
     elif unmet:
-        lines.append("**Coverage insufficient:** " + "; ".join(unmet) + ".")
+        lines.append("**Operational coverage targets unmet:** " + "; ".join(unmet) + ".")
     else:
         lines.append("**Coverage status:** Not available.")
 

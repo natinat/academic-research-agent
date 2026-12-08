@@ -18,7 +18,7 @@ The current Assessment Judge returns criterion and treatment-type assessments, a
 
 ## Criterion-based screening evaluation
 
-The production Screening Judge uses GPT-6 Luna with reasoning effort `none`, temperature 0, and the standard service tier.
+The production Screening Judge uses GPT-6 Luna with reasoning effort `medium` and the standard service tier. It omits the temperature parameter, which the API rejects with this configuration.
 
 Use the [criterion annotation template](data/screening_topic_annotation_template.csv) or export a blind CSV from saved state. The CSV and model results use the same fixed topics, constraints, required evidence, and validator-assigned screening basis. To supply reviewed criteria explicitly, pass `--analysis fixed_analysis.json` to both commands. Include the exact `research_question`, `topics`, `constraints`, and `required_evidence`. Use an empty constraints list when applicable.
 
@@ -33,6 +33,8 @@ python -m evaluation.evaluate_topic_screening screen --state reports/research_st
 Record each topic and constraint in `human_topic_matches` and `human_constraint_matches` as a JSON list of objects with `criterion_id`, `status`, and `justification`. Use one object with the same fields for `human_evidence_match`. Use `Yes`, `No`, or `Unknown` independently for each criterion. Record only explicitly supported methodology. Ground up to three findings and two publication gaps in the available abstract, distinguishing reported limitations from information missing relative to the question. Title-only records leave findings and gaps empty. Samples with historical criteria lacking required evidence still use the earlier annotation columns.
 
 The separate paid `analyze-question` mode uses the Planner and saves the question, proposed topics, constraints, and required evidence for review. Each mode requires a new output file. Compare publication judgments using `publication_id`.
+
+Live `screen` requires fixed topics, constraints, and a required-evidence description. For historical states that lack those criteria, supply them with `--analysis` before screening. Offline `template` still exports the historical annotation columns for samples with no required evidence. Use `--batch-size N` with `screen` or `benchmark --live` to set the maximum publications per batch. The default is four.
 
 The [synthetic benchmark](criterion_screening_scenarios.json) covers positive, negative and null findings, a study protocol without results, partial age overlap, a geographical mismatch, and title-only, abstract-only and unassessable records. Benchmark reports compare statuses per criterion ID and aggregate agreement by criterion type. Missing or invalid responses are listed separately. Review extract quality and justifications against the text; status agreement is limited to these synthetic cases.
 
@@ -161,6 +163,10 @@ Qualitative fields remain blank for human review: RQ alignment, initial subquest
 ### Historical subquestion screening
 
 The subquestion screening commands in `archive/legacy_evaluation/` reproduce the historical judge with relevance scores and per-subquestion gaps. Use `evaluate_topic_screening` for current criterion-based screening.
+
+The older snapshots `archive/evaluate_screening.py`, `archive/evaluate_screening_sample.py`, and `archive/test_controller_mock.py` require a repository revision with their original subquestion-based screening or Controller APIs. Use the maintained `archive.legacy_evaluation` entry points for the archived subquestion protocol on this checkout. The later topic-and-constraint relevance-scoring contract is preserved in `archive/legacy_topic_screening_judge.py` with offline tests in `archive/legacy_tests/test_topic_screening_legacy.py`.
+
+The ontology screening prototype uses a pinned judge in `agent/Experiments/ontology_screening/experimental_judge.py`. That snapshot preserves the request contract of the recorded runs for experimental reruns.
 
 The synthetic evaluator retains the source abstracts and relevance/findings hypotheses but removes obsolete mapping and limitations expectations. Explicit retrieval associations are fixture inputs. It checks current scores, findings presence, gap keys and gap structure; semantic gap accuracy still requires human review. `--output` optionally writes a new JSON results file after each scenario. A failed automated hypothesis check produces exit code 1; malformed responses are rejected before writing a successful result.
 

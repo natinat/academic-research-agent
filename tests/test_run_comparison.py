@@ -89,7 +89,6 @@ def test_comparison_defaults_to_shared_adaptive_allowances(tmp_path, runs):
     adaptive_config = runs[0][2]
     paired_baseline = runs[1][2]['config']
     assert adaptive_config.usage_limits == UsageLimits()
-    assert adaptive_config.usage_limits.max_iterations == 2
     assert paired_baseline.max_api_calls == UsageLimits().max_api_calls
     assert paired_baseline.max_tokens == UsageLimits().max_tokens
     assert paired_baseline.openalex_page_size == RetrievalSettings().openalex_page_size

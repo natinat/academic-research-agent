@@ -5,10 +5,10 @@ from datetime import datetime
 from pathlib import Path
 from time import perf_counter
 
-from agent.api_usage import APIUsageTracker, UsageLimits
+from agent.api_usage import DEFAULT_OPENALEX_PAGE_SIZE, APIUsageTracker, UsageLimits
 from agent.controller import ResearchController, resolve_run_configuration
 from agent.input_parser import ResearchInput, parse_research_input
-from agent.shared_state import CollectionSettings, DEFAULT_OPENALEX_PAGE_SIZE, ResearchState, RunConfiguration
+from agent.shared_state import CollectionSettings, ResearchState, RunConfiguration
 
 
 def build_parser() -> argparse.ArgumentParser:
