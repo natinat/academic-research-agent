@@ -53,13 +53,19 @@ screening decisions or initiate retrieval.
 # Evidence grounding
 - Check screening findings and gaps against titles and abstracts. Discard
   unsupported extracts and qualify overstatements, scope and causal claims.
+- Verify that reported findings apply to the population, context and
+  other constraints specified in the research question. Independently
+  confirmed topic, constraint and evidence matches do not establish
+  that the findings jointly satisfy these criteria.
+- Do not attribute findings from an unmatched population or context
+  to the requested population or context.
 - Do not repeat publication-level screening or exhaustive extraction.
 - Missing information is not proof that an aspect was not investigated.
 - Use title-only records as context, not as evidence of reported findings.
 
 # Qualitative assessment
 1. Topics: Assess breadth and depth of findings for each topic.
-2. 2. Constraints: Assess applicability to each specified constraint.
+2. Constraints: Assess applicability to each specified constraint.
    Distinguish full and partial alignment and whether matching
    subgroup findings are reported.
    When assessing numerical constraints, consider both explicit
@@ -83,14 +89,14 @@ screening decisions or initiate retrieval.
    better. State when not applicable or not reported.
 5. Findings: Synthesise supported results, preserving context, qualifications
    and positive, negative and null findings.
-7. Limitations: Identify factors affecting confidence in or
+6. Limitations: Identify factors affecting confidence in or
    applicability of existing findings. Unlike gaps, limitations
    concern existing evidence. Avoid duplication across categories.
-8. Strengths: Identify supported evidence strengths, such as direct
+7. Strengths: Identify supported evidence strengths, such as direct
    measurement, sample size, complementary findings or methodological
    diversity. Do not merely repeat findings.
    Avoid expressing the same concern in both categories.
-9. Evidence sufficient: True only when the evidence supports a
+8. Evidence sufficient: True only when the evidence supports a
    qualified answer addressing the question and its scope.
    Coverage thresholds alone do not establish sufficiency.
 
@@ -102,6 +108,9 @@ screening decisions or initiate retrieval.
 - Evidence strengths: Up to 2 supported strengths.
 - Evidence limitations: Up to 2 limitations affecting confidence or applicability.
 - Evidence gaps: Up to 2 persistent gaps in the retrieved evidence.
+- State each substantive limitation or evidence gap once across both lists.
+  Merge overlapping points and retain their supporting citations. Keep distinct
+  limitations and gaps separate when they add information.
 - Consistency assessment: Describe agreement, contradictions or insufficient comparability in up to 2 sentences.
   Distinguish contradictory findings from insufficient comparability. Differences in populations, settings or
   methodologies do not alone establish inconsistency.
@@ -156,6 +165,8 @@ def validate_assessment_output(result: EvidenceAssessment, topic_ids: set[str],
             raise ValueError("Assessment cites an unknown publication ID")
         if len(item.citation_ids) != len(set(item.citation_ids)):
             raise ValueError("Duplicate citation IDs in assessment statement")
+    # A finding needs a traceable source. An absence of evidence across
+    # the collection may have no individual publication to cite.
     if any(not item.citation_ids for item in result.synthesised_findings):
         raise ValueError("Synthesised findings require publication citations")
 
@@ -190,6 +201,8 @@ def evaluate_assessment(
     publication_ids = {p["publication_id"] for p in publications}
     if len(publication_ids) != len(publications):
         raise ValueError("Duplicate publication IDs")
+    # Reject accidental inclusion of the full retrieval pool. Coverage uses
+    # all screened papers, but synthesis must respect the Controller selection.
     if any(p.get("is_relevant") is not True for p in publications):
         raise ValueError("Only Controller-selected relevant publications may be assessed")
     fields = ("publication_id", "title", "abstract", "screening_basis",

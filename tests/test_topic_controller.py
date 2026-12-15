@@ -1,11 +1,13 @@
 """Offline checks for criterion coverage and fixed search strategy."""
 
+from datetime import datetime, timedelta, timezone
+from hashlib import sha256
 from types import SimpleNamespace
 from unittest.mock import Mock
 
 import pytest
 
-from agent import controller, main, openalex_retrieval, planner
+from agent import controller, main, openalex_retrieval, planner, shared_state
 from agent.api_usage import UsageLimits
 from agent.assessment_judge import EvidenceAssessment
 from agent.controller_policy import cumulative_metrics, iteration_metrics, newly_relevant_ids
@@ -176,7 +178,7 @@ def test_individual_constraint_coverage_guides_requery(services):
     row, _ = state.iteration_history
     entries = by_id(row.coverage_after)
     assert all(item.total_assessed_publications == 2 for item in entries.values())
-    assert all(item.coverage_rate == 0.5 and not item.threshold_met for key, item in entries.items() if key != "C2")
+    assert all(item.coverage_rate == 0.5 and item.threshold_met for key, item in entries.items() if key != "C2")
     assert (entries["T1"].explicit_mismatch_count, entries["T1"].unknown_count) == (1, 0)
     assert (entries["T2"].explicit_mismatch_count, entries["T2"].unknown_count) == (0, 1)
     assert entries["C2"].coverage_rate == 0 and not entries["C2"].threshold_met
@@ -184,10 +186,11 @@ def test_individual_constraint_coverage_guides_requery(services):
     assert state.publications[2].screening_basis == "not_assessable"
     request, = services.plans
     assert request.coverage_diagnostics == row.coverage_after
-    assert "required research constraints with unmet coverage targets (C1, C2)" in state.iteration_history[1].selection_reason
+    assert "required research constraints with unmet coverage targets (C2)" in state.iteration_history[1].selection_reason
     counts = state.retrieval_metrics().relevance_category_counts
-    assert counts["Partially relevant"] == 1 and counts["Directly relevant"] == 3
-    assert all(item.match_target == 2 and item.threshold_met for item in state.iteration_history[-1].coverage_after.criteria)
+    # W1 has a constraint mismatch and W2 unknown evidence; W4 and W5 match every criterion.
+    assert counts == {"Fully relevant": 2, "Partially relevant": 2, "Not relevant": 0}
+    assert all(item.match_target == 1 and item.threshold_met for item in state.iteration_history[-1].coverage_after.criteria)
     assert state.execution.termination_reason == "collection_target_met"
 
 
@@ -212,7 +215,7 @@ def test_requery_can_reuse_q2_and_receives_fixed_inputs_and_coverage(services):
     assert context["research_topics"] == TOPICS and context["research_constraints"] == CONSTRAINTS
     assert context["required_evidence"] == REQUIRED
     assert request.coverage_diagnostics == third.coverage_before
-    assert "underrepresented research topics (T1, T2)" in third.selection_reason
+    assert "underrepresented research topics (T2)" in third.selection_reason
     assert "relationship or outcome" in third.selection_reason
 
     assert services.plans[0].coverage_diagnostics == first.coverage_after
@@ -235,8 +238,8 @@ def test_stops_when_individual_targets_pass_without_joint_coverage(services):
     first, = state.iteration_history
     snapshot = first.coverage_after
     entries = by_id(snapshot)
-    assert entries["T2"].coverage_rate == 0.6 and entries["T2"].match_target == 2
-    assert entries["E1"].coverage_rate == 0.6 and entries["E1"].match_target == 2
+    assert entries["T2"].coverage_rate == 0.6 and entries["T2"].match_target == 1
+    assert entries["E1"].coverage_rate == 0.6 and entries["E1"].match_target == 1
     assert entries["C1"].coverage_rate == entries["C2"].coverage_rate == 0.8
     assert all(item.threshold_met for item in snapshot.targets)
     assert set(snapshot.model_dump()) == {"criteria"}
@@ -252,7 +255,8 @@ def test_no_explicit_constraints_make_constraint_coverage_inapplicable(services)
     row, = state.iteration_history
     assert [item.criterion_type for item in row.coverage_after.criteria] == ["topic", "topic", "evidence"]
     assert state.execution.termination_reason == "collection_target_met"
-    assert state.publications[0].relevance_category == "Directly relevant"
+    assert state.publications[0].relevance_category == "Fully relevant"
+    assert state.publications[0].relevance_score == 2
 
 
 @pytest.mark.parametrize("raise_duplicate", [False, True])
@@ -310,7 +314,7 @@ def test_failed_rescreen_excludes_invalidated_assessment_from_current_metrics(se
     state = controller.ResearchController().run(QUESTION)
     first, second = state.iteration_history
     assert state.execution.termination_reason == "execution_failure"
-    assert first.screening["W1"].relevance_category == "Contextually relevant"
+    assert first.screening["W1"].relevance_category == "Not relevant"
     assert by_id(first.coverage_after)["E1"].total_assessed_publications == 1
     assert by_id(second.coverage_after)["E1"].total_assessed_publications == 0
     publication, = state.publications
@@ -339,8 +343,8 @@ def test_failed_later_screening_batch_preserves_completed_assessments(services):
     assert by_id(row.coverage_after)["E1"].total_assessed_publications == 4
     metrics = iteration_metrics(state, row)
     assert metrics["assessed_publications"] == 4 and metrics["not_assessable_publications"] == 0
-    assert metrics["relevance_category_counts"]["Directly relevant"] == 4
-    assert metrics["relevance_score_counts"][5] == 4
+    assert metrics["relevance_category_counts"]["Fully relevant"] == 4
+    assert metrics["relevance_score_counts"][2] == 4
     assert metrics["relevance_rate"] == 1.0
     assert ResearchState.model_validate_json(state.model_dump_json()) == state
 
@@ -352,17 +356,18 @@ def test_relevance_threshold_changes_selection_and_metrics_without_changing_cove
     services.answers["W2"] = {"constraint_matches": [match("C1", "No"), match("C2", "Yes")]}
 
     default = controller.ResearchController().run(QUESTION)
-    stricter = controller.ResearchController(min_relevance_score=4).run(QUESTION)
+    stricter = controller.ResearchController(min_relevance_score=2).run(QUESTION)
     assert default.execution.termination_reason == stricter.execution.termination_reason == "collection_target_met"
     assert default.iteration_history[0].coverage_after == stricter.iteration_history[0].coverage_after
-    assert [publication.relevance_score for publication in stricter.publications] == [3, 4, 5]
-    assert [publication.is_relevant for publication in default.publications] == [True, True, True]
-    assert [publication.is_relevant for publication in stricter.publications] == [False, True, True]
-    assert [publication.publication_id for publication in stricter.relevant_publications()] == ["W2", "W3"]
+    assert [publication.relevance_score for publication in stricter.publications] == [0, 1, 2]
+    assert [publication.is_relevant for publication in default.publications] == [False, True, True]
+    assert [publication.is_relevant for publication in stricter.publications] == [False, False, True]
+    assert [publication.publication_id for publication in default.relevant_publications()] == ["W2", "W3"]
+    assert [publication.publication_id for publication in stricter.relevant_publications()] == ["W3"]
     for metrics in (iteration_metrics(stricter, stricter.iteration_history[0]), cumulative_metrics(stricter)):
-        assert metrics["relevance_score_counts"] == {1: 0, 2: 0, 3: 1, 4: 1, 5: 1}
-        assert metrics["relevant_publications"] == 2 and metrics["not_relevant_publications"] == 1
-        assert metrics["relevance_rate"] == pytest.approx(2 / 3)
+        assert metrics["relevance_score_counts"] == {0: 1, 1: 1, 2: 1}
+        assert metrics["relevant_publications"] == 1 and metrics["not_relevant_publications"] == 2
+        assert metrics["relevance_rate"] == pytest.approx(1 / 3)
 
 
 def test_relevance_metrics_use_current_scores_and_count_newly_relevant_works_once(services):
@@ -375,6 +380,9 @@ def test_relevance_metrics_use_current_scores_and_count_newly_relevant_works_onc
             "constraint_matches": [match("C1", "No"), match("C2", "Yes")],
             "evidence_match": match("E1", "No"),
         } if basis == "title_only" else {},
+        "W2": lambda basis: {
+            "constraint_matches": [match("C1", "Unknown"), match("C2", "Yes")],
+        } if basis == "title_only" else {},
         "W3": {"evidence_match": match("E1", "No")},
         "W4": {"topic_matches": [match("T1", "Unknown"), match("T2", "No")]},
         "W5": {"constraint_matches": [match("C1", "No"), match("C2", "Yes")]},
@@ -383,29 +391,30 @@ def test_relevance_metrics_use_current_scores_and_count_newly_relevant_works_onc
     state = controller.ResearchController(openalex_page_size=5).run(QUESTION)
     first, second = state.iteration_history
     assert state.execution.termination_reason == "collection_target_met"
-    assert first.screening["W1"].relevance_category == "Marginally relevant"
-    assert first.screening["W1"].relevance_score == 2
+    assert first.screening["W1"].relevance_category == "Not relevant"
+    assert first.screening["W1"].relevance_score == 0
     assert first.screening["W1"].is_relevant is False
+    assert first.screening["W2"].relevance_category == "Partially relevant"
+    assert first.screening["W2"].relevance_score == 1
     assert newly_relevant_ids(state, first) == {"W2"}
-    assert newly_relevant_ids(state, second) == {"W1", "W3", "W5"}
+    assert newly_relevant_ids(state, second) == {"W1", "W5"}
 
     initial = iteration_metrics(state, first)
-    assert initial["mean_relevance_score"] == 3.5
+    assert initial["mean_relevance_score"] == 0.5
     assert initial["relevance_rate"] == 0.5
     assert initial["new_relevant_publications"] == 1
     follow_up = iteration_metrics(state, second)
     cumulative = cumulative_metrics(state)
     for metrics in (follow_up, cumulative):
-        assert metrics["mean_relevance_score"] == pytest.approx(3.6)
-        assert metrics["relevant_publications"] == 4
+        assert metrics["mean_relevance_score"] == pytest.approx(1.0)
+        assert metrics["relevant_publications"] == 3
         assert metrics["highly_relevant_publications"] == 2
-        assert metrics["relevance_rate"] == pytest.approx(0.8)
+        assert metrics["relevance_rate"] == pytest.approx(0.6)
         assert metrics["relevance_category_counts"] == {
-            "Directly relevant": 2, "Partially relevant": 1, "Contextually relevant": 1,
-            "Marginally relevant": 0, "Not relevant": 1,
+            "Fully relevant": 2, "Partially relevant": 1, "Not relevant": 2,
         }
-    assert follow_up["new_relevant_publications"] == 3
-    assert cumulative["new_relevant_publications"] == 4
+    assert follow_up["new_relevant_publications"] == 2
+    assert cumulative["new_relevant_publications"] == 3
 
 
 @pytest.mark.parametrize("limit,expected_iterations,expected_publications", [(1, 0, 0), (2, 1, 1)])
@@ -450,6 +459,17 @@ def test_assessment_budget_skip_preserves_screening_and_report(services):
     services.assess.assert_not_called()
 
 
+def assert_tracked_draft(state):
+    assert state.run_id is not None
+    assert state.run_started_at.utcoffset() == timedelta(0)
+    metadata = state.draft_report_metadata
+    assert metadata.report_id is not None
+    assert metadata.report_stage == "draft"
+    assert metadata.report_generated_at.utcoffset() == timedelta(0)
+    assert metadata.report_generated_at >= state.run_started_at
+    assert metadata.report_sha256 == sha256(state.draft_report.encode("utf-8")).hexdigest()
+
+
 def test_assessment_failure_preserves_retrieval_termination_and_draft_report(services):
     services.searches.append([paper(1), paper(2)])
     services.assess.side_effect = ValueError("private response")
@@ -461,6 +481,7 @@ def test_assessment_failure_preserves_retrieval_termination_and_draft_report(ser
     assert state.assessment_results.status == "failed" and state.assessment_results.usage.api_calls == 1
     assert state.relevant_publications()[0].publication_id == "W1"
     assert "Qualitative assessment unavailable (failed)." in state.draft_report
+    assert_tracked_draft(state)
     assert "private response" not in state.model_dump_json()
 
 
@@ -499,6 +520,7 @@ def test_invalid_threshold_prevents_external_calls(services, value):
     {"max_iterations": 0}, {"max_api_calls": 0}, {"max_tokens": 0}, {"max_iterations": True},
     {"openalex_page_size": 101}, {"openalex_page_size": 1.5},
     {"min_constraint_coverage": 0}, {"min_evidence_coverage": 1.01}, {"min_relevance_score": 6},
+    {"min_relevance_score": 3}, {"min_relevance_score": -1},
 ])
 def test_invalid_configuration_prevents_workflow_execution(services, overrides):
     with pytest.raises(ValueError):
@@ -506,16 +528,24 @@ def test_invalid_configuration_prevents_workflow_execution(services, overrides):
     assert not services.visits
 
 
+def test_cli_rejects_a_minimum_relevance_score_outside_the_scale(services, tmp_path):
+    with pytest.raises(SystemExit):
+        main.main(["--structured-input", "--question", QUESTION, "--reports-dir", str(tmp_path),
+                   "--min-relevance-score", "3"])
+    assert not services.visits
+
+
 def test_cli_and_direct_controller_resolve_the_same_defaults(services, tmp_path):
     services.searches.extend([] for _ in range(6))
     direct = controller.ResearchController().run(QUESTION)
+    assert_tracked_draft(direct)
     assert main.main(["--structured-input", "--question", QUESTION, "--reports-dir", str(tmp_path)]) == 0
-    cli = ResearchState.model_validate_json(next(tmp_path.iterdir()).read_text())
+    cli = ResearchState.model_validate_json(next(tmp_path.glob("research_state_*.json")).read_text())
 
     assert cli.usage_limits == direct.usage_limits == UsageLimits(max_iterations=3, max_api_calls=20, max_tokens=100_000)
     assert len(cli.iteration_history) == len(direct.iteration_history) == 3
     assert cli.execution.termination_reason == direct.execution.termination_reason == "iteration_limit_reached"
-    assert cli.collection_settings == direct.collection_settings == CollectionSettings(min_matches_per_criterion=2)
+    assert cli.collection_settings == direct.collection_settings == CollectionSettings(min_matches_per_criterion=1)
     assert cli.retrieval_settings == direct.retrieval_settings
     assert cli.retrieval_settings.openalex_page_size == RetrievalSettings().openalex_page_size == 10
     assert [search["max_results"] for search in services.search_settings] == [10] * 6
@@ -523,13 +553,17 @@ def test_cli_and_direct_controller_resolve_the_same_defaults(services, tmp_path)
 
 def test_direct_overrides_replace_fresh_state_defaults(services):
     initial = ResearchState(research_question=QUESTION)
+    initial.start_tracking()
+    identity = initial.run_id, initial.run_started_at
     services.searches.append([paper(1)])
     agent = controller.ResearchController(max_iterations=1, max_api_calls=7, max_tokens=50,
-                                          openalex_page_size=6, min_relevance_score=4)
+                                          openalex_page_size=6, min_relevance_score=2)
     result = agent.run(QUESTION, initial, min_citations=2, work_types=("article",))
     restored = ResearchState.model_validate_json(result.model_dump_json())
+    assert (restored.run_id, restored.run_started_at) == identity
+    assert_tracked_draft(restored)
     assert restored.usage_limits == UsageLimits(max_iterations=1, max_api_calls=7, max_tokens=50)
-    assert restored.collection_settings.min_relevance_score == 4
+    assert restored.collection_settings.min_relevance_score == 2
     assert restored.retrieval_settings.openalex_page_size == services.search_settings[0]["max_results"] == 6
     assert restored.retrieval_settings.min_citations == services.search_settings[0]["min_citations"] == 2
     assert restored.retrieval_settings.work_types == services.search_settings[0]["work_types"] == ("article",)
@@ -545,10 +579,10 @@ def test_cli_preserves_prevalidated_comparison_configuration(services, tmp_path)
     assert main.main([
         "--structured-input", "--question", QUESTION, "--reports-dir", str(tmp_path),
     ], configuration=configuration) == 0
-    state = ResearchState.model_validate_json(next(tmp_path.iterdir()).read_text())
+    state = ResearchState.model_validate_json(next(tmp_path.glob("research_state_*.json")).read_text())
     assert state.usage_limits == configuration.usage_limits
     assert state.retrieval_settings == configuration.retrieval_settings
-    assert state.collection_settings == CollectionSettings(min_evidence_coverage=0.75, min_matches_per_criterion=2)
+    assert state.collection_settings == CollectionSettings(min_evidence_coverage=0.75, min_matches_per_criterion=1)
     assert services.search_settings[0]["max_results"] == 6
     assert services.search_settings[0]["year_from"] == 2015
 
@@ -556,12 +590,12 @@ def test_cli_preserves_prevalidated_comparison_configuration(services, tmp_path)
 def test_cli_saves_assessment_and_draft_report_in_state(services, tmp_path):
     services.searches.append([paper(1), paper(2)])
     code = main.main(["--structured-input", "--question", QUESTION, "--reports-dir", str(tmp_path),
-                      "--work-type", "article", "--min-topic-coverage", "0.5", "--min-relevance-score", "5",
+                      "--work-type", "article", "--min-topic-coverage", "0.5", "--min-relevance-score", "2",
                       "--openalex-page-size", "7", "--max-iterations", "3", "--max-api-calls", "10",
                       "--max-tokens", "200", "--min-constraint-coverage", "0.4", "--min-evidence-coverage", "0.7",
                       "--min-citations", "2", "--year-from", "2015"])
     assert code == 0
-    file, = tmp_path.iterdir()
+    file, = tmp_path.glob("research_state_*.json")
     state = ResearchState.model_validate_json(file.read_text())
     assert state.research_question == QUESTION and state.retrieval_settings.work_types == ("article",)
     assert state.retrieval_settings.language == "en"
@@ -572,16 +606,43 @@ def test_cli_saves_assessment_and_draft_report_in_state(services, tmp_path):
     assert state.collection_settings.min_topic_coverage == 0.5
     assert state.collection_settings.min_constraint_coverage == 0.4
     assert state.collection_settings.min_evidence_coverage == 0.7
-    assert state.collection_settings.min_relevance_score == 5
+    assert state.collection_settings.min_relevance_score == 2
     assert state.usage_limits == UsageLimits(max_iterations=3, max_api_calls=10, max_tokens=200)
     assert services.assess.call_args.kwargs["tracker"].limits == state.usage_limits
     assert state.assessment_results.status == "completed"
     assert "## 1. Executive summary" in state.draft_report
+    assert_tracked_draft(state)
+
     replay = inputs_from_state(state)
     assert replay["research_question"] == state.research_question
     assert replay["analysis"] == services.assess.call_args.args[1]
     assert replay["publications"] == services.assess.call_args.args[2]
     assert replay["coverage"] == services.assess.call_args.args[3]
+
+
+def test_cli_repeat_runs_sort_by_utc_start_and_have_distinct_ids(services, monkeypatch, tmp_path):
+    first = datetime(2026, 1, 2, 3, 4, 5, 9, tzinfo=timezone.utc)
+    second = first + timedelta(microseconds=1)
+    clock = Mock()
+    clock.now.side_effect = [first, first, first, second, second, second]
+    monkeypatch.setattr(shared_state, "datetime", clock)
+    markdown = "# Résumé  \r\n\nΔ  \n"
+    monkeypatch.setattr(controller, "write_report", Mock(return_value=markdown))
+    for _ in range(2):
+        services.searches.append([paper(1), paper(2)])
+        assert main.main(["--structured-input", "--question", QUESTION, "--reports-dir", str(tmp_path)]) == 0
+
+    paths = sorted(tmp_path.glob("research_state_*.json"))
+    earlier, later = [ResearchState.model_validate_json(path.read_bytes()) for path in paths]
+    assert [earlier.run_started_at, later.run_started_at] == [first, second]
+    assert paths[0].name == f"research_state_20260102T030405000009Z_{earlier.run_id}.json"
+    assert paths[1].name == f"research_state_20260102T030405000010Z_{later.run_id}.json"
+    assert earlier.run_id != later.run_id
+    assert earlier.draft_report_metadata.report_id != later.draft_report_metadata.report_id
+    for state in (earlier, later):
+        assert state.draft_report == markdown
+        assert_tracked_draft(state)
+        assert "**Failed (review needed)** Report consistency" in state.final_report
 
 
 def test_budget_interrupts_a_retrieval_retry_and_records_the_attempt(services, monkeypatch):
@@ -615,30 +676,56 @@ def test_cli_parser_shares_budget_with_controller(services, monkeypatch, tmp_pat
     monkeypatch.setattr(main, "parse_research_input", parse)
     code = main.main(["--question", QUESTION, "--reports-dir", str(tmp_path), "--max-tokens", "5"])
     assert code == 0 and not services.visits
-    state = ResearchState.model_validate_json(next(tmp_path.iterdir()).read_text())
+    state = ResearchState.model_validate_json(next(tmp_path.glob("research_state_*.json")).read_text())
     assert state.execution.termination_reason == "budget_exhausted"
     assert state.execution.api_calls == 1 and state.execution.tokens_used == 5
     assert state.usage_limits.max_tokens == 5
 
 
 def test_parser_failure_saves_the_resolved_run_configuration(services, monkeypatch, tmp_path):
+    local = Mock()
+    monkeypatch.setattr(controller, "verify_draft", local)
+    lookup = Mock(side_effect=AssertionError("No draft to verify"))
+    monkeypatch.setattr(controller, "check_bibliography", lookup)
     parse = Mock(side_effect=RuntimeError("Parser unavailable"))
     monkeypatch.setattr(main, "parse_research_input", parse)
     assert main.main([
         "--question", QUESTION, "--reports-dir", str(tmp_path),
         "--max-api-calls", "8", "--openalex-page-size", "9", "--min-evidence-coverage", "0.75",
     ]) == 1
-    state = ResearchState.model_validate_json(next(tmp_path.iterdir()).read_text())
+    state = ResearchState.model_validate_json(next(tmp_path.glob("research_state_*.json")).read_text())
     assert state.usage_limits == parse.call_args.kwargs["tracker"].limits
     assert state.usage_limits.max_api_calls == 8
     assert state.retrieval_settings.openalex_page_size == 9
     assert state.collection_settings.min_evidence_coverage == 0.75
     assert state.execution.failure_stage == "input_parser" and not services.visits
+    assert state.run_id is not None
+    assert state.run_started_at.utcoffset() == timedelta(0)
+    assert state.draft_report is None
+    assert state.draft_report_metadata is None
+    assert state.verification_results is None
+    assert state.final_report is None and state.final_report_metadata is None
+    assert not list(tmp_path.glob("*.md"))
+    assert not list(tmp_path.glob("*.html"))
+    local.assert_not_called()
+    lookup.assert_not_called()
+
+
+def test_one_confirmed_match_per_criterion_stops_after_first_search(services):
+    services.searches.append([paper(1)])
+    state = controller.ResearchController().run(QUESTION)
+    first, = state.iteration_history
+    assert all(c.confirmed_match_count == c.match_target == 1 for c in first.coverage_after.targets)
+    assert state.execution.termination_reason == "collection_target_met"
+    assert not services.plans
+    assert "| 1 match |" in state.final_report
+    assert state.verification_results["report_consistency"]["status"] == "passed"
 
 
 def test_count_target_is_not_reduced_by_lower_match_rate(services):
     services.searches.extend([[paper(1), paper(2)], [paper(3), paper(4), paper(5)]])
     services.answers["W1"] = {"evidence_match": match("E1", "No")}
+    services.answers["W2"] = {"evidence_match": match("E1", "Unknown")}
     for pid in ("W3", "W4", "W5"):
         services.answers[pid] = {
             "topic_matches": [match("T1", "No"), match("T2", "No")],
@@ -654,3 +741,103 @@ def test_count_target_is_not_reduced_by_lower_match_rate(services):
     assert before["T1"].threshold_met and after["T1"].threshold_met
     assert not before["E1"].threshold_met and after["E1"].threshold_met
     assert state.execution.termination_reason == "collection_target_met"
+
+
+def test_crossref_timeout_preserves_saved_draft_and_local_checks(services, monkeypatch, tmp_path):
+    import requests
+
+    from agent import bibliographic_lookup
+
+    local = Mock(wraps=controller.verify_draft)
+    monkeypatch.setattr(controller, "verify_draft", local)
+    lookup = Mock(side_effect=requests.Timeout)
+    monkeypatch.setattr(bibliographic_lookup.requests, "get", lookup)
+    services.searches.append([paper(1, doi="10.1234/timeout"), paper(2)])
+    assert main.main(["--structured-input", "--question", QUESTION, "--reports-dir", str(tmp_path)]) == 0
+    state = ResearchState.model_validate_json(next(tmp_path.glob("research_state_*.json")).read_bytes())
+    audit = state.verification_results
+    local.assert_called_once()
+    assert_tracked_draft(state)
+    assert audit["run_id"] == str(state.run_id)
+    assert audit["report_id"] == str(state.draft_report_metadata.report_id)
+    assert audit["draft_integrity"]["status"] == "passed"
+    assert audit["citation_integrity"]["status"] == "not_checked"
+    assert audit["report_consistency"]["status"] == "passed"
+    assert audit["bibliography"]["run_id"] == audit["run_id"]
+    assert audit["bibliography"]["report_id"] == audit["report_id"]
+    assert audit["bibliography"]["api_calls"] == lookup.call_count == 1
+    reference, = audit["bibliography"]["references"]
+    assert reference["status"] == "could_not_verify"
+    assert reference["reason"] == "timeout"
+
+
+def test_final_report_preserves_draft_and_summarises_audit(services, tmp_path, capsys):
+    services.searches.append([paper(1), paper(2)])
+    assert main.main(["--structured-input", "--question", QUESTION, "--reports-dir", str(tmp_path)]) == 0
+    state_path, = tmp_path.glob("research_state_*.json")
+    report_path, = tmp_path.glob("report_*.md")
+    html_path, = tmp_path.glob("report_*.html")
+    assert html_path == report_path.with_suffix(".html")
+    output = capsys.readouterr().out
+    assert f"Final report: {report_path.resolve()}" in output
+    assert f"Final report HTML: {html_path.resolve()}" in output
+    html = html_path.read_text(encoding="utf-8")
+    assert "<h2>Verification summary</h2>" in html
+    assert "<h2>References</h2>" in html and "<h2>Bibliography</h2>" in html
+    assert "<table>" in html
+    assert 'class="review-marker"' in html
+    state = ResearchState.model_validate_json(state_path.read_bytes())
+    assert state.execution.status == "completed"
+    assert_tracked_draft(state)
+    assert report_path.read_bytes() == state.final_report.encode("utf-8")
+    assert f"]({state_path.name})" in state.final_report
+    assert f'href="{state_path.name}"' in html
+    assert state_path.name not in state.draft_report
+    assert sha256(report_path.read_bytes()).hexdigest() == state.final_report_metadata.report_sha256
+    assert state.final_report_metadata.report_stage == "final"
+    assert state.final_report_metadata.report_generated_at.utcoffset() == timedelta(0)
+    assert state.final_report_metadata.report_id != state.draft_report_metadata.report_id
+    assert state.verification_results["report_id"] == str(state.draft_report_metadata.report_id)
+    assert "Unverified draft" in state.draft_report
+    assert "## Verification summary" not in state.draft_report
+    assert "## Verification summary" in state.final_report
+    assert "**Passed** Draft integrity, Report consistency" in state.final_report
+    assert "**Skipped** Key-finding citations" in state.final_report
+    assert "Unverified draft" not in state.final_report
+    summary, lists = state.final_report.split("## References")
+    references, bibliography = lists.split("## Bibliography")
+    assert "Paper 1" in references and "Paper 2" not in references
+    assert "Paper 2" in bibliography and "Paper 1" not in bibliography
+    for label in ("References", "Bibliography"):
+        assert f"**{label}** 0/1 matched all four fields, 0 with conflicts, 1 unresolved." in summary
+    assert "Crossref unresolved (doi missing)" in bibliography
+    assert "Crossref unresolved" not in state.draft_report
+    assert "Crossref unresolved (doi missing)" in state.final_report
+
+
+def test_final_report_flags_conflicts_without_rewriting_draft(services, monkeypatch):
+    services.searches.append([paper(1), paper(2)])
+    monkeypatch.setattr(controller, "check_bibliography", Mock(return_value={
+        "references": [{
+            "publication_id": "W1", "doi": None, "status": "conflict_found",
+            "fields": {"authors": {"status": "conflict"}},
+        }],
+    }))
+    state = controller.ResearchController().run(QUESTION)
+    assert "**References** 0/1 matched" in state.final_report
+    assert "Crossref conflict (authors)" in state.final_report
+    assert "The evidence remains limited. [W1]" in state.final_report
+    assert "Crossref conflict" not in state.draft_report
+
+
+def test_verified_work_has_no_bibliography_warning(services, monkeypatch):
+    services.searches.append([paper(1), paper(2)])
+    monkeypatch.setattr(controller, "check_bibliography", Mock(return_value={
+        "references": [{"publication_id": "W1", "doi": "10.1234/example", "status": "verified"}],
+    }))
+    state = controller.ResearchController().run(QUESTION)
+    summary, references = state.final_report.split("## References")
+    assert "**References** 1/1 matched" in summary
+    assert "Paper 1" in references and "10.1234/example" in references
+    assert "Paper 2" not in references
+    assert "Crossref" not in references

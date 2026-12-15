@@ -4,14 +4,16 @@ from time import perf_counter
 
 from agent.api_usage import DEFAULT_OPENALEX_PAGE_SIZE, APIUsageTracker, BudgetExceededError, UsageLimits
 from agent.assessment_judge import ASSESSMENT_MODEL, EvidenceAssessment, evaluate_assessment
+from agent.bibliographic_lookup import check_bibliography
 from agent.controller_policy import classify_relevance, criterion_coverage, requery_instructions
 from agent.openalex_retrieval import EXCLUDED_WORK_TYPES, retrieve_publications
 from agent.planner import DuplicateQueryError, PlannerRequest, QueryPlan, analyse_research_question, plan_research, _query_key
 from agent.publication_validator import canonical_publication, canonical_work_id, validate_publication
-from agent.report_write import write_report
+from agent.report_verify import verify_draft
+from agent.report_write import correct_draft, write_final_report, write_report
 from agent.screening_judge import SCREENING_MODEL, CriterionScreeningResult, evaluate_criterion_screening_batch
 from agent.shared_state import (
-    CRITERION_POLICY_VERSION, AssessmentResult, CollectionSettings, IterationRecord,
+    CRITERION_POLICY_VERSION, RELEVANCE_SCORE_BY_CATEGORY, AssessmentResult, CollectionSettings, IterationRecord,
     IterationUsage, Publication, QueryAttempt, ResearchQuestionAnalysis, ResearchState,
     RetrievalSettings, RunConfiguration, ScreeningObservation, SearchRecord, UnidentifiedPublication,
     derive_relevance, validate_retrieval_criteria,
@@ -19,7 +21,7 @@ from agent.shared_state import (
 
 POLICY_VERSION = CRITERION_POLICY_VERSION
 SCREENING_BATCH_SIZE = 4
-MATCH_TARGET_PER_CRITERION = 2
+MATCH_TARGET_PER_CRITERION = 1
 _UNSET = object()
 
 
@@ -64,6 +66,8 @@ class ResearchController:
             **configuration.collection_settings.model_dump(),
             "min_matches_per_criterion": MATCH_TARGET_PER_CRITERION,
         })
+        if self.settings.min_relevance_score not in RELEVANCE_SCORE_BY_CATEGORY.values():
+            raise ValueError("Minimum relevance score must be 0, 1 or 2")
         self.retrieval_settings = configuration.retrieval_settings
         if planner_model is not None and not planner_model.strip():
             raise ValueError("planner_model must not be blank")
@@ -76,6 +80,7 @@ class ResearchController:
     def run(
         self, research_question: str, state: ResearchState | None = None, *,
         min_citations=_UNSET, year_from=_UNSET, year_to=_UNSET, work_types=_UNSET,
+        state_filename: str | None = None,
     ) -> ResearchState:
         """Return validated workflow state and its preliminary report, including partial runs."""
         retrieval_settings = self.retrieval_settings
@@ -91,9 +96,11 @@ class ResearchController:
                 research_question=research_question, usage_limits=self.limits,
                 retrieval_settings=retrieval_settings, collection_settings=self.settings,
             )
+        # Reusing a completed run would mix earlier search results and costs into this evaluation.
         if (state.research_question != research_question or state.execution.status != "not_started"
                 or state.iteration_history):
             raise ValueError("The controller requires fresh state matching the original research question")
+        state.start_tracking()
         state.retrieval_settings = retrieval_settings
         state.collection_settings = self.settings
         state.usage_limits = self.limits
@@ -112,6 +119,8 @@ class ResearchController:
             analysis_before = counters.copy()
             analysis_started = perf_counter()
             try:
+                # Analyse the question once so later searches can change wording while every
+                # publication is still judged against the same criteria.
                 analysis = self._llm_call(tracker, analyse_research_question, research_question)
                 validate_retrieval_criteria(analysis.topics, analysis.constraints, analysis.required_evidence)
             finally:
@@ -123,6 +132,8 @@ class ResearchController:
             state.research_topics, state.research_constraints = analysis.topics, analysis.constraints
             state.required_evidence = analysis.required_evidence
 
+            # Keep the original question as the first search so later refinements
+            # can be traced to gaps observed in the retrieved collection.
             for number in range(1, self.limits.max_iterations + 1):
                 tracker.check_budget()
                 strategy = "Q0" if number == 1 else "Q2"
@@ -152,6 +163,8 @@ class ResearchController:
                     self._screen(state, row, analysis, pending, tracker)
                     row.completed = True
                 finally:
+                    # Keep the coverage snapshot even after a partial failure so a reviewer
+                    # can distinguish missing evidence from unfinished screening.
                     row.coverage_after = criterion_coverage(state)
                     row.pending_screening_ids = [
                         p.publication_id for p in state.publications if p.validation and p.validation.eligible
@@ -163,6 +176,8 @@ class ResearchController:
                         elapsed_seconds=perf_counter() - iteration_started,
                     )
 
+                # Coverage decides whether to search again. Even when each criterion has a match,
+                # the combined evidence may still be too weak to answer the question.
                 instructions = requery_instructions(row.coverage_after)
                 if not instructions:
                     execution.termination_reason = "collection_target_met"
@@ -185,6 +200,8 @@ class ResearchController:
                 elapsed_seconds=perf_counter() - started,
             )
 
+        # A planned budget stop can leave usable evidence. A failed collection stage
+        # may leave an incomplete batch, so skip synthesis and report the failure.
         if execution.status == "failed":
             state.assessment_results = AssessmentResult(
                 status="skipped_retrieval", explanation="Evidence collection failed before assessment."
@@ -194,7 +211,20 @@ class ResearchController:
         execution.api_calls = counters["api_calls"]
         execution.tokens_used = counters["tokens_used"]
         execution.runtime_seconds = perf_counter() - started
-        state.draft_report = write_report(state.model_dump(mode="json"))
+        draft = write_report(state.model_dump(mode="json"))
+        if draft is not None:
+            # Verification must refer to the exact draft it inspected. Capture its
+            # identity before corrections can change the text.
+            state.record_draft_report(draft)
+            state.verification_results = {
+                **verify_draft(state),
+                "bibliography": check_bibliography(state),
+            }
+            corrected, corrections = correct_draft(state.model_dump(mode="json"))
+            state.verification_results["corrections"] = corrections
+            final = write_final_report(state.model_dump(mode="json"), corrected_draft=corrected,
+                                       state_filename=state_filename)
+            state.record_final_report(final)
         return ResearchState.model_validate(state.model_dump())
 
     @staticmethod
@@ -232,6 +262,7 @@ class ResearchController:
             options = {"model": self.planner_model} if self.planner_model is not None else {}
             plan = QueryPlan.model_validate(self._llm_call(tracker, plan_research, request, **options))
             attempt.query, attempt.justification = plan.query, plan.justification
+            # Repeating an equivalent query would spend retrieval budget without targeting a new gap.
             if _query_key(plan.query) not in {_query_key(query) for query in previous_queries}:
                 return plan
             attempt.outcome = "duplicate"
@@ -273,6 +304,8 @@ class ResearchController:
     def _validate_publications(state, row, returned):
         identified = []
         for rank, metadata in enumerate(returned, 1):
+            # Keep the original rank for audit purposes. Without a stable ID we cannot
+            # reliably link a screening decision to this result across searches.
             if canonical_work_id(metadata.get("publication_id")) is None:
                 row.search.unidentified.append(UnidentifiedPublication(
                     rank=rank, validation=validate_publication(metadata),
@@ -292,6 +325,8 @@ class ResearchController:
                 if not validation.eligible and publication.screening_basis is None:
                     publication.screening_basis = "not_assessable"
                     publication.screened_iteration = row.iteration
+            # A later search may supply a missing abstract. Admit newly eligible works
+            # while avoiding a second paid judgement for an already screened paper.
             if publication.validation and publication.validation.eligible and publication.screening_basis is None:
                 pending.append(publication)
         return pending
@@ -307,6 +342,7 @@ class ResearchController:
             state.execution.screening_model = SCREENING_MODEL
             result = CriterionScreeningResult.model_validate(result)
             by_id = {item.publication_id: item for item in result.results}
+            # Match by ID because the model can return papers in a different order.
             if len(result.results) != len(batch) or set(by_id) != {p.publication_id for p in batch}:
                 raise ValueError("Screening results do not match the requested batch")
             topic_ids = {topic.topic_id for topic in state.research_topics}
@@ -317,6 +353,8 @@ class ResearchController:
                 if item.screening_basis == "not_assessable":
                     raise ValueError("Eligible publications require a completed screening assessment")
                 item.validate_criterion_ids(topic_ids, constraint_ids)
+                # Keeping the threshold separate lets us compare inclusion rules offline
+                # using the same screening judgements.
                 category = classify_relevance(item)
                 score, relevant = derive_relevance(category, state.collection_settings.min_relevance_score)
                 observation = ScreeningObservation(
@@ -327,11 +365,15 @@ class ResearchController:
                 assessed.append((Publication.model_validate({
                     **publication.model_dump(), **observation.model_dump(), "screened_iteration": row.iteration,
                 }), observation))
+            # Validate the entire batch before updating shared state so one malformed
+            # response cannot leave only part of the batch marked as screened.
             for publication, observation in assessed:
                 state.publications[positions[publication.publication_id]] = publication
                 row.screening[publication.publication_id] = observation
 
     def _assess(self, state: ResearchState, tracker: APIUsageTracker) -> AssessmentResult:
+        # Coverage describes the whole collection. Restrict synthesis to selected
+        # papers so excluded records cannot supply findings.
         relevant = state.relevant_publications()
         if not relevant:
             return AssessmentResult(status="no_evidence")
@@ -349,6 +391,8 @@ class ResearchController:
                 state.iteration_history[-1].coverage_after.model_dump(mode="json"),
             )
             assessment = AssessmentResult(status="completed", synthesis=EvidenceAssessment.model_validate(result))
+        # Keep budget exhaustion distinct from an evidence judgement. A skipped
+        # assessment tells us nothing about whether the evidence was sufficient.
         except BudgetExceededError:
             return AssessmentResult(status="skipped_budget", explanation="No API budget remained for assessment.")
         except (Exception, KeyboardInterrupt) as error:

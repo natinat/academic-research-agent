@@ -13,8 +13,17 @@ Run package commands from the repository root. `--list`/`--validate` commands be
 | `evaluate_assessment` | Current Assessment Judge | Format-3 workbook inputs, cited synthesis and blank human review fields. |
 | `evaluate_evidence_sufficiency` | Current Assessment Judge | Criterion JSON scenarios or saved Controller state, with structured synthesis and usage. |
 | `run_comparison` | Current agent and fixed-search baseline | Matched inputs, separate outputs and claim-level human review. |
+| [Offline report verification](offline%20report%20verification/README.md) | Saved final Markdown | Digest validation, reproducible sampling, optional saved judge results and blinded human evaluation. |
 
 The current Assessment Judge returns criterion and treatment-type assessments, a cited executive summary, a sufficiency verdict, findings, strengths, limitations, gaps, consistency and recommendations. Coverage represents the screened set. Qualitative synthesis uses the relevant subset.
+
+## What counts as coverage
+
+The active Controller requires one confirmed `Yes` from a screened publication for **each** topic, explicit constraint and required evidence criterion. Neither `No` nor `Unknown` counts. A criterion with one match in ten passes. The rate is reported for context. Q2 targets criteria with zero matches, subject to the remaining retrieval budget and query rules.
+
+Different publications can satisfy different targets. Joint coverage counts unique publications with a confirmed match on every criterion. The Assessment Judge separately decides whether the relevant evidence supports a qualified answer. By default, the Controller selects publications scoring at least 3 on its 1–5 relevance scale.
+
+The [previous percentage-based inputs](data/legacy_percentage/) are preserved for historical comparisons. Use the original evaluator revision for those Planner scenarios. Saved-state assessment replay uses the coverage snapshot from the original run, including historical thresholds.
 
 ## Criterion-based screening evaluation
 
@@ -60,7 +69,9 @@ The [Planner scenarios](criterion_planner_scenarios.json) exercise question anal
 
 ## Current Assessment Judge evaluation
 
-Use the [format-3 workbook template](data/assessment_evaluation_template_v3.xlsx) or the [JSON scenarios](evidence_scenarios_v3.json). The workbook includes four synthetic examples with blank human ratings.
+Use the [format-3 workbook template](data/assessment_evaluation_template_v3.xlsx) or the [JSON scenarios](evidence_scenarios_v3.json). Both contain the same six synthetic cases. The workbook leaves model outputs and human ratings blank. Each case supplies only the publications the Controller would select: those with a matched topic whose required evidence is not explicitly mismatched. A complete live run makes four judge calls, because `no_evidence` and `coverage_with_evidence_gaps` have no selected publications and skip assessment. In `coverage_with_evidence_gaps`, the screened pilots match the topic and constraint but not the required evidence, so coverage shows the evidence gap without any publication reaching synthesis.
+
+Compare rows 6 and 7. Both meet every operational target with identical criterion counts. In `individual_targets_without_joint_evidence`, the academic benchmark measures only speed, so it is not selected; the selected accuracy comparison uses an unspecified collection and is partially relevant. In `one_direct_benchmark`, the selected academic study itself compares precision and recall and is fully relevant. The expected sufficiency judgments differ. These hypotheses guide review and are excluded from judge inputs.
 
 ```bash
 python -m evaluation.evaluate_assessment --input evaluation/data/assessment_evaluation_template_v3.xlsx --validate
@@ -75,6 +86,17 @@ python -m evaluation.evaluate_evidence_sufficiency --state reports/research_stat
 Workbook inputs use `research_question`, `scenario_description`, `analysis`, `coverage`, and `publications`. The last three cells contain JSON. Supply the original fixed criteria, the final Controller coverage snapshot, and the selected publication records with `is_relevant: true`, screening basis and all criterion assessments. Coverage may include more publications than the relevant subset. Title-only records must have empty findings and gaps. Use `--rows` to select workbook rows or `--case` to select JSON scenarios. The JSON runner also accepts a single input object with `research_question`, `analysis`, `coverage`, and `publications`.
 
 Both tools validate all selected inputs before live calls, preserve exact criterion and publication IDs, and check returned references. Empty evidence is recorded as `no_evidence` without a model call. Live outputs go to a new file, preserve human annotations, and record the model, usage, status and synthesis. Use the supplied abstracts to assess claim support and the sufficiency verdict manually. The synthetic hypotheses are review aids.
+
+## Final report evaluation and comparisons
+
+The comparison runner checks the SHA-256 digest of the adaptive final Markdown before copying its exact UTF-8 bytes to `adaptive/report.md`. This preserves corrections, relative state links, verification outcomes, References and Bibliography. The adaptive record in `comparison.json` includes the run ID, final report ID, stage and digest. A digest mismatch fails the adaptive comparison. Older draft-only snapshots are labelled `draft`. The claim-level CSV is derived from the assessment. Use the offline workbook to evaluate the statements actually displayed in the final report.
+
+```bash
+python "evaluation/offline report verification/export_batch.py" reports/my_run/research_state_*.json --output reports/review/batch.xlsx --seed 42
+python -m pytest -q "evaluation/offline report verification"
+```
+
+The exporter prepares joint groundedness and per-publication attribution checks, plus human-only synthesis review. It can import saved LLM judgments and produces a separate blinded copy. It makes no live calls. Default `python -m pytest -q` discovery includes these tests.
 
 ## Historical evaluations
 
@@ -198,7 +220,7 @@ Relevance precision/recall/F1 and 1–4 MAE retain the existing threshold of 3. 
 
 The following retain their historical judges, fixtures, rubrics and methodology. Their modules are safe to import; API calls occur only when executing `main()`.
 
-- `archive/evaluate_relevance.py` uses `archive.relevance_judge` (the historical 1–5 score), including its original result CSV path/overwrite behavior. It is not a benchmark of the current 1–4 Screening Judge.
+- `archive/evaluate_relevance.py` uses the historical 1–5 relevance judge and its original CSV output behaviour. The current Controller derives its 1–5 scores from individual criterion judgments.
 - The archived `evaluate_sufficiency`, `evaluate_sufficiency_test2`, `evaluate_sufficiency_consolidated` and `evaluate_sufficiency_revise_plan` scripts use `archive.sufficiency_judge`, which predicts legacy actions. Their expected decisions do not apply to the current post-loop Assessment Judge.
 - The [mock assessment responses](../archive/legacy_evaluation/mock_assessment_responses.json) and the copy in `evaluation/data/` are historical fixtures.
 - `prepare_sufficiency_publications` collects current OpenAlex candidate metadata with the Controller's language and type filters. Pass `--question`, optional reviewed `--query` values and a new `--output` CSV. It records query provenance and screening eligibility without making an LLM call.

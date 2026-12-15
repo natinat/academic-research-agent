@@ -5,11 +5,12 @@ Run from the repository root: python -m evaluation.run_comparison --help
 import argparse
 import json
 from datetime import datetime, timezone
+from hashlib import sha256
 from pathlib import Path
 
 from agent.api_usage import DEFAULT_OPENALEX_PAGE_SIZE, UsageLimits
 from agent.baseline import BaselineConfig, implementation_version, run_baseline
-from agent.controller import resolve_run_configuration
+from agent.controller import MATCH_TARGET_PER_CRITERION, resolve_run_configuration
 from agent.fixed_search import prepare_queries
 from agent.input_parser import ResearchInput
 from agent.baseline_report import save_adaptive_human_review
@@ -65,13 +66,28 @@ def _adaptive_outputs(directory):
             result['assessment_model'] = assessment['model']
     if payload.get('failure'):
         result['failure'] = payload['failure']
-    if state.get('draft_report'):
+    final = state.get('final_report')
+    metadata = state.get('final_report_metadata') or {}
+    if final is not None or metadata:
+        if not final or not state.get('run_id') or not metadata.get('report_id') or metadata.get('report_stage') != 'final':
+            raise ValueError('Missing final adaptive report or identity')
+        markdown = final.encode('utf-8')
+        if sha256(markdown).hexdigest() != metadata.get('report_sha256'):
+            raise ValueError('Adaptive final Markdown digest mismatch')
+        report_path = directory / 'report.md'
+        report_path.write_bytes(markdown)
+        result.update(report_path=str(report_path), run_id=state['run_id'],
+                      report_id=metadata['report_id'], report_stage=metadata['report_stage'],
+                      report_sha256=metadata['report_sha256'])
+    elif state.get('draft_report'):
+        # Older snapshots predate final rendering. Keep their comparison path explicit.
         report_path = directory / 'report.md'
         if 'status' in assessment:
             write_report(state, report_path, publication_data_path=state_path)
         else:
             report_path.write_text(state['draft_report'], encoding='utf-8')
         result['report_path'] = str(report_path)
+        result['report_stage'] = 'draft'
     review_path = directory / 'human_review.csv'
     if not review_path.exists():
         save_adaptive_human_review(state, review_path)
@@ -89,7 +105,8 @@ def main(argv=None):
         filters = request.model_dump(exclude={'research_question'})
         budget = UsageLimits(max_iterations=args.max_iterations, max_api_calls=args.max_api_calls, max_tokens=args.max_tokens)
         adaptive_config = resolve_run_configuration(
-            budget, CollectionSettings(), openalex_page_size=args.openalex_page_size, **filters,
+            budget, CollectionSettings(min_matches_per_criterion=MATCH_TARGET_PER_CRITERION),
+            openalex_page_size=args.openalex_page_size, **filters,
         )
         shared_limits = {
             'max_api_calls': adaptive_config.usage_limits.max_api_calls,

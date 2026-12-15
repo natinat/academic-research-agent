@@ -68,15 +68,42 @@ python -m agent.main --structured-input --question "How do bedtime routines affe
 
 The citation and year flags require structured input. Main-agent searches exclude editorials, letters, errata, other works, paratexts, and retraction notices. Repeat `--work-type` to restrict the remaining types. This optional allowlist runs on the returned OpenAlex page and keeps records whose type is unknown. The agent shares one budget across input parsing, question analysis, query formulation, retrieval, and screening. The Planner uses GPT-6 Luna for question analysis and defaults to it for Q2 formulation, with reasoning effort `none`, temperature 0, and the standard tier. The Controller records question analysis usage under `execution.planner_analysis_usage`. Override the Q2 model with `PLANNER_MODEL` or `--planner-model`.
 
-The CLI and Controller default to three retrieval iterations, 20 API calls, 100,000 tokens, and an OpenAlex page size of 10. Change these with `--max-iterations`, `--max-api-calls`, `--max-tokens`, and `--openalex-page-size`. Collection targets default to 30% confirmed matches per topic, 60% per explicit constraint, and 60% for the required evidence. Configure the targets with `--min-topic-coverage`, `--min-constraint-coverage`, and `--min-evidence-coverage`.
+The CLI and Controller default to three retrieval iterations, 20 API calls, 100,000 tokens, and an OpenAlex page size of 10. Change these with `--max-iterations`, `--max-api-calls`, `--max-tokens`, and `--openalex-page-size`. Each topic, explicit constraint and required evidence criterion needs one confirmed `Yes` from a screened publication. Different publications can satisfy different criteria. The CLI still accepts the legacy percentage settings, but they do not control when retrieval stops.
 
 The controller searches with the original question verbatim (Q0) without a Planner API call, then uses Q2 phrase search for any requery. Every main-agent search uses OpenAlex's English-language filter (`language:en`). Coverage fractions use distinct publications with current assessments. For Q2, the Planner receives the unchanged question, fixed topics and constraints, required evidence, structured coverage diagnostics, and previous queries. The Planner uses the Controller's threshold flags to focus on underrepresented topics, required constraints, or the relationship or outcome sought while retaining the original terms and scope.
 
 Retrieval stops for sufficient coverage when every applicable individual target passes. A duplicate Q2 query also ends retrieval. Use `--max-iterations` to allow follow-up searches within the API and token limits.
 
-The `criterion-coverage-v4` policy derives relevance from criterion assessments. Highly relevant scores 5, Partially relevant scores 4, Contextually relevant scores 3, Marginally relevant scores 2, and Not relevant scores 1. Scores of 3 or higher count as relevant by default. Use `--min-relevance-score` to change the cutoff for binary metrics and downstream publication selection. Coverage and retrieval stopping use the individual criterion matches and their coverage thresholds. Iteration and cumulative metrics include category counts, score counts, the mean score among assessed publications, counts of relevant, newly relevant and highly relevant publications, and the relevance rate. Earlier saved executions retain their original diagnostics and scores.
+The `criterion-coverage-v5` policy derives relevance from criterion assessments. Each question has one or more topics, zero or more constraints and exactly one required evidence criterion (`E1`). A publication's constraint matches are summarised as an alignment:
 
-The CLI writes a timestamped `research_state_<timestamp>.json` to `reports/` or `--reports-dir PATH`. It saves partial state on execution failures and budget stops. The state includes the collection reason, search and screening history, assessment status and the Markdown draft. The Assessment Judge uses the same run budget as retrieval and receives the relevant publications and final coverage snapshot. Assessment usage is recorded separately from the retrieval metrics shown in the report.
+| Alignment | Definition |
+| --- | --- |
+| All | All criteria return Yes. |
+| Partial | At least one criterion returns Yes, with remaining criteria returning No or Unknown. |
+| Unknown | No criterion returns Yes and at least one returns Unknown. |
+| None | All criteria return No. |
+
+| Topic matches | Constraint alignment | Evidence match | Category | Score |
+| --- | --- | --- | --- | --- |
+| At least one | All / No constraints | Yes | Fully relevant | 2 |
+| At least one | Partial / None / Unknown | Yes | Partially relevant | 1 |
+| At least one | Any | Unknown | Partially relevant | 1 |
+| At least one | Any | No | Not relevant | 0 |
+| None | Any | Any | Not relevant | 0 |
+
+- **2 – Fully relevant:** the required evidence and all applicable constraints are confirmed, with at least one topic match.
+- **1 – Partially relevant:** the required evidence is confirmed but constraints are not fully satisfied, or the evidence status is Unknown.
+- **0 – Not relevant:** no confirmed topic match, or the required evidence explicitly mismatches.
+
+Scores of 1 or higher count as relevant by default. Use `--min-relevance-score` (0, 1 or 2) to change the cutoff for binary metrics and downstream publication selection; 2 keeps only fully relevant publications. Coverage and retrieval stopping use the individual criterion matches and their coverage thresholds. Iteration and cumulative metrics include category counts, score counts, the mean score among assessed publications, counts of relevant, newly relevant and fully relevant publications (`highly_relevant_publications`), and the relevance rate. Earlier saved executions retain their original diagnostics and scores, including the five-level scale (5 to 1) and default minimum of 3 used by `criterion-coverage-v4`.
+
+The CLI saves each run in `reports/` or `--reports-dir PATH` as `research_state_<UTC start timestamp>_<run_id>.json`. The timestamp uses the fixed-width UTC format `YYYYMMDDTHHMMSSffffffZ` with six digits for microseconds, so filenames sort by run start time. A unique UUID distinguishes runs even when their timestamps match.
+
+The state records `run_id` and `run_started_at` before input parsing. When the Controller produces a draft, `draft_report_metadata` records its UUID (`report_id`), stage (`draft`), UTC generation time (`report_generated_at`) and SHA-256 digest (`report_sha256`) of the exact UTF-8 Markdown stored in `draft_report`. Input parsing failures retain the run details without a draft. Older saved states remain readable without these fields.
+
+The CLI saves partial state on execution failures and budget stops. The state includes the collection reason, search and screening history, assessment status and the Markdown draft. The Assessment Judge uses the same run budget as retrieval and receives the relevant publications and final coverage snapshot. Assessment usage is recorded separately from the retrieval metrics shown in the report.
+
+The final Markdown and HTML reports list cited works under **References** and other publications that passed screening for relevance under **Bibliography**. Citations used only in internal assessments do not count as report citations. The verification summary shows Crossref matches, conflicts and unresolved lookups separately for each list. Both lists share a 15-second lookup budget and one lookup per unique DOI, with key findings first, then other citations, then uncited works.
 
 Prior root-level `output.json` and `output.txt` snapshots remain preserved under `evaluation/data/`. Reports and new run snapshots are Git-ignored.
 

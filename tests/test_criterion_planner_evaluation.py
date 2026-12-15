@@ -6,6 +6,7 @@ from unittest.mock import Mock
 import pytest
 
 from agent import planner
+from agent.controller import MATCH_TARGET_PER_CRITERION
 from evaluation import evaluate_criterion_planner as evaluation
 
 
@@ -21,6 +22,21 @@ def test_default_cases_cover_analysis_q0_and_each_individual_gap(monkeypatch, ca
     assert "low_evidence_coverage: unmet coverage targets ['E1']" in printed
     analyse.assert_not_called()
     formulate.assert_not_called()
+
+
+def test_one_confirmed_match_satisfies_each_planner_target(tmp_path):
+    cases = evaluation.load_cases(evaluation.DEFAULT_INPUT)
+    for name in ("low_topic_coverage", "low_constraint_coverage", "low_evidence_coverage"):
+        targets = cases[name].coverage_diagnostics.targets
+        assert [t.confirmed_match_count for t in targets if not t.threshold_met] == [0]
+        assert all(t.match_target == MATCH_TARGET_PER_CRITERION == 1 and t.threshold is None for t in targets)
+        assert any(t.confirmed_match_count == 1 and t.threshold_met for t in targets)
+    data = json.loads(evaluation.DEFAULT_INPUT.read_text())
+    data["requeries"]["low_topic_coverage"]["T2"] = 1
+    path = tmp_path / "met.json"
+    path.write_text(json.dumps(data))
+    with pytest.raises(ValueError, match="Q2 requires an unmet coverage target"):
+        evaluation.load_cases(path)
 
 
 @pytest.mark.parametrize("query,accepted", [

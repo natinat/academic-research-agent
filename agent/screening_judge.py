@@ -296,6 +296,8 @@ def evaluate_criterion_screening_batch(
         basis = validation.screening_basis
         if not validation.eligible or basis == "not_assessable":
             raise ValueError("Criterion screening requires publications marked eligible with an assessable basis")
+        # Limit the judge to the validated text so missing metadata or earlier
+        # screening decisions cannot influence its judgement.
         pending[pid] = {
             "publication_id": pid,
             "title": publication.get("title") if basis != "abstract_only" else None,

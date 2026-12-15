@@ -7,8 +7,9 @@ from pathlib import Path
 
 from agent import planner
 from agent.api_usage import APIUsageTracker, UsageLimits
+from agent.controller import MATCH_TARGET_PER_CRITERION
 from agent.shared_state import (
-    EVIDENCE_CRITERION_ID, CollectionSettings, CoverageDiagnostic, CoverageSnapshot,
+    EVIDENCE_CRITERION_ID, CoverageDiagnostic, CoverageSnapshot,
     ResearchQuestionAnalysis, validate_retrieval_criteria,
 )
 
@@ -22,15 +23,14 @@ def load_cases(path: Path) -> dict[str, str | planner.PlannerRequest]:
     q0 = planner.PlannerRequest(research_question=data["research_question"], search_strategy="Q0")
     analysis = ResearchQuestionAnalysis.model_validate(data["fixed_analysis"])
     validate_retrieval_criteria(analysis.topics, analysis.constraints, analysis.required_evidence)
-    settings = CollectionSettings()
     criteria = {
-        topic.topic_id: ("topic", topic.definition, settings.min_topic_coverage) for topic in analysis.topics
+        topic.topic_id: ("topic", topic.definition) for topic in analysis.topics
     }
     criteria.update({
-        item.constraint_id: ("constraint", item.description, settings.min_constraint_coverage)
+        item.constraint_id: ("constraint", item.description)
         for item in analysis.constraints
     })
-    criteria[EVIDENCE_CRITERION_ID] = ("evidence", analysis.required_evidence, settings.min_evidence_coverage)
+    criteria[EVIDENCE_CRITERION_ID] = ("evidence", analysis.required_evidence)
     total = data["assessed_publications"]
     if type(total) is not int or total < 0:
         raise ValueError("assessed_publications must be a nonnegative integer")
@@ -40,7 +40,7 @@ def load_cases(path: Path) -> dict[str, str | planner.PlannerRequest]:
         if not name.strip() or name in cases or not isinstance(counts, dict) or counts.keys() != criteria.keys():
             raise ValueError(f"{name!r} must have a unique name and one count per fixed criterion")
         diagnostics = []
-        for identifier, (kind, description, threshold) in criteria.items():
+        for identifier, (kind, description) in criteria.items():
             confirmed = counts[identifier]
             if type(confirmed) is not int or not 0 <= confirmed <= total:
                 raise ValueError(f"{name}: invalid confirmed matches for {identifier}")
@@ -48,7 +48,8 @@ def load_cases(path: Path) -> dict[str, str | planner.PlannerRequest]:
             diagnostics.append(CoverageDiagnostic(
                 criterion_id=identifier, criterion_type=kind, description=description,
                 confirmed_match_count=confirmed, explicit_mismatch_count=0, unknown_count=total - confirmed,
-                total_assessed_publications=total, coverage_rate=rate, threshold=threshold, threshold_met=rate >= threshold,
+                total_assessed_publications=total, coverage_rate=rate,
+                match_target=MATCH_TARGET_PER_CRITERION, threshold_met=confirmed >= MATCH_TARGET_PER_CRITERION,
             ))
         snapshot = CoverageSnapshot(criteria=diagnostics)
         if all(item.threshold_met for item in snapshot.targets):

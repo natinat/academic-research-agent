@@ -195,7 +195,7 @@ def test_criterion_screening_accepts_findings_and_gaps_at_the_limits(monkeypatch
 
 
 @pytest.mark.parametrize("derived", [
-    {"relevance_category": "Highly relevant"}, {"relevance_score": 5}, {"is_relevant": True},
+    {"relevance_category": "Fully relevant"}, {"relevance_score": 2}, {"is_relevant": True},
 ])
 def test_criterion_screening_rejects_controller_derived_fields(monkeypatch, derived):
     mock_batch(monkeypatch, criterion_item(**derived))

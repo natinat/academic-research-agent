@@ -29,7 +29,7 @@ def assessment_input():
         "abstract": "The benchmark found improved retrieval accuracy.",
         "screening_basis": "title_and_abstract",
         "is_relevant": True,
-        "relevance_score": 4,
+        "relevance_score": 2,
         "key_findings": ["Improved retrieval accuracy."],
         "publication_gaps": ["No replication reported."],
         "treatment_types": ["Benchmark comparison"],

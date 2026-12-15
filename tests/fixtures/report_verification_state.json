@@ -1,0 +1,1393 @@
+{
+  "schema_version": 2,
+  "research_question": "How do bedtime routines and sleep habits affect sleep quality among children aged 6–12 years?",
+  "retrieval_settings": {
+    "openalex_page_size": 3,
+    "min_citations": 0,
+    "year_from": null,
+    "year_to": null,
+    "work_types": [],
+    "excluded_work_types": [
+      "editorial",
+      "letter",
+      "erratum",
+      "other",
+      "paratext",
+      "retraction"
+    ],
+    "language": "en"
+  },
+  "collection_settings": {
+    "min_topic_coverage": 0.3,
+    "min_constraint_coverage": 0.6,
+    "min_evidence_coverage": 0.6,
+    "min_relevance_score": 3
+  },
+  "usage_limits": {
+    "max_iterations": 2,
+    "max_api_calls": 20,
+    "max_tokens": 15000
+  },
+  "policy_version": "criterion-coverage-v4",
+  "execution": {
+    "iteration": 2,
+    "search_strategy": "Q2",
+    "api_calls": 8,
+    "tokens_used": 18177,
+    "runtime_seconds": 38.104101457996876,
+    "planner_analysis_usage": {
+      "api_calls": 1,
+      "tokens_used": 696,
+      "elapsed_seconds": 4.572813249993487
+    },
+    "retrieval_usage": {
+      "api_calls": 6,
+      "tokens_used": 10614,
+      "elapsed_seconds": 25.800973749996047
+    },
+    "screening_model": "gpt-6-luna",
+    "status": "completed",
+    "termination_reason": "iteration_limit_reached",
+    "failure_stage": null,
+    "error_type": null
+  },
+  "iteration_history": [
+    {
+      "iteration": 1,
+      "search_strategy": "Q0",
+      "selection_reason": "Original question verbatim.",
+      "known_issue_indices": [],
+      "search": {
+        "query": "How do bedtime routines and sleep habits affect sleep quality among children aged 6–12 years?",
+        "justification": "Original question verbatim.",
+        "outcome": "completed",
+        "request_attempts": 1,
+        "elapsed_seconds": 1.1822264590009581,
+        "publication_ids": [
+          "W2000642163",
+          "W2765083335",
+          "W2293264790"
+        ],
+        "unidentified": [],
+        "unmerged_publication_ids": [],
+        "error_type": null
+      },
+      "usage": {
+        "api_calls": 2,
+        "tokens_used": 4246,
+        "elapsed_seconds": 9.647375833999831
+      },
+      "completed": true,
+      "query_attempts": [
+        {
+          "strategy": "Q0",
+          "selection_reason": "Original question verbatim.",
+          "outcome": "accepted",
+          "query": "How do bedtime routines and sleep habits affect sleep quality among children aged 6–12 years?",
+          "justification": "Original question verbatim.",
+          "error_type": null,
+          "api_calls": 0
+        }
+      ],
+      "coverage_before": {
+        "criteria": [
+          {
+            "criterion_id": "T1",
+            "criterion_type": "topic",
+            "description": "Evidence about bedtime routines and their relationship with sleep quality among children aged 6–12 years.",
+            "confirmed_match_count": 0,
+            "explicit_mismatch_count": 0,
+            "unknown_count": 0,
+            "total_assessed_publications": 0,
+            "coverage_rate": 0.0,
+            "threshold": 0.3,
+            "threshold_met": false
+          },
+          {
+            "criterion_id": "T2",
+            "criterion_type": "topic",
+            "description": "Evidence about sleep habits and their relationship with sleep quality among children aged 6–12 years.",
+            "confirmed_match_count": 0,
+            "explicit_mismatch_count": 0,
+            "unknown_count": 0,
+            "total_assessed_publications": 0,
+            "coverage_rate": 0.0,
+            "threshold": 0.3,
+            "threshold_met": false
+          },
+          {
+            "criterion_id": "T3",
+            "criterion_type": "topic",
+            "description": "Evidence about sleep quality as the outcome associated with bedtime routines and sleep habits among children aged 6–12 years.",
+            "confirmed_match_count": 0,
+            "explicit_mismatch_count": 0,
+            "unknown_count": 0,
+            "total_assessed_publications": 0,
+            "coverage_rate": 0.0,
+            "threshold": 0.3,
+            "threshold_met": false
+          },
+          {
+            "criterion_id": "C1",
+            "criterion_type": "constraint",
+            "description": "Children aged 6–12 years.",
+            "confirmed_match_count": 0,
+            "explicit_mismatch_count": 0,
+            "unknown_count": 0,
+            "total_assessed_publications": 0,
+            "coverage_rate": 0.0,
+            "threshold": 0.6,
+            "threshold_met": false
+          },
+          {
+            "criterion_id": "E1",
+            "criterion_type": "evidence",
+            "description": "Evidence showing how bedtime routines and sleep habits relate to sleep quality among children aged 6–12 years.",
+            "confirmed_match_count": 0,
+            "explicit_mismatch_count": 0,
+            "unknown_count": 0,
+            "total_assessed_publications": 0,
+            "coverage_rate": 0.0,
+            "threshold": 0.6,
+            "threshold_met": false
+          }
+        ]
+      },
+      "coverage_after": {
+        "criteria": [
+          {
+            "criterion_id": "T1",
+            "criterion_type": "topic",
+            "description": "Evidence about bedtime routines and their relationship with sleep quality among children aged 6–12 years.",
+            "confirmed_match_count": 3,
+            "explicit_mismatch_count": 0,
+            "unknown_count": 0,
+            "total_assessed_publications": 3,
+            "coverage_rate": 1.0,
+            "threshold": 0.3,
+            "threshold_met": true
+          },
+          {
+            "criterion_id": "T2",
+            "criterion_type": "topic",
+            "description": "Evidence about sleep habits and their relationship with sleep quality among children aged 6–12 years.",
+            "confirmed_match_count": 3,
+            "explicit_mismatch_count": 0,
+            "unknown_count": 0,
+            "total_assessed_publications": 3,
+            "coverage_rate": 1.0,
+            "threshold": 0.3,
+            "threshold_met": true
+          },
+          {
+            "criterion_id": "T3",
+            "criterion_type": "topic",
+            "description": "Evidence about sleep quality as the outcome associated with bedtime routines and sleep habits among children aged 6–12 years.",
+            "confirmed_match_count": 3,
+            "explicit_mismatch_count": 0,
+            "unknown_count": 0,
+            "total_assessed_publications": 3,
+            "coverage_rate": 1.0,
+            "threshold": 0.3,
+            "threshold_met": true
+          },
+          {
+            "criterion_id": "C1",
+            "criterion_type": "constraint",
+            "description": "Children aged 6–12 years.",
+            "confirmed_match_count": 0,
+            "explicit_mismatch_count": 1,
+            "unknown_count": 2,
+            "total_assessed_publications": 3,
+            "coverage_rate": 0.0,
+            "threshold": 0.6,
+            "threshold_met": false
+          },
+          {
+            "criterion_id": "E1",
+            "criterion_type": "evidence",
+            "description": "Evidence showing how bedtime routines and sleep habits relate to sleep quality among children aged 6–12 years.",
+            "confirmed_match_count": 0,
+            "explicit_mismatch_count": 3,
+            "unknown_count": 0,
+            "total_assessed_publications": 3,
+            "coverage_rate": 0.0,
+            "threshold": 0.6,
+            "threshold_met": false
+          }
+        ]
+      },
+      "mismatch_support": {},
+      "ranked_strategies": [],
+      "screening": {
+        "W2000642163": {
+          "topic_matches": [
+            {
+              "criterion_id": "T1",
+              "status": "Yes",
+              "justification": "The abstract examines consistent bedtime routines and their association with sleep outcomes."
+            },
+            {
+              "criterion_id": "T2",
+              "status": "Yes",
+              "justification": "The abstract describes bedtime routines as part of healthy sleep habits and examines their association with sleep outcomes."
+            },
+            {
+              "criterion_id": "T3",
+              "status": "Yes",
+              "justification": "The abstract reports sleep outcomes associated with bedtime routines, including sleep onset latency, night wakings, and sleep duration."
+            }
+          ],
+          "constraint_matches": [
+            {
+              "criterion_id": "C1",
+              "status": "No",
+              "justification": "The study population is children aged 0 through 5 years, not children aged 6–12 years."
+            }
+          ],
+          "evidence_match": {
+            "criterion_id": "E1",
+            "status": "No",
+            "justification": "The abstract reports associations between bedtime routines and sleep outcomes in children aged 0–5, rather than evidence about both bedtime routines and sleep habits in children aged 6–12."
+          },
+          "screening_basis": "title_and_abstract",
+          "relevance_score": 2,
+          "relevance_category": "Marginally relevant",
+          "is_relevant": false,
+          "relevance_justification": null,
+          "key_findings": [
+            "A consistent bedtime routine was associated with earlier bedtimes, shorter sleep onset latency, fewer night wakings, and increased sleep duration in children aged 0–5 years.",
+            "More frequent bedtime routines were associated with better sleep outcomes, both currently and retrospectively.",
+            "A consistent bedtime routine was associated with fewer parent-perceived sleep problems and daytime behavior problems."
+          ],
+          "publication_gaps": [
+            "The study population was children aged 0–5 years, so it does not provide findings for children aged 6–12 years.",
+            "The abstract reports bedtime routine associations but does not report separate findings about other sleep habits."
+          ],
+          "topic_ids": [
+            "T1",
+            "T2",
+            "T3"
+          ],
+          "mismatch_issues": [],
+          "constraint_assessments": [],
+          "research_methodology": "Mothers of 10,085 children aged 0–5 years across multiple countries completed the Brief Infant/Child Sleep Questionnaire. The study examined concurrent and retrospective associations between bedtime routine frequency and sleep outcomes, including dose-dependent relationships."
+        },
+        "W2765083335": {
+          "topic_matches": [
+            {
+              "criterion_id": "T1",
+              "status": "Yes",
+              "justification": "The study examines electronic device use at bedtime, a bedtime practice, and its association with sleep."
+            },
+            {
+              "criterion_id": "T2",
+              "status": "Yes",
+              "justification": "The abstract examines bedtime technology use and sleep quantity and quality, addressing sleep habits."
+            },
+            {
+              "criterion_id": "T3",
+              "status": "Yes",
+              "justification": "Sleep quality is explicitly examined as an outcome associated with bedtime technology use."
+            }
+          ],
+          "constraint_matches": [
+            {
+              "criterion_id": "C1",
+              "status": "Unknown",
+              "justification": "Participants were children aged 8–17 years; the abstract does not specify whether results are reported separately for those aged 6–12."
+            }
+          ],
+          "evidence_match": {
+            "criterion_id": "E1",
+            "status": "No",
+            "justification": "The reported relationship concerns bedtime technology use and sleep quality, not bedtime routines and sleep habits as specified in the required evidence."
+          },
+          "screening_basis": "title_and_abstract",
+          "relevance_score": 3,
+          "relevance_category": "Contextually relevant",
+          "is_relevant": true,
+          "relevance_justification": null,
+          "key_findings": [
+            "Among children aged 8–17 years, using any device at bedtime was associated with reduced sleep quantity and quality.",
+            "Bedtime device use was associated with increased use of multiple forms of technology at bedtime and during the middle of the night.",
+            "Little association was found between technology use and inattention; bedtime technology use was associated with elevated body mass index."
+          ],
+          "publication_gaps": [
+            "The abstract does not report results separately for children aged 6–12 years.",
+            "The study reports on bedtime technology use, not on bedtime routines as a distinct practice."
+          ],
+          "topic_ids": [
+            "T1",
+            "T2",
+            "T3"
+          ],
+          "mismatch_issues": [],
+          "constraint_assessments": [],
+          "research_methodology": "Parents of 234 children aged 8–17 years were surveyed about technology use, sleep hours, and inattentive behaviors. The abstract reports associations but does not specify the statistical analysis methods."
+        },
+        "W2293264790": {
+          "topic_matches": [
+            {
+              "criterion_id": "T1",
+              "status": "Yes",
+              "justification": "The study investigates bedtime routines and reports differences in adaptive activities before bedtime."
+            },
+            {
+              "criterion_id": "T2",
+              "status": "Yes",
+              "justification": "The abstract reports on sleep habits, sleep problems, and amount of sleep."
+            },
+            {
+              "criterion_id": "T3",
+              "status": "Yes",
+              "justification": "The study reports sleep problems and total sleep score, and examines their relationship with bedtime routine and amount of sleep."
+            }
+          ],
+          "constraint_matches": [
+            {
+              "criterion_id": "C1",
+              "status": "Unknown",
+              "justification": "The title identifies elementary school-aged children, but the abstract does not give their ages or establish that they are all aged 6–12."
+            }
+          ],
+          "evidence_match": {
+            "criterion_id": "E1",
+            "status": "No",
+            "justification": "The study reports interrelationships among sleep problems, bedtime routine, and amount of sleep in children with ADHD, but does not establish the specified evidence for children aged 6–12 or report sleep quality as the outcome associated with both routines and sleep habits."
+          },
+          "screening_basis": "title_and_abstract",
+          "relevance_score": 3,
+          "relevance_category": "Contextually relevant",
+          "is_relevant": true,
+          "relevance_justification": null,
+          "key_findings": [
+            "Children with ADHD had statistically significantly worse sleep onset delay, daytime sleepiness, sleep duration, and total sleep score than children without ADHD.",
+            "Children with ADHD used fewer adaptive activities before bedtime and got statistically significantly less sleep than children without ADHD.",
+            "Among children with ADHD, sleep problems, bedtime routine, and amount of sleep were interrelated."
+          ],
+          "publication_gaps": [
+            "The abstract does not specify participant ages, so findings for children aged 6–12 cannot be isolated.",
+            "The reported comparisons focus on ADHD status and sleep problems; the abstract does not report a specific association of bedtime routines and sleep habits with sleep quality for the target age group."
+          ],
+          "topic_ids": [
+            "T1",
+            "T2",
+            "T3"
+          ],
+          "mismatch_issues": [],
+          "constraint_assessments": [],
+          "research_methodology": "Parents of 51 children with ADHD and 73 children without ADHD completed questionnaires about diagnosis, sleep habits, sleep problems, bedtime routine, and amount of sleep. MANCOVA and Mann–Whitney U tests were used, with age and gender controlled; correlations among significant findings were also examined."
+        }
+      },
+      "validation_changes": {
+        "W2000642163": {
+          "missing_fields": [],
+          "screening_basis": "title_and_abstract",
+          "eligible": true,
+          "exclusion_reason": null
+        },
+        "W2765083335": {
+          "missing_fields": [],
+          "screening_basis": "title_and_abstract",
+          "eligible": true,
+          "exclusion_reason": null
+        },
+        "W2293264790": {
+          "missing_fields": [],
+          "screening_basis": "title_and_abstract",
+          "eligible": true,
+          "exclusion_reason": null
+        }
+      },
+      "pending_screening_ids": []
+    },
+    {
+      "iteration": 2,
+      "search_strategy": "Q2",
+      "selection_reason": "Emphasize the required research constraints with low match rates (C1). Emphasize the type of relationship or outcome described in the required evidence.",
+      "known_issue_indices": [],
+      "search": {
+        "query": "\"bedtime routines\" \"sleep habits\" \"sleep quality\" children \"6–12 years\"",
+        "justification": "Retains the question’s core topics and relationship, while emphasizing the undercovered age constraint and required evidence linking routines and habits to sleep quality.",
+        "outcome": "completed",
+        "request_attempts": 1,
+        "elapsed_seconds": 0.633702709004865,
+        "publication_ids": [
+          "W4382195897",
+          "W4391918808",
+          "W3170163262"
+        ],
+        "unidentified": [],
+        "unmerged_publication_ids": [],
+        "error_type": null
+      },
+      "usage": {
+        "api_calls": 3,
+        "tokens_used": 5672,
+        "elapsed_seconds": 11.580466999992495
+      },
+      "completed": true,
+      "query_attempts": [
+        {
+          "strategy": "Q2",
+          "selection_reason": "Emphasize the required research constraints with low match rates (C1). Emphasize the type of relationship or outcome described in the required evidence.",
+          "outcome": "accepted",
+          "query": "\"bedtime routines\" \"sleep habits\" \"sleep quality\" children \"6–12 years\"",
+          "justification": "Retains the question’s core topics and relationship, while emphasizing the undercovered age constraint and required evidence linking routines and habits to sleep quality.",
+          "error_type": null,
+          "api_calls": 1
+        }
+      ],
+      "coverage_before": {
+        "criteria": [
+          {
+            "criterion_id": "T1",
+            "criterion_type": "topic",
+            "description": "Evidence about bedtime routines and their relationship with sleep quality among children aged 6–12 years.",
+            "confirmed_match_count": 3,
+            "explicit_mismatch_count": 0,
+            "unknown_count": 0,
+            "total_assessed_publications": 3,
+            "coverage_rate": 1.0,
+            "threshold": 0.3,
+            "threshold_met": true
+          },
+          {
+            "criterion_id": "T2",
+            "criterion_type": "topic",
+            "description": "Evidence about sleep habits and their relationship with sleep quality among children aged 6–12 years.",
+            "confirmed_match_count": 3,
+            "explicit_mismatch_count": 0,
+            "unknown_count": 0,
+            "total_assessed_publications": 3,
+            "coverage_rate": 1.0,
+            "threshold": 0.3,
+            "threshold_met": true
+          },
+          {
+            "criterion_id": "T3",
+            "criterion_type": "topic",
+            "description": "Evidence about sleep quality as the outcome associated with bedtime routines and sleep habits among children aged 6–12 years.",
+            "confirmed_match_count": 3,
+            "explicit_mismatch_count": 0,
+            "unknown_count": 0,
+            "total_assessed_publications": 3,
+            "coverage_rate": 1.0,
+            "threshold": 0.3,
+            "threshold_met": true
+          },
+          {
+            "criterion_id": "C1",
+            "criterion_type": "constraint",
+            "description": "Children aged 6–12 years.",
+            "confirmed_match_count": 0,
+            "explicit_mismatch_count": 1,
+            "unknown_count": 2,
+            "total_assessed_publications": 3,
+            "coverage_rate": 0.0,
+            "threshold": 0.6,
+            "threshold_met": false
+          },
+          {
+            "criterion_id": "E1",
+            "criterion_type": "evidence",
+            "description": "Evidence showing how bedtime routines and sleep habits relate to sleep quality among children aged 6–12 years.",
+            "confirmed_match_count": 0,
+            "explicit_mismatch_count": 3,
+            "unknown_count": 0,
+            "total_assessed_publications": 3,
+            "coverage_rate": 0.0,
+            "threshold": 0.6,
+            "threshold_met": false
+          }
+        ]
+      },
+      "coverage_after": {
+        "criteria": [
+          {
+            "criterion_id": "T1",
+            "criterion_type": "topic",
+            "description": "Evidence about bedtime routines and their relationship with sleep quality among children aged 6–12 years.",
+            "confirmed_match_count": 6,
+            "explicit_mismatch_count": 0,
+            "unknown_count": 0,
+            "total_assessed_publications": 6,
+            "coverage_rate": 1.0,
+            "threshold": 0.3,
+            "threshold_met": true
+          },
+          {
+            "criterion_id": "T2",
+            "criterion_type": "topic",
+            "description": "Evidence about sleep habits and their relationship with sleep quality among children aged 6–12 years.",
+            "confirmed_match_count": 6,
+            "explicit_mismatch_count": 0,
+            "unknown_count": 0,
+            "total_assessed_publications": 6,
+            "coverage_rate": 1.0,
+            "threshold": 0.3,
+            "threshold_met": true
+          },
+          {
+            "criterion_id": "T3",
+            "criterion_type": "topic",
+            "description": "Evidence about sleep quality as the outcome associated with bedtime routines and sleep habits among children aged 6–12 years.",
+            "confirmed_match_count": 5,
+            "explicit_mismatch_count": 0,
+            "unknown_count": 1,
+            "total_assessed_publications": 6,
+            "coverage_rate": 0.8333333333333334,
+            "threshold": 0.3,
+            "threshold_met": true
+          },
+          {
+            "criterion_id": "C1",
+            "criterion_type": "constraint",
+            "description": "Children aged 6–12 years.",
+            "confirmed_match_count": 1,
+            "explicit_mismatch_count": 1,
+            "unknown_count": 4,
+            "total_assessed_publications": 6,
+            "coverage_rate": 0.16666666666666666,
+            "threshold": 0.6,
+            "threshold_met": false
+          },
+          {
+            "criterion_id": "E1",
+            "criterion_type": "evidence",
+            "description": "Evidence showing how bedtime routines and sleep habits relate to sleep quality among children aged 6–12 years.",
+            "confirmed_match_count": 0,
+            "explicit_mismatch_count": 3,
+            "unknown_count": 3,
+            "total_assessed_publications": 6,
+            "coverage_rate": 0.0,
+            "threshold": 0.6,
+            "threshold_met": false
+          }
+        ]
+      },
+      "mismatch_support": {},
+      "ranked_strategies": [],
+      "screening": {
+        "W4382195897": {
+          "topic_matches": [
+            {
+              "criterion_id": "T1",
+              "status": "Yes",
+              "justification": "The abstract discusses changes in bedtime and wake-up times and youths’ routines in relation to sleep during the pandemic."
+            },
+            {
+              "criterion_id": "T2",
+              "status": "Yes",
+              "justification": "The title and abstract directly address children’s sleep habits."
+            },
+            {
+              "criterion_id": "T3",
+              "status": "Yes",
+              "justification": "The abstract reports worse sleep quality among children and adolescents during the pandemic."
+            }
+          ],
+          "constraint_matches": [
+            {
+              "criterion_id": "C1",
+              "status": "Unknown",
+              "justification": "The review includes children and adolescents, but the abstract does not establish whether findings specifically cover children aged 6–12."
+            }
+          ],
+          "evidence_match": {
+            "criterion_id": "E1",
+            "status": "Unknown",
+            "justification": "The review reports sleep-habit changes and worse sleep quality, but does not report how bedtime routines and sleep habits relate to sleep quality specifically among children aged 6–12."
+          },
+          "screening_basis": "title_and_abstract",
+          "relevance_score": 5,
+          "relevance_category": "Directly relevant",
+          "is_relevant": true,
+          "relevance_justification": null,
+          "key_findings": [
+            "Across the reviewed studies, sleep hours during the week increased and sleep and wake-up times were delayed.",
+            "Worse sleep quality was observed during the pandemic.",
+            "The abstract identifies confinement, age, gender, prior diagnosis, screen use, and physical activity among evaluated risk factors."
+          ],
+          "publication_gaps": [
+            "The abstract does not report findings specifically for children aged 6–12.",
+            "It does not report a relationship between bedtime routines or sleep habits and sleep quality in the specified age group."
+          ],
+          "topic_ids": [
+            "T1",
+            "T2",
+            "T3"
+          ],
+          "mismatch_issues": [],
+          "constraint_assessments": [],
+          "research_methodology": "Systematic review searching PubMed, Scopus, and Cochrane Library; 133 articles with 234,852 participants from 45 countries met inclusion criteria. Further review-level analysis methods are not specified."
+        },
+        "W4391918808": {
+          "topic_matches": [
+            {
+              "criterion_id": "T1",
+              "status": "Yes",
+              "justification": "The intervention was performed for 30 nights before bedtime, directly addressing a bedtime routine, although its relationship to sleep quality is not reported."
+            },
+            {
+              "criterion_id": "T2",
+              "status": "Yes",
+              "justification": "The title and abstract directly address sleep habits in children."
+            },
+            {
+              "criterion_id": "T3",
+              "status": "Unknown",
+              "justification": "The abstract reports sleep-habit questionnaire scores but does not establish sleep quality as an outcome associated with routines or habits."
+            }
+          ],
+          "constraint_matches": [
+            {
+              "criterion_id": "C1",
+              "status": "Unknown",
+              "justification": "The mean age was 8.56 years, but the abstract does not give the participants’ age range or confirm that all were aged 6–12."
+            }
+          ],
+          "evidence_match": {
+            "criterion_id": "E1",
+            "status": "Unknown",
+            "justification": "The abstract reports an intervention-related change in sleep-habit scores, but does not report how bedtime routines and sleep habits relate to sleep quality among children aged 6–12."
+          },
+          "screening_basis": "title_and_abstract",
+          "relevance_score": 5,
+          "relevance_category": "Directly relevant",
+          "is_relevant": true,
+          "relevance_justification": null,
+          "key_findings": [
+            "After the intervention, mean total sleep-habit scores differed significantly between the control and intervention groups (P = 0.001).",
+            "In the intervention group, foot reflexology massage was associated with a reduction of 8.13 ± 3.95 points in sleep-habit score (P = 0.002).",
+            "Before the intervention, mean total sleep-habit scores did not differ significantly between groups (P = 0.71)."
+          ],
+          "publication_gaps": [
+            "The abstract does not report whether all participants were aged 6–12.",
+            "The reported results concern sleep-habit scores; the abstract does not report sleep quality or its relationship with bedtime routines and sleep habits."
+          ],
+          "topic_ids": [
+            "T1",
+            "T2"
+          ],
+          "mismatch_issues": [],
+          "constraint_assessments": [],
+          "research_methodology": "Randomized clinical trial of 60 children with autistic spectrum disorder in Mashhad, Iran. Parents performed 15 minutes of foot reflexology massage before bedtime for 30 nights in the intervention group; the control group received routine family care. The Children's Sleep Habits Questionnaire was completed three times in both groups. Analyses used independent t-test, Mann–Whitney test, and repeated-measures ANOVA."
+        },
+        "W3170163262": {
+          "topic_matches": [
+            {
+              "criterion_id": "T1",
+              "status": "Yes",
+              "justification": "The abstract reports bedtime resistance and later bedtime, which address bedtime routines."
+            },
+            {
+              "criterion_id": "T2",
+              "status": "Yes",
+              "justification": "The study assesses sleep parameters using the Children’s Sleep Habits Questionnaire and reports altered sleep patterns."
+            },
+            {
+              "criterion_id": "T3",
+              "status": "Yes",
+              "justification": "The title and abstract directly assess sleep quality in school children."
+            }
+          ],
+          "constraint_matches": [
+            {
+              "criterion_id": "C1",
+              "status": "Yes",
+              "justification": "The study explicitly involved school children aged 6–12 years."
+            }
+          ],
+          "evidence_match": {
+            "criterion_id": "E1",
+            "status": "Unknown",
+            "justification": "The study reports sleep-quality and sleep-habit measures, but does not report how bedtime routines and sleep habits relate to sleep quality."
+          },
+          "screening_basis": "title_and_abstract",
+          "relevance_score": 5,
+          "relevance_category": "Directly relevant",
+          "is_relevant": true,
+          "relevance_justification": null,
+          "key_findings": [
+            "The study reports that sleep time became shorter and bedtime later during the pandemic.",
+            "CSHQ subscale values indicated altered sleep patterns; daytime sleepiness had a mean of 13.04 ± 5.44 (p < 0.0001).",
+            "Average total CSHQ scores were higher for ages 6–9 than ages 10–12, except for sleep-onset delay and sleep duration; female participants had higher total scores than male participants."
+          ],
+          "publication_gaps": [
+            "The abstract does not report an analysis of the relationship between bedtime routines or sleep habits and sleep quality."
+          ],
+          "topic_ids": [
+            "T1",
+            "T2",
+            "T3"
+          ],
+          "mismatch_issues": [],
+          "constraint_assessments": [],
+          "research_methodology": "Survey-based study conducted from December 2020 to March 2021 using the Children’s Sleep Habits Questionnaire. It included 498 school children from Rahata and Mumbai, Maharashtra (244 male and 254 female). The abstract does not specify further analysis methods."
+        }
+      },
+      "validation_changes": {
+        "W4382195897": {
+          "missing_fields": [],
+          "screening_basis": "title_and_abstract",
+          "eligible": true,
+          "exclusion_reason": null
+        },
+        "W4391918808": {
+          "missing_fields": [],
+          "screening_basis": "title_and_abstract",
+          "eligible": true,
+          "exclusion_reason": null
+        },
+        "W3170163262": {
+          "missing_fields": [],
+          "screening_basis": "title_and_abstract",
+          "eligible": true,
+          "exclusion_reason": null
+        }
+      },
+      "pending_screening_ids": []
+    }
+  ],
+  "retrieval_issues": [],
+  "research_topics": [
+    {
+      "topic_id": "T1",
+      "label": "Bedtime routines",
+      "definition": "Evidence about bedtime routines and their relationship with sleep quality among children aged 6–12 years."
+    },
+    {
+      "topic_id": "T2",
+      "label": "Sleep habits",
+      "definition": "Evidence about sleep habits and their relationship with sleep quality among children aged 6–12 years."
+    },
+    {
+      "topic_id": "T3",
+      "label": "Sleep quality",
+      "definition": "Evidence about sleep quality as the outcome associated with bedtime routines and sleep habits among children aged 6–12 years."
+    }
+  ],
+  "research_constraints": [
+    {
+      "constraint_id": "C1",
+      "type": "population",
+      "description": "Children aged 6–12 years."
+    }
+  ],
+  "required_evidence": "Evidence showing how bedtime routines and sleep habits relate to sleep quality among children aged 6–12 years.",
+  "publications": [
+    {
+      "topic_matches": [
+        {
+          "criterion_id": "T1",
+          "status": "Yes",
+          "justification": "The abstract examines consistent bedtime routines and their association with sleep outcomes."
+        },
+        {
+          "criterion_id": "T2",
+          "status": "Yes",
+          "justification": "The abstract describes bedtime routines as part of healthy sleep habits and examines their association with sleep outcomes."
+        },
+        {
+          "criterion_id": "T3",
+          "status": "Yes",
+          "justification": "The abstract reports sleep outcomes associated with bedtime routines, including sleep onset latency, night wakings, and sleep duration."
+        }
+      ],
+      "constraint_matches": [
+        {
+          "criterion_id": "C1",
+          "status": "No",
+          "justification": "The study population is children aged 0 through 5 years, not children aged 6–12 years."
+        }
+      ],
+      "evidence_match": {
+        "criterion_id": "E1",
+        "status": "No",
+        "justification": "The abstract reports associations between bedtime routines and sleep outcomes in children aged 0–5, rather than evidence about both bedtime routines and sleep habits in children aged 6–12."
+      },
+      "publication_id": "W2000642163",
+      "title": "Bedtime Routines for Young Children: A Dose-Dependent Association with Sleep Outcomes",
+      "abstract": "BACKGROUND: Establishment of a consistent bedtime routine (the activities that occur right before lights out) is often recommended as part of healthy sleep habits. However, no studies have investigated the dose-dependent association of a bedtime routine with sleep outcomes, especially in young children for whom they are particularly recommended. Thus, the aim of this study was to examine the associations of a consistent bedtime routine with sleep outcomes in young children (ages 0 through 5 y) in a large global sample and assess whether there is a dose-dependent relationship between the frequency of a bedtime routine both concurrently and retrospectively with sleep outcomes. PARTICIPANTS: Mothers of 10,085 children (Australia-New Zealand, Canada, China, Hong Kong, India, Japan, Korea, Malaysia, Philippines, Singapore, Thailand, United Kingdom, United States) completed the Brief Infant/Child Sleep Questionnaire. RESULTS: A consistent bedtime routine was associated with better sleep outcomes, including earlier bedtimes, shorter sleep onset latency, reduced night wakings, and increased sleep duration. Decreased parent-perceived sleep problems and daytime behavior problems were also related to institution of a regular bedtime routine. Furthermore, there was a dose-dependent relationship, with better outcomes associated with increased \"doses\" of having a bedtime routine, both currently and retrospectively, and was found within both predominantly Asian and predominantly Caucasian cultural regions. CONCLUSIONS: These results indicate that having a regular nightly bedtime routine is associated with improved sleep in young children, and suggests that the more consistently a bedtime routine is instituted and the younger started the better.",
+      "authors": [
+        "Jodi A. A. Mindell",
+        "Albert M. Li",
+        "Avi Sadeh",
+        "Robert K. Kwon",
+        "Daniel Y. T. Goh"
+      ],
+      "publication_year": 2015,
+      "doi": "https://doi.org/10.5665/sleep.4662",
+      "work_type": "article",
+      "cited_by_count": 287,
+      "alternate_work_ids": [],
+      "alternate_dois": [],
+      "validation": {
+        "missing_fields": [],
+        "screening_basis": "title_and_abstract",
+        "eligible": true,
+        "exclusion_reason": null
+      },
+      "relevance_score": 2,
+      "relevance_category": "Marginally relevant",
+      "is_relevant": false,
+      "screening_basis": "title_and_abstract",
+      "screened_iteration": 1,
+      "relevance_justification": null,
+      "key_findings": [
+        "A consistent bedtime routine was associated with earlier bedtimes, shorter sleep onset latency, fewer night wakings, and increased sleep duration in children aged 0–5 years.",
+        "More frequent bedtime routines were associated with better sleep outcomes, both currently and retrospectively.",
+        "A consistent bedtime routine was associated with fewer parent-perceived sleep problems and daytime behavior problems."
+      ],
+      "publication_gaps": [
+        "The study population was children aged 0–5 years, so it does not provide findings for children aged 6–12 years.",
+        "The abstract reports bedtime routine associations but does not report separate findings about other sleep habits."
+      ],
+      "topic_ids": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "mismatch_issues": [],
+      "constraint_assessments": [],
+      "research_methodology": "Mothers of 10,085 children aged 0–5 years across multiple countries completed the Brief Infant/Child Sleep Questionnaire. The study examined concurrent and retrospective associations between bedtime routine frequency and sleep outcomes, including dose-dependent relationships."
+    },
+    {
+      "topic_matches": [
+        {
+          "criterion_id": "T1",
+          "status": "Yes",
+          "justification": "The study examines electronic device use at bedtime, a bedtime practice, and its association with sleep."
+        },
+        {
+          "criterion_id": "T2",
+          "status": "Yes",
+          "justification": "The abstract examines bedtime technology use and sleep quantity and quality, addressing sleep habits."
+        },
+        {
+          "criterion_id": "T3",
+          "status": "Yes",
+          "justification": "Sleep quality is explicitly examined as an outcome associated with bedtime technology use."
+        }
+      ],
+      "constraint_matches": [
+        {
+          "criterion_id": "C1",
+          "status": "Unknown",
+          "justification": "Participants were children aged 8–17 years; the abstract does not specify whether results are reported separately for those aged 6–12."
+        }
+      ],
+      "evidence_match": {
+        "criterion_id": "E1",
+        "status": "No",
+        "justification": "The reported relationship concerns bedtime technology use and sleep quality, not bedtime routines and sleep habits as specified in the required evidence."
+      },
+      "publication_id": "W2765083335",
+      "title": "Bedtime Use of Technology and Associated Sleep Problems in Children",
+      "abstract": "Children comprise one of the largest consumer groups of technology. Sleep is fundamental to optimal functioning during childhood, including health and behavior. The purpose of this study was to explore bedtime electronic use and its impact on 3 health consequences-sleep quantity and quality, inattention, and body mass index. Parents of 234 children, ages 8 to 17 years, were surveyed to quantify hours of technology use (computer, video games, cell phone, and television), hours of sleep, and inattentive behaviors. Using any device at bedtime was associated with a statically significant increased use of multiple forms of technology at bedtime and use in the middle of the night, reducing sleep quantity and quality. Little association was found between technology use and inattention. A statistically significant association was found between bedtime technology use and elevated body mass index. Clinicians should discuss the impact of technology at bedtime to prevent harmful effects of overexposure.",
+      "authors": [
+        "Caitlyn Fuller",
+        "E. Lehman",
+        "Steven D. Hicks",
+        "Marsha B. Novick"
+      ],
+      "publication_year": 2017,
+      "doi": "https://doi.org/10.1177/2333794x17736972",
+      "work_type": "article",
+      "cited_by_count": 170,
+      "alternate_work_ids": [],
+      "alternate_dois": [],
+      "validation": {
+        "missing_fields": [],
+        "screening_basis": "title_and_abstract",
+        "eligible": true,
+        "exclusion_reason": null
+      },
+      "relevance_score": 3,
+      "relevance_category": "Contextually relevant",
+      "is_relevant": true,
+      "screening_basis": "title_and_abstract",
+      "screened_iteration": 1,
+      "relevance_justification": null,
+      "key_findings": [
+        "Among children aged 8–17 years, using any device at bedtime was associated with reduced sleep quantity and quality.",
+        "Bedtime device use was associated with increased use of multiple forms of technology at bedtime and during the middle of the night.",
+        "Little association was found between technology use and inattention; bedtime technology use was associated with elevated body mass index."
+      ],
+      "publication_gaps": [
+        "The abstract does not report results separately for children aged 6–12 years.",
+        "The study reports on bedtime technology use, not on bedtime routines as a distinct practice."
+      ],
+      "topic_ids": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "mismatch_issues": [],
+      "constraint_assessments": [],
+      "research_methodology": "Parents of 234 children aged 8–17 years were surveyed about technology use, sleep hours, and inattentive behaviors. The abstract reports associations but does not specify the statistical analysis methods."
+    },
+    {
+      "topic_matches": [
+        {
+          "criterion_id": "T1",
+          "status": "Yes",
+          "justification": "The study investigates bedtime routines and reports differences in adaptive activities before bedtime."
+        },
+        {
+          "criterion_id": "T2",
+          "status": "Yes",
+          "justification": "The abstract reports on sleep habits, sleep problems, and amount of sleep."
+        },
+        {
+          "criterion_id": "T3",
+          "status": "Yes",
+          "justification": "The study reports sleep problems and total sleep score, and examines their relationship with bedtime routine and amount of sleep."
+        }
+      ],
+      "constraint_matches": [
+        {
+          "criterion_id": "C1",
+          "status": "Unknown",
+          "justification": "The title identifies elementary school-aged children, but the abstract does not give their ages or establish that they are all aged 6–12."
+        }
+      ],
+      "evidence_match": {
+        "criterion_id": "E1",
+        "status": "No",
+        "justification": "The study reports interrelationships among sleep problems, bedtime routine, and amount of sleep in children with ADHD, but does not establish the specified evidence for children aged 6–12 or report sleep quality as the outcome associated with both routines and sleep habits."
+      },
+      "publication_id": "W2293264790",
+      "title": "The relationship of sleep problems, bedtime routine, and hours of sleep to ADHD among elementary school aged children",
+      "abstract": "Insufficient sleep is often associated with symptoms similar to those of ADHD. Prior studies have suggested that children with ADHD are more likely to have problems with sleep compared to non-ADHD peers. This study investigated whether children with ADHD experienced more sleep problems, had less effective bedtime routines and got less sleep than their peers without ADHD, and examined the correlations among significant findings. Participants included 51 parents of children with ADHD, and 73 parents of children without ADHD. They completed questionnaires regarding their child's diagnosis of ADHD, sleep habits, sleep problems, bedtime routine, and amount of sleep. MANCOVA and Mann-Whitney U results found that sleep onset delay, daytime sleepiness, sleep duration, and total sleep score were statistically significantly worse in the ADHD group. The results of MANCOVA also found that children with ADHD used fewer adaptive activities before bedtime than children without ADHD, and also got statistically significantly less sleep than children without ADHD. The covariates of age and gender were controlled. Furthermore, the correlation results showed that in the ADHD group, children's sleep problems, bedtime routine, and amount of sleep were interrelated. This study demonstrates that children with ADHD get less sleep than children without ADHD while also exhibiting more sleep problems and less effective bedtime routines. These results suggest that parents of children with this disorder should get their children screened for sleep problems, implement a positive bedtime routine, and follow age-appropriate sleep recommendations. Professionals should incorporate both daytime and nighttime interventions into a comprehensive treatment plan.",
+      "authors": [
+        "Robyn F. Cohen"
+      ],
+      "publication_year": 2013,
+      "doi": "https://doi.org/10.17760/d20003236",
+      "work_type": "dissertation",
+      "cited_by_count": 3,
+      "alternate_work_ids": [],
+      "alternate_dois": [],
+      "validation": {
+        "missing_fields": [],
+        "screening_basis": "title_and_abstract",
+        "eligible": true,
+        "exclusion_reason": null
+      },
+      "relevance_score": 3,
+      "relevance_category": "Contextually relevant",
+      "is_relevant": true,
+      "screening_basis": "title_and_abstract",
+      "screened_iteration": 1,
+      "relevance_justification": null,
+      "key_findings": [
+        "Children with ADHD had statistically significantly worse sleep onset delay, daytime sleepiness, sleep duration, and total sleep score than children without ADHD.",
+        "Children with ADHD used fewer adaptive activities before bedtime and got statistically significantly less sleep than children without ADHD.",
+        "Among children with ADHD, sleep problems, bedtime routine, and amount of sleep were interrelated."
+      ],
+      "publication_gaps": [
+        "The abstract does not specify participant ages, so findings for children aged 6–12 cannot be isolated.",
+        "The reported comparisons focus on ADHD status and sleep problems; the abstract does not report a specific association of bedtime routines and sleep habits with sleep quality for the target age group."
+      ],
+      "topic_ids": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "mismatch_issues": [],
+      "constraint_assessments": [],
+      "research_methodology": "Parents of 51 children with ADHD and 73 children without ADHD completed questionnaires about diagnosis, sleep habits, sleep problems, bedtime routine, and amount of sleep. MANCOVA and Mann–Whitney U tests were used, with age and gender controlled; correlations among significant findings were also examined."
+    },
+    {
+      "topic_matches": [
+        {
+          "criterion_id": "T1",
+          "status": "Yes",
+          "justification": "The abstract discusses changes in bedtime and wake-up times and youths’ routines in relation to sleep during the pandemic."
+        },
+        {
+          "criterion_id": "T2",
+          "status": "Yes",
+          "justification": "The title and abstract directly address children’s sleep habits."
+        },
+        {
+          "criterion_id": "T3",
+          "status": "Yes",
+          "justification": "The abstract reports worse sleep quality among children and adolescents during the pandemic."
+        }
+      ],
+      "constraint_matches": [
+        {
+          "criterion_id": "C1",
+          "status": "Unknown",
+          "justification": "The review includes children and adolescents, but the abstract does not establish whether findings specifically cover children aged 6–12."
+        }
+      ],
+      "evidence_match": {
+        "criterion_id": "E1",
+        "status": "Unknown",
+        "justification": "The review reports sleep-habit changes and worse sleep quality, but does not report how bedtime routines and sleep habits relate to sleep quality specifically among children aged 6–12."
+      },
+      "publication_id": "W4382195897",
+      "title": "How the COVID-19 pandemic has affected children and adolescents’ sleep habits: a systematic review",
+      "abstract": "Introduction: Sleep is a multimodal construct related to the quality of life of children and adolescents. Therefore, sleep problems might affect attention, internalizing and externalizing behaviors. During the pandemic, children were pointed as a risk group for sleep problems compared to other age groups. Objective: We aimed to conduct a systematic search in the literature, in order to investigate the effects of the COVID-19 pandemic on sleep habits in children and adolescents, addressing changes on sleep duration, bedtime and wake-up time, risk and protective factors, and the particularities of children and adolescents with neurodevelopmental disorders. Methods: The search was conducted in PubMed, Scopus, and Cochrane Library databases. After the full reading evaluation a total of 133 articles, comprising 234,852 participants from 45 countries, met inclusion criteria. Results: An increase in week sleep hours and delay in sleep and wake-up time were observed as well as a worse quality of sleep. Among the emerging risk factors were evaluated confinement, age, gender, previous diagnosis, screen use, and physical activities. For children with neurodevelopmental disorders, heterogeneity in methodology and sampling constraints do not allow generalizations. Conclusion: The most important problem in children and adolescents about sleep during the pandemic was not the number of hours, but the increase in disorders related to sleep and to changes in sleep rhythm. The understanding of sleep changes might shed light on long-term effects and consequences related to the pandemic and the relationship with stress and disorders, which deserves attention to rethink the youths' routines.",
+      "authors": [
+        "Bruno da Silva Athanasio",
+        "Ana Cecília de Sena Oliveira",
+        "Rachel Leirner Argelazi",
+        "Ana Cristina Simões e Silva",
+        "Débora Marques de Miranda"
+      ],
+      "publication_year": 2023,
+      "doi": "https://doi.org/10.25118/2763-9037.2023.v13.792",
+      "work_type": "review",
+      "cited_by_count": 2,
+      "alternate_work_ids": [],
+      "alternate_dois": [],
+      "validation": {
+        "missing_fields": [],
+        "screening_basis": "title_and_abstract",
+        "eligible": true,
+        "exclusion_reason": null
+      },
+      "relevance_score": 5,
+      "relevance_category": "Directly relevant",
+      "is_relevant": true,
+      "screening_basis": "title_and_abstract",
+      "screened_iteration": 2,
+      "relevance_justification": null,
+      "key_findings": [
+        "Across the reviewed studies, sleep hours during the week increased and sleep and wake-up times were delayed.",
+        "Worse sleep quality was observed during the pandemic.",
+        "The abstract identifies confinement, age, gender, prior diagnosis, screen use, and physical activity among evaluated risk factors."
+      ],
+      "publication_gaps": [
+        "The abstract does not report findings specifically for children aged 6–12.",
+        "It does not report a relationship between bedtime routines or sleep habits and sleep quality in the specified age group."
+      ],
+      "topic_ids": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "mismatch_issues": [],
+      "constraint_assessments": [],
+      "research_methodology": "Systematic review searching PubMed, Scopus, and Cochrane Library; 133 articles with 234,852 participants from 45 countries met inclusion criteria. Further review-level analysis methods are not specified."
+    },
+    {
+      "topic_matches": [
+        {
+          "criterion_id": "T1",
+          "status": "Yes",
+          "justification": "The intervention was performed for 30 nights before bedtime, directly addressing a bedtime routine, although its relationship to sleep quality is not reported."
+        },
+        {
+          "criterion_id": "T2",
+          "status": "Yes",
+          "justification": "The title and abstract directly address sleep habits in children."
+        },
+        {
+          "criterion_id": "T3",
+          "status": "Unknown",
+          "justification": "The abstract reports sleep-habit questionnaire scores but does not establish sleep quality as an outcome associated with routines or habits."
+        }
+      ],
+      "constraint_matches": [
+        {
+          "criterion_id": "C1",
+          "status": "Unknown",
+          "justification": "The mean age was 8.56 years, but the abstract does not give the participants’ age range or confirm that all were aged 6–12."
+        }
+      ],
+      "evidence_match": {
+        "criterion_id": "E1",
+        "status": "Unknown",
+        "justification": "The abstract reports an intervention-related change in sleep-habit scores, but does not report how bedtime routines and sleep habits relate to sleep quality among children aged 6–12."
+      },
+      "publication_id": "W4391918808",
+      "title": "Effect of Foot Reflexology Massage on Sleep Habits in Children with Autistic Spectrum Disorder: A Randomized Clinical Trial",
+      "abstract": "Background: Sleep plays a crucial role in children's motor, mental, and cognitive development. Due to the significant prevalence of sleep problems in children with autism and the side effects of pharmacological therapy, complementary interventions should be considered. Objectives: This study aimed to investigate the effect of foot reflexology massage on sleep habits in children with autistic spectrum disorder. Methods: This randomized clinical trial was conducted on 60 children with autistic spectrum disorder in Mashhad, Iran. The control group received routine care from the family. In the intervention group, in addition to the routine family care, a foot reflexology massage was performed for 15 min by parents for 30 nights before bedtime for children. The standard Children's Sleep Habits Questionnaire (CSHQ) was completed 3 times in both groups. In the control group, the questionnaire was completed at the beginning of the study, on the 15th day, and on the 30th day after entering the study. In the intervention group, the questionnaire was completed before the intervention, on the 15th day after the intervention, and on the 30th day after the intervention. Data were analyzed using SPSS version 16 by the independent t-test, Mann-Whitney test, and repeated measures analysis of variance (ANOVA). Results: Among the children included in the study, 78.3% were male, and their mean age was 8.56 ± 2.4 years. The mean total score of children's sleep habits before the intervention was not significantly different between the control and intervention groups (P = 0.71). After the intervention, the mean total score of children's sleep habits was significantly different between the control and intervention groups (P = 0.001). The foot reflexology massage, with a score reduction of 8.13 ± 3.95 points, had a significant impact on the score of sleep habits in the intervention group (P = 0.002). Conclusions: Foot reflexology [Truncated]",
+      "authors": [
+        "Abd Al-Rahman Golbaf",
+        "Monir Ramezani",
+        "Hamidreza Behnam Vashani",
+        "Shapour Badiee Aval",
+        "Fatemeh Moharreri"
+      ],
+      "publication_year": 2024,
+      "doi": "https://doi.org/10.5812/jjcdc-141083",
+      "work_type": "article",
+      "cited_by_count": 3,
+      "alternate_work_ids": [],
+      "alternate_dois": [],
+      "validation": {
+        "missing_fields": [],
+        "screening_basis": "title_and_abstract",
+        "eligible": true,
+        "exclusion_reason": null
+      },
+      "relevance_score": 5,
+      "relevance_category": "Directly relevant",
+      "is_relevant": true,
+      "screening_basis": "title_and_abstract",
+      "screened_iteration": 2,
+      "relevance_justification": null,
+      "key_findings": [
+        "After the intervention, mean total sleep-habit scores differed significantly between the control and intervention groups (P = 0.001).",
+        "In the intervention group, foot reflexology massage was associated with a reduction of 8.13 ± 3.95 points in sleep-habit score (P = 0.002).",
+        "Before the intervention, mean total sleep-habit scores did not differ significantly between groups (P = 0.71)."
+      ],
+      "publication_gaps": [
+        "The abstract does not report whether all participants were aged 6–12.",
+        "The reported results concern sleep-habit scores; the abstract does not report sleep quality or its relationship with bedtime routines and sleep habits."
+      ],
+      "topic_ids": [
+        "T1",
+        "T2"
+      ],
+      "mismatch_issues": [],
+      "constraint_assessments": [],
+      "research_methodology": "Randomized clinical trial of 60 children with autistic spectrum disorder in Mashhad, Iran. Parents performed 15 minutes of foot reflexology massage before bedtime for 30 nights in the intervention group; the control group received routine family care. The Children's Sleep Habits Questionnaire was completed three times in both groups. Analyses used independent t-test, Mann–Whitney test, and repeated-measures ANOVA."
+    },
+    {
+      "topic_matches": [
+        {
+          "criterion_id": "T1",
+          "status": "Yes",
+          "justification": "The abstract reports bedtime resistance and later bedtime, which address bedtime routines."
+        },
+        {
+          "criterion_id": "T2",
+          "status": "Yes",
+          "justification": "The study assesses sleep parameters using the Children’s Sleep Habits Questionnaire and reports altered sleep patterns."
+        },
+        {
+          "criterion_id": "T3",
+          "status": "Yes",
+          "justification": "The title and abstract directly assess sleep quality in school children."
+        }
+      ],
+      "constraint_matches": [
+        {
+          "criterion_id": "C1",
+          "status": "Yes",
+          "justification": "The study explicitly involved school children aged 6–12 years."
+        }
+      ],
+      "evidence_match": {
+        "criterion_id": "E1",
+        "status": "Unknown",
+        "justification": "The study reports sleep-quality and sleep-habit measures, but does not report how bedtime routines and sleep habits relate to sleep quality."
+      },
+      "publication_id": "W3170163262",
+      "title": "Assessment of sleep quality in school children of 6-12 years in COVID-19 pandemic",
+      "abstract": "Background: Sleep disorders in children are one of the common disorders and their frequency has increased during the COVID-19 pandemic. The study aims to assess the quality of sleep and study the parameters of sleep in school children aged 6-12 years in pandemic with the help of children’s sleep habit questionnaire (CSHQ). Methods: A survey-based study was conducted from December 2020 to March 2021 using the data obtained from CSHQ. The study involved 498 school children, among which 244 were male participants and 254 were female participants. It involved students from schools of Rahata and Mumbai, Maharashtra. Results: The results of the study were withdrawn. Bedtime Resistance had mean value of 11.79±4.56, sleep onset delay had mean of 1.56±0.71. Average of sleep duration was 4.56±2.09. Sleep anxiety had mean of 7.48±3.1, night wakings had mean of 4.27±1.91. Mean of parasomnias was 10.1±4.46. Average of sleep disordered breathing was 4.09±1.86, for daytime sleepiness mean was 13.04±5.44 with significance of p˂0.0001. Conclusions: The study concluded that sleep time became lesser and bedtime became later in present scenario of COVID-19. The subscale items of CSHQ scale have increased values indicating towards altered sleep pattern. The total scoring of CSHQ for age group 6-9 years on average is higher than age group 10-12 years except “sleep onset delay” and “sleep duration”. Also, the total scores of female participants are higher as compared to male participants.",
+      "authors": [
+        "Palak Y. Desai",
+        "Pradeep Borkar"
+      ],
+      "publication_year": 2021,
+      "doi": "https://doi.org/10.18203/2320-6012.ijrms20212231",
+      "work_type": "article",
+      "cited_by_count": 3,
+      "alternate_work_ids": [],
+      "alternate_dois": [],
+      "validation": {
+        "missing_fields": [],
+        "screening_basis": "title_and_abstract",
+        "eligible": true,
+        "exclusion_reason": null
+      },
+      "relevance_score": 5,
+      "relevance_category": "Directly relevant",
+      "is_relevant": true,
+      "screening_basis": "title_and_abstract",
+      "screened_iteration": 2,
+      "relevance_justification": null,
+      "key_findings": [
+        "The study reports that sleep time became shorter and bedtime later during the pandemic.",
+        "CSHQ subscale values indicated altered sleep patterns; daytime sleepiness had a mean of 13.04 ± 5.44 (p < 0.0001).",
+        "Average total CSHQ scores were higher for ages 6–9 than ages 10–12, except for sleep-onset delay and sleep duration; female participants had higher total scores than male participants."
+      ],
+      "publication_gaps": [
+        "The abstract does not report an analysis of the relationship between bedtime routines or sleep habits and sleep quality."
+      ],
+      "topic_ids": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "mismatch_issues": [],
+      "constraint_assessments": [],
+      "research_methodology": "Survey-based study conducted from December 2020 to March 2021 using the Children’s Sleep Habits Questionnaire. It included 498 school children from Rahata and Mumbai, Maharashtra (244 male and 254 female). The abstract does not specify further analysis methods."
+    }
+  ],
+  "assessment_results": {
+    "status": "completed",
+    "synthesis": {
+      "topic_assessments": [
+        {
+          "text": "Bedtime practices are represented by studies of bedtime technology, bedtime routines in children with ADHD, pandemic-related bedtime shifts, and bedtime resistance in schoolchildren. However, findings are mostly descriptive or address other outcomes; direct evidence linking routines to sleep quality is limited.",
+          "citation_ids": [
+            "W2765083335",
+            "W2293264790",
+            "W4382195897",
+            "W3170163262"
+          ],
+          "criterion_id": "T1"
+        },
+        {
+          "text": "Sleep habits are covered across observational studies, a pandemic review, and a reflexology trial. The trial reports improved sleep-habit questionnaire scores, but the supplied evidence does not establish that this improvement reflects better sleep quality in the target age group.",
+          "citation_ids": [
+            "W4391918808",
+            "W4382195897",
+            "W3170163262"
+          ],
+          "criterion_id": "T2"
+        },
+        {
+          "text": "Sleep quality or related sleep-problem measures are reported, including worse quality associated with bedtime device use and pandemic-era sleep changes. Yet these findings do not directly test how routines and habits relate to sleep quality among children aged 6–12.",
+          "citation_ids": [
+            "W2765083335",
+            "W4382195897",
+            "W3170163262"
+          ],
+          "criterion_id": "T3"
+        }
+      ],
+      "constraint_assessments": [
+        {
+          "text": "One study explicitly includes children aged 6–12 and reports sleep-habit and sleep-quality measures, but not their relationship. Other studies include broader or unspecified age groups, or report a mean age without confirming that all participants fall within the target range; matching subgroup findings are not established.",
+          "citation_ids": [
+            "W3170163262",
+            "W2765083335",
+            "W4391918808"
+          ],
+          "criterion_id": "C1"
+        }
+      ],
+      "required_evidence_assessment": {
+        "text": "The supplied publications do not directly show how bedtime routines and sleep habits relate to sleep quality specifically among children aged 6–12. The closest age-specific study measures both sleep habits and sleep quality but does not report their association; other studies have age-range or outcome mismatches.",
+        "citation_ids": [
+          "W3170163262",
+          "W2293264790",
+          "W4391918808"
+        ],
+        "criterion_id": "E1"
+      },
+      "treatment_type_assessment": {
+        "text": "Most evidence concerns observational exposures or descriptive sleep patterns. One randomized trial evaluates a bedtime reflexology intervention and sleep-habit scores in children with autism, but the abstract does not establish target-age-specific sleep-quality effects; intervention evidence is therefore limited for this question.",
+        "citation_ids": [
+          "W2765083335",
+          "W4382195897",
+          "W3170163262",
+          "W4391918808"
+        ]
+      },
+      "executive_summary": {
+        "text": "The evidence suggests that bedtime device use and pandemic-related shifts in sleep timing can accompany poorer sleep measures, while a bedtime reflexology intervention improved sleep-habit scores in one trial. It does not support a qualified answer about how bedtime routines and sleep habits affect sleep quality specifically in children aged 6–12, because direct associations for that age group are not reported.",
+        "citation_ids": [
+          "W2765083335",
+          "W4382195897",
+          "W4391918808",
+          "W3170163262"
+        ]
+      },
+      "evidence_sufficient": false,
+      "synthesised_findings": [
+        {
+          "text": "In a survey of children aged 8–17, bedtime device use was associated with reduced sleep quantity and quality, but results for ages 6–12 were not reported separately.",
+          "citation_ids": [
+            "W2765083335"
+          ]
+        },
+        {
+          "text": "A survey of 498 children aged 6–12 during the pandemic reported later bedtimes, shorter sleep time, and altered sleep-pattern measures; it did not report whether bedtime practices or habits predicted sleep quality.",
+          "citation_ids": [
+            "W3170163262"
+          ]
+        }
+      ],
+      "evidence_strengths": [
+        {
+          "text": "The evidence uses complementary designs, including a large age-specific survey, a systematic review spanning many countries, and a randomized intervention trial, although these sources do not jointly answer the target association.",
+          "citation_ids": [
+            "W3170163262",
+            "W4382195897",
+            "W4391918808"
+          ]
+        },
+        {
+          "text": "The age-specific survey directly measures sleep-related domains with the Children’s Sleep Habits Questionnaire in 498 children aged 6–12.",
+          "citation_ids": [
+            "W3170163262"
+          ]
+        }
+      ],
+      "evidence_limitations": [
+        {
+          "text": "The directly age-matched study is cross-sectional and its abstract reports descriptive measures rather than an analysis linking routines or habits to sleep quality; the reported pandemic context also limits general applicability.",
+          "citation_ids": [
+            "W3170163262"
+          ]
+        },
+        {
+          "text": "Several other findings come from broader or incompletely specified age groups, and the intervention trial concerns children with autism and reports sleep-habit scores rather than sleep quality.",
+          "citation_ids": [
+            "W2765083335",
+            "W4391918808"
+          ]
+        }
+      ],
+      "evidence_gaps": [
+        {
+          "text": "No supplied publication reports a direct association between bedtime routines or sleep habits and sleep quality specifically for children aged 6–12.",
+          "citation_ids": [
+            "W3170163262",
+            "W2293264790",
+            "W4382195897"
+          ]
+        },
+        {
+          "text": "The evidence does not clarify which specific routine or habit components are associated with sleep-quality outcomes in the target age group, or whether associations differ across relevant subgroups.",
+          "citation_ids": []
+        }
+      ],
+      "consistency_assessment": {
+        "text": "The reported findings are broadly compatible in indicating sleep disruption alongside bedtime device use or pandemic-related timing changes, but they measure different exposures and outcomes. They are therefore insufficiently comparable to establish consistent effects of routines or habits on sleep quality in children aged 6–12.",
+        "citation_ids": [
+          "W2765083335",
+          "W4382195897",
+          "W3170163262"
+        ]
+      },
+      "future_recommendations": [
+        {
+          "text": "Conduct studies in children aged 6–12 that measure specific bedtime routines and sleep habits alongside validated sleep-quality outcomes, and directly analyse their associations.",
+          "citation_ids": []
+        },
+        {
+          "text": "Report age-specific and relevant subgroup results, and distinguish observational associations from intervention effects; trials should assess sleep quality as well as sleep-habit scores.",
+          "citation_ids": [
+            "W4391918808",
+            "W2765083335"
+          ]
+        }
+      ]
+    },
+    "explanation": null,
+    "model": "gpt-6-luna",
+    "usage": {
+      "api_calls": 1,
+      "tokens_used": 7138,
+      "elapsed_seconds": 9.31775899999775
+    }
+  },
+  "draft_report": "# Preliminary Literature Exploration Report\n\nHow do bedtime routines and sleep habits affect sleep quality among children aged 6–12 years?\n\n> Unverified draft based on retrieved metadata and abstracts; not a systematic literature review.\n\n## 1. Executive summary\n\nThe evidence suggests that bedtime device use and pandemic-related shifts in sleep timing can accompany poorer sleep measures, while a bedtime reflexology intervention improved sleep-habit scores in one trial. It does not support a qualified answer about how bedtime routines and sleep habits affect sleep quality specifically in children aged 6–12, because direct associations for that age group are not reported. [W2765083335, W4382195897, W4391918808, W3170163262]\n\n**Evidence sufficiency:** Insufficient.\n\n## 2. Evidence coverage\n\n**Coverage thresholds met:** 3/5\n\n| Criterion | Coverage (bar) | Threshold |\n|---|---|---:|\n| T1 — Evidence about bedtime routines and their relationship with sleep quality among children aged 6–12 years. | `████████████████████` 100% | 30% |\n| T2 — Evidence about sleep habits and their relationship with sleep quality among children aged 6–12 years. | `████████████████████` 100% | 30% |\n| T3 — Evidence about sleep quality as the outcome associated with bedtime routines and sleep habits among children aged 6–12 years. | `█████████████████░░░` 83% | 30% |\n| C1 — Children aged 6–12 years. | `███░░░░░░░░░░░░░░░░░` 17% | 60% |\n| E1 — Evidence showing how bedtime routines and sleep habits relate to sleep quality among children aged 6–12 years. | `░░░░░░░░░░░░░░░░░░░░` 0% | 60% |\n\n**Coverage insufficient:** C1 — Children aged 6–12 years.; E1 — Evidence showing how bedtime routines and sleep habits relate to sleep quality among children aged 6–12 years..\n\n## 3. Key findings\n\n- In a survey of children aged 8–17, bedtime device use was associated with reduced sleep quantity and quality, but results for ages 6–12 were not reported separately. [W2765083335]\n- A survey of 498 children aged 6–12 during the pandemic reported later bedtimes, shorter sleep time, and altered sleep-pattern measures; it did not report whether bedtime practices or habits predicted sleep quality. [W3170163262]\n\n## 4. Evidence strengths, limitations and gaps\n\n**Strengths**\n\n- The evidence uses complementary designs, including a large age-specific survey, a systematic review spanning many countries, and a randomized intervention trial, although these sources do not jointly answer the target association. [W3170163262, W4382195897, W4391918808]\n- The age-specific survey directly measures sleep-related domains with the Children’s Sleep Habits Questionnaire in 498 children aged 6–12. [W3170163262]\n\n**Limitations and gaps**\n\n- The directly age-matched study is cross-sectional and its abstract reports descriptive measures rather than an analysis linking routines or habits to sleep quality; the reported pandemic context also limits general applicability. [W3170163262]\n- Several other findings come from broader or incompletely specified age groups, and the intervention trial concerns children with autism and reports sleep-habit scores rather than sleep quality. [W2765083335, W4391918808]\n- No supplied publication reports a direct association between bedtime routines or sleep habits and sleep quality specifically for children aged 6–12. [W3170163262, W2293264790, W4382195897]\n- The evidence does not clarify which specific routine or habit components are associated with sleep-quality outcomes in the target age group, or whether associations differ across relevant subgroups.\n\n**Consistency:** The reported findings are broadly compatible in indicating sleep disruption alongside bedtime device use or pandemic-related timing changes, but they measure different exposures and outcomes. They are therefore insufficiently comparable to establish consistent effects of routines or habits on sleep quality in children aged 6–12. [W2765083335, W4382195897, W3170163262]\n\n## 5. Execution transparency\n\n| Metric | Result |\n|---|---|\n| Number of iterations | 2 (iteration limit reached) |\n| Publications screened | 6 |\n| Relevant publications | 5 |\n| Screening model | gpt-6-luna |\n| API calls (retrieval loop) | 6 |\n| Tokens (retrieval loop) | 10614 |\n| Execution time (retrieval loop) | 25.80 seconds |\n\nSupporting publication data: file link not supplied.\n\n## 6. Recommendations for future exploration\n\n- Conduct studies in children aged 6–12 that measure specific bedtime routines and sleep habits alongside validated sleep-quality outcomes, and directly analyse their associations.\n- Report age-specific and relevant subgroup results, and distinguish observational associations from intervention effects; trials should assess sleep quality as well as sleep-habit scores. [W4391918808, W2765083335]\n",
+  "verification_results": null,
+  "final_report": null,
+  "human_review_path": null
+}

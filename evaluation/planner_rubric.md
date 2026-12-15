@@ -23,7 +23,8 @@ for each rating. Leave unavailable ratings blank.
 | Research question alignment | The search retains the question's intent, essential concepts and requested scope. |
 | Responsiveness to coverage | The phrase choice addresses the flagged topic, individual constraint or evidence gap. The justification should explain the choices in light of earlier searches. |
 
-Review examples with low topic, constraint, and evidence coverage. Rate
+Review examples with zero confirmed matches for a topic, constraint or evidence criterion.
+One confirmed match satisfies an individual target regardless of the percentage. Rate
 the query and justification together. Record the Planner model and the run and
 iteration identifiers alongside the ratings so another reviewer can inspect
 the same inputs. Semantic review is separate from syntax checks and retrieval

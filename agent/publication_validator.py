@@ -28,6 +28,8 @@ def validate_publication(publication: Publication | Mapping) -> PublicationValid
     metadata = publication.model_dump() if isinstance(publication, Publication) else publication
     missing_fields = [field for field in METADATA_FIELDS if _missing(metadata.get(field))]
     basis = determine_screening_basis(metadata.get("title"), metadata.get("abstract"))
+    # A missing DOI limits bibliographic verification but still leaves the
+    # title or abstract usable for screening if the work has a stable ID.
     if canonical_work_id(metadata.get("publication_id")) is None:
         reason = "missing_publication_id"
     elif basis == "not_assessable":

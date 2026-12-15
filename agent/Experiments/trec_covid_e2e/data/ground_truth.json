@@ -1,0 +1,1084 @@
+{
+  "rows": [
+    {
+      "question_id": "40",
+      "publication_id": "W9000000065",
+      "doc_id": "kp89lk00",
+      "relevance": 1,
+      "iteration": "3",
+      "stratum": "relevance_1",
+      "presentation_rank": 1
+    },
+    {
+      "question_id": "40",
+      "publication_id": "W9000000057",
+      "doc_id": "gsqd57b6",
+      "relevance": 2,
+      "iteration": "4",
+      "stratum": "relevance_2",
+      "presentation_rank": 2
+    },
+    {
+      "question_id": "40",
+      "publication_id": "W9000000086",
+      "doc_id": "qc5bhxgj",
+      "relevance": 0,
+      "iteration": "5",
+      "stratum": "relevance_0",
+      "presentation_rank": 3
+    },
+    {
+      "question_id": "40",
+      "publication_id": "W9000000045",
+      "doc_id": "dtzc15up",
+      "relevance": 1,
+      "iteration": "4",
+      "stratum": "relevance_1",
+      "presentation_rank": 4
+    },
+    {
+      "question_id": "40",
+      "publication_id": "W9000000100",
+      "doc_id": "va27t39c",
+      "relevance": 0,
+      "iteration": "5",
+      "stratum": "relevance_0",
+      "presentation_rank": 5
+    },
+    {
+      "question_id": "40",
+      "publication_id": "W9000000059",
+      "doc_id": "hcszyxr1",
+      "relevance": 2,
+      "iteration": "3",
+      "stratum": "relevance_2",
+      "presentation_rank": 6
+    },
+    {
+      "question_id": "40",
+      "publication_id": "W9000000114",
+      "doc_id": "ysbnv3fb",
+      "relevance": 0,
+      "iteration": "5",
+      "stratum": "relevance_0",
+      "presentation_rank": 7
+    },
+    {
+      "question_id": "40",
+      "publication_id": "W9000000113",
+      "doc_id": "yn79jn83",
+      "relevance": 2,
+      "iteration": "5",
+      "stratum": "relevance_2",
+      "presentation_rank": 8
+    },
+    {
+      "question_id": "40",
+      "publication_id": "W9000000026",
+      "doc_id": "6n4updwi",
+      "relevance": 1,
+      "iteration": "3",
+      "stratum": "relevance_1",
+      "presentation_rank": 9
+    },
+    {
+      "question_id": "40",
+      "publication_id": "W9000000108",
+      "doc_id": "x14kaobj",
+      "relevance": 0,
+      "iteration": "5",
+      "stratum": "relevance_0",
+      "presentation_rank": 10
+    },
+    {
+      "question_id": "40",
+      "publication_id": "W9000000098",
+      "doc_id": "uubndgio",
+      "relevance": 1,
+      "iteration": "5",
+      "stratum": "relevance_1",
+      "presentation_rank": 11
+    },
+    {
+      "question_id": "40",
+      "publication_id": "W9000000043",
+      "doc_id": "bfm3hhs6",
+      "relevance": 1,
+      "iteration": "3",
+      "stratum": "relevance_1",
+      "presentation_rank": 12
+    },
+    {
+      "question_id": "40",
+      "publication_id": "W9000000118",
+      "doc_id": "zguy9ba7",
+      "relevance": 1,
+      "iteration": "3.5",
+      "stratum": "relevance_1",
+      "presentation_rank": 13
+    },
+    {
+      "question_id": "40",
+      "publication_id": "W9000000044",
+      "doc_id": "cy1yd2c7",
+      "relevance": 1,
+      "iteration": "4",
+      "stratum": "relevance_1",
+      "presentation_rank": 14
+    },
+    {
+      "question_id": "40",
+      "publication_id": "W9000000116",
+      "doc_id": "zaxjj9q7",
+      "relevance": 1,
+      "iteration": "5",
+      "stratum": "relevance_1",
+      "presentation_rank": 15
+    },
+    {
+      "question_id": "40",
+      "publication_id": "W9000000033",
+      "doc_id": "8cex7qi4",
+      "relevance": 2,
+      "iteration": "5",
+      "stratum": "relevance_2",
+      "presentation_rank": 16
+    },
+    {
+      "question_id": "40",
+      "publication_id": "W9000000067",
+      "doc_id": "l10ff3m6",
+      "relevance": 0,
+      "iteration": "5",
+      "stratum": "relevance_0",
+      "presentation_rank": 17
+    },
+    {
+      "question_id": "40",
+      "publication_id": "W9000000101",
+      "doc_id": "vahud6o5",
+      "relevance": 1,
+      "iteration": "4",
+      "stratum": "relevance_1",
+      "presentation_rank": 18
+    },
+    {
+      "question_id": "40",
+      "publication_id": "W9000000005",
+      "doc_id": "0s7oq0uv",
+      "relevance": 2,
+      "iteration": "4",
+      "stratum": "relevance_2",
+      "presentation_rank": 19
+    },
+    {
+      "question_id": "40",
+      "publication_id": "W9000000014",
+      "doc_id": "4ju9ft8q",
+      "relevance": 0,
+      "iteration": "3.5",
+      "stratum": "relevance_0",
+      "presentation_rank": 20
+    },
+    {
+      "question_id": "40",
+      "publication_id": "W9000000012",
+      "doc_id": "3xvmv7x3",
+      "relevance": 0,
+      "iteration": "5",
+      "stratum": "relevance_0",
+      "presentation_rank": 21
+    },
+    {
+      "question_id": "40",
+      "publication_id": "W9000000020",
+      "doc_id": "5tbb8df1",
+      "relevance": 2,
+      "iteration": "4",
+      "stratum": "relevance_2",
+      "presentation_rank": 22
+    },
+    {
+      "question_id": "40",
+      "publication_id": "W9000000072",
+      "doc_id": "n7t27fdq",
+      "relevance": 2,
+      "iteration": "4.5",
+      "stratum": "relevance_2",
+      "presentation_rank": 23
+    },
+    {
+      "question_id": "40",
+      "publication_id": "W9000000039",
+      "doc_id": "aeogp8c7",
+      "relevance": 1,
+      "iteration": "5",
+      "stratum": "relevance_1",
+      "presentation_rank": 24
+    },
+    {
+      "question_id": "40",
+      "publication_id": "W9000000003",
+      "doc_id": "0kxo3a4q",
+      "relevance": 2,
+      "iteration": "5",
+      "stratum": "relevance_2",
+      "presentation_rank": 25
+    },
+    {
+      "question_id": "40",
+      "publication_id": "W9000000036",
+      "doc_id": "9dn5c01n",
+      "relevance": 0,
+      "iteration": "5",
+      "stratum": "relevance_0",
+      "presentation_rank": 26
+    },
+    {
+      "question_id": "40",
+      "publication_id": "W9000000031",
+      "doc_id": "7xd0msyk",
+      "relevance": 2,
+      "iteration": "5",
+      "stratum": "relevance_2",
+      "presentation_rank": 27
+    },
+    {
+      "question_id": "40",
+      "publication_id": "W9000000041",
+      "doc_id": "b4dz1lnn",
+      "relevance": 0,
+      "iteration": "4",
+      "stratum": "relevance_0",
+      "presentation_rank": 28
+    },
+    {
+      "question_id": "40",
+      "publication_id": "W9000000119",
+      "doc_id": "zugrtvyo",
+      "relevance": 2,
+      "iteration": "4",
+      "stratum": "relevance_2",
+      "presentation_rank": 29
+    },
+    {
+      "question_id": "40",
+      "publication_id": "W9000000085",
+      "doc_id": "pljeao4b",
+      "relevance": 0,
+      "iteration": "5",
+      "stratum": "relevance_0",
+      "presentation_rank": 30
+    },
+    {
+      "question_id": "42",
+      "publication_id": "W9000000078",
+      "doc_id": "ot7ate5i",
+      "relevance": 2,
+      "iteration": "4",
+      "stratum": "relevance_2",
+      "presentation_rank": 1
+    },
+    {
+      "question_id": "42",
+      "publication_id": "W9000000007",
+      "doc_id": "22keyj91",
+      "relevance": 0,
+      "iteration": "5",
+      "stratum": "relevance_0",
+      "presentation_rank": 2
+    },
+    {
+      "question_id": "42",
+      "publication_id": "W9000000105",
+      "doc_id": "waujy98e",
+      "relevance": 1,
+      "iteration": "4",
+      "stratum": "relevance_1",
+      "presentation_rank": 3
+    },
+    {
+      "question_id": "42",
+      "publication_id": "W9000000075",
+      "doc_id": "npk92gra",
+      "relevance": 2,
+      "iteration": "5",
+      "stratum": "relevance_2",
+      "presentation_rank": 4
+    },
+    {
+      "question_id": "42",
+      "publication_id": "W9000000048",
+      "doc_id": "erzh30mt",
+      "relevance": 1,
+      "iteration": "4.5",
+      "stratum": "relevance_1",
+      "presentation_rank": 5
+    },
+    {
+      "question_id": "42",
+      "publication_id": "W9000000030",
+      "doc_id": "7hnh85wy",
+      "relevance": 2,
+      "iteration": "5",
+      "stratum": "relevance_2",
+      "presentation_rank": 6
+    },
+    {
+      "question_id": "42",
+      "publication_id": "W9000000052",
+      "doc_id": "fnam1vu9",
+      "relevance": 0,
+      "iteration": "4",
+      "stratum": "relevance_0",
+      "presentation_rank": 7
+    },
+    {
+      "question_id": "42",
+      "publication_id": "W9000000050",
+      "doc_id": "ffi1043k",
+      "relevance": 0,
+      "iteration": "4",
+      "stratum": "relevance_0",
+      "presentation_rank": 8
+    },
+    {
+      "question_id": "42",
+      "publication_id": "W9000000040",
+      "doc_id": "ay562jqu",
+      "relevance": 1,
+      "iteration": "4",
+      "stratum": "relevance_1",
+      "presentation_rank": 9
+    },
+    {
+      "question_id": "42",
+      "publication_id": "W9000000017",
+      "doc_id": "4v71xohx",
+      "relevance": 2,
+      "iteration": "4",
+      "stratum": "relevance_2",
+      "presentation_rank": 10
+    },
+    {
+      "question_id": "42",
+      "publication_id": "W9000000084",
+      "doc_id": "pavd7sj3",
+      "relevance": 1,
+      "iteration": "4",
+      "stratum": "relevance_1",
+      "presentation_rank": 11
+    },
+    {
+      "question_id": "42",
+      "publication_id": "W9000000111",
+      "doc_id": "y708ej9l",
+      "relevance": 0,
+      "iteration": "4",
+      "stratum": "relevance_0",
+      "presentation_rank": 12
+    },
+    {
+      "question_id": "42",
+      "publication_id": "W9000000069",
+      "doc_id": "lqrkwlnb",
+      "relevance": 0,
+      "iteration": "5",
+      "stratum": "relevance_0",
+      "presentation_rank": 13
+    },
+    {
+      "question_id": "42",
+      "publication_id": "W9000000004",
+      "doc_id": "0ngg5pef",
+      "relevance": 2,
+      "iteration": "4.5",
+      "stratum": "relevance_2",
+      "presentation_rank": 14
+    },
+    {
+      "question_id": "42",
+      "publication_id": "W9000000091",
+      "doc_id": "s599iazh",
+      "relevance": 2,
+      "iteration": "5",
+      "stratum": "relevance_2",
+      "presentation_rank": 15
+    },
+    {
+      "question_id": "42",
+      "publication_id": "W9000000015",
+      "doc_id": "4kxo6fbn",
+      "relevance": 2,
+      "iteration": "5",
+      "stratum": "relevance_2",
+      "presentation_rank": 16
+    },
+    {
+      "question_id": "42",
+      "publication_id": "W9000000029",
+      "doc_id": "6ze9b2iq",
+      "relevance": 1,
+      "iteration": "4",
+      "stratum": "relevance_1",
+      "presentation_rank": 17
+    },
+    {
+      "question_id": "42",
+      "publication_id": "W9000000102",
+      "doc_id": "vi6gz42h",
+      "relevance": 0,
+      "iteration": "5",
+      "stratum": "relevance_0",
+      "presentation_rank": 18
+    },
+    {
+      "question_id": "42",
+      "publication_id": "W9000000021",
+      "doc_id": "5yq0eexy",
+      "relevance": 0,
+      "iteration": "4.5",
+      "stratum": "relevance_0",
+      "presentation_rank": 19
+    },
+    {
+      "question_id": "42",
+      "publication_id": "W9000000106",
+      "doc_id": "wwuqxx1r",
+      "relevance": 0,
+      "iteration": "4",
+      "stratum": "relevance_0",
+      "presentation_rank": 20
+    },
+    {
+      "question_id": "42",
+      "publication_id": "W9000000034",
+      "doc_id": "8fu7w0be",
+      "relevance": 2,
+      "iteration": "5",
+      "stratum": "relevance_2",
+      "presentation_rank": 21
+    },
+    {
+      "question_id": "42",
+      "publication_id": "W9000000064",
+      "doc_id": "jykb5thv",
+      "relevance": 1,
+      "iteration": "4",
+      "stratum": "relevance_1",
+      "presentation_rank": 22
+    },
+    {
+      "question_id": "42",
+      "publication_id": "W9000000074",
+      "doc_id": "ndbko8rf",
+      "relevance": 1,
+      "iteration": "5",
+      "stratum": "relevance_1",
+      "presentation_rank": 23
+    },
+    {
+      "question_id": "42",
+      "publication_id": "W9000000009",
+      "doc_id": "2tu707ng",
+      "relevance": 1,
+      "iteration": "4.5",
+      "stratum": "relevance_1",
+      "presentation_rank": 24
+    },
+    {
+      "question_id": "42",
+      "publication_id": "W9000000089",
+      "doc_id": "rowmrr84",
+      "relevance": 2,
+      "iteration": "4",
+      "stratum": "relevance_2",
+      "presentation_rank": 25
+    },
+    {
+      "question_id": "42",
+      "publication_id": "W9000000117",
+      "doc_id": "zexqh9y9",
+      "relevance": 0,
+      "iteration": "5",
+      "stratum": "relevance_0",
+      "presentation_rank": 26
+    },
+    {
+      "question_id": "42",
+      "publication_id": "W9000000099",
+      "doc_id": "v0v0ahjh",
+      "relevance": 0,
+      "iteration": "4.5",
+      "stratum": "relevance_0",
+      "presentation_rank": 27
+    },
+    {
+      "question_id": "42",
+      "publication_id": "W9000000053",
+      "doc_id": "fxzqdp1o",
+      "relevance": 1,
+      "iteration": "4",
+      "stratum": "relevance_1",
+      "presentation_rank": 28
+    },
+    {
+      "question_id": "42",
+      "publication_id": "W9000000063",
+      "doc_id": "jx15ib8v",
+      "relevance": 1,
+      "iteration": "4",
+      "stratum": "relevance_1",
+      "presentation_rank": 29
+    },
+    {
+      "question_id": "42",
+      "publication_id": "W9000000077",
+      "doc_id": "ogqi5jwv",
+      "relevance": 2,
+      "iteration": "5",
+      "stratum": "relevance_2",
+      "presentation_rank": 30
+    },
+    {
+      "question_id": "45",
+      "publication_id": "W9000000088",
+      "doc_id": "reek3z4e",
+      "relevance": 2,
+      "iteration": "4.5",
+      "stratum": "relevance_2",
+      "presentation_rank": 1
+    },
+    {
+      "question_id": "45",
+      "publication_id": "W9000000115",
+      "doc_id": "z5tuw5d0",
+      "relevance": 2,
+      "iteration": "4.5",
+      "stratum": "relevance_2",
+      "presentation_rank": 2
+    },
+    {
+      "question_id": "45",
+      "publication_id": "W9000000013",
+      "doc_id": "43rpqe53",
+      "relevance": 2,
+      "iteration": "5",
+      "stratum": "relevance_2",
+      "presentation_rank": 3
+    },
+    {
+      "question_id": "45",
+      "publication_id": "W9000000062",
+      "doc_id": "j2yhvetp",
+      "relevance": 0,
+      "iteration": "5",
+      "stratum": "relevance_0",
+      "presentation_rank": 4
+    },
+    {
+      "question_id": "45",
+      "publication_id": "W9000000120",
+      "doc_id": "zzf4l9v1",
+      "relevance": 2,
+      "iteration": "5",
+      "stratum": "relevance_2",
+      "presentation_rank": 5
+    },
+    {
+      "question_id": "45",
+      "publication_id": "W9000000055",
+      "doc_id": "gnkupwdv",
+      "relevance": 1,
+      "iteration": "4.5",
+      "stratum": "relevance_1",
+      "presentation_rank": 6
+    },
+    {
+      "question_id": "45",
+      "publication_id": "W9000000056",
+      "doc_id": "gsi2w1j0",
+      "relevance": 0,
+      "iteration": "4",
+      "stratum": "relevance_0",
+      "presentation_rank": 7
+    },
+    {
+      "question_id": "45",
+      "publication_id": "W9000000024",
+      "doc_id": "6gc7smqf",
+      "relevance": 0,
+      "iteration": "5",
+      "stratum": "relevance_0",
+      "presentation_rank": 8
+    },
+    {
+      "question_id": "45",
+      "publication_id": "W9000000087",
+      "doc_id": "r77joc56",
+      "relevance": 0,
+      "iteration": "4",
+      "stratum": "relevance_0",
+      "presentation_rank": 9
+    },
+    {
+      "question_id": "45",
+      "publication_id": "W9000000051",
+      "doc_id": "fnalyc66",
+      "relevance": 0,
+      "iteration": "4.5",
+      "stratum": "relevance_0",
+      "presentation_rank": 10
+    },
+    {
+      "question_id": "45",
+      "publication_id": "W9000000070",
+      "doc_id": "mfetvz49",
+      "relevance": 1,
+      "iteration": "4",
+      "stratum": "relevance_1",
+      "presentation_rank": 11
+    },
+    {
+      "question_id": "45",
+      "publication_id": "W9000000079",
+      "doc_id": "otyrbdwq",
+      "relevance": 1,
+      "iteration": "5",
+      "stratum": "relevance_1",
+      "presentation_rank": 12
+    },
+    {
+      "question_id": "45",
+      "publication_id": "W9000000049",
+      "doc_id": "feqwdynl",
+      "relevance": 1,
+      "iteration": "4",
+      "stratum": "relevance_1",
+      "presentation_rank": 13
+    },
+    {
+      "question_id": "45",
+      "publication_id": "W9000000083",
+      "doc_id": "oxx7pq8k",
+      "relevance": 1,
+      "iteration": "4.5",
+      "stratum": "relevance_1",
+      "presentation_rank": 14
+    },
+    {
+      "question_id": "45",
+      "publication_id": "W9000000032",
+      "doc_id": "8ar9ycu6",
+      "relevance": 1,
+      "iteration": "5",
+      "stratum": "relevance_1",
+      "presentation_rank": 15
+    },
+    {
+      "question_id": "45",
+      "publication_id": "W9000000076",
+      "doc_id": "oaf3zj2z",
+      "relevance": 1,
+      "iteration": "4.5",
+      "stratum": "relevance_1",
+      "presentation_rank": 16
+    },
+    {
+      "question_id": "45",
+      "publication_id": "W9000000061",
+      "doc_id": "hsxx34z4",
+      "relevance": 2,
+      "iteration": "5",
+      "stratum": "relevance_2",
+      "presentation_rank": 17
+    },
+    {
+      "question_id": "45",
+      "publication_id": "W9000000104",
+      "doc_id": "vn7q8wc4",
+      "relevance": 0,
+      "iteration": "5",
+      "stratum": "relevance_0",
+      "presentation_rank": 18
+    },
+    {
+      "question_id": "45",
+      "publication_id": "W9000000016",
+      "doc_id": "4ucua8y2",
+      "relevance": 0,
+      "iteration": "5",
+      "stratum": "relevance_0",
+      "presentation_rank": 19
+    },
+    {
+      "question_id": "45",
+      "publication_id": "W9000000025",
+      "doc_id": "6iuekyie",
+      "relevance": 1,
+      "iteration": "5",
+      "stratum": "relevance_1",
+      "presentation_rank": 20
+    },
+    {
+      "question_id": "45",
+      "publication_id": "W9000000046",
+      "doc_id": "eiulendi",
+      "relevance": 0,
+      "iteration": "5",
+      "stratum": "relevance_0",
+      "presentation_rank": 21
+    },
+    {
+      "question_id": "45",
+      "publication_id": "W9000000109",
+      "doc_id": "x60ujces",
+      "relevance": 2,
+      "iteration": "5",
+      "stratum": "relevance_2",
+      "presentation_rank": 22
+    },
+    {
+      "question_id": "45",
+      "publication_id": "W9000000103",
+      "doc_id": "vk8mmv6h",
+      "relevance": 2,
+      "iteration": "5",
+      "stratum": "relevance_2",
+      "presentation_rank": 23
+    },
+    {
+      "question_id": "45",
+      "publication_id": "W9000000023",
+      "doc_id": "68pl1t5i",
+      "relevance": 1,
+      "iteration": "5",
+      "stratum": "relevance_1",
+      "presentation_rank": 24
+    },
+    {
+      "question_id": "45",
+      "publication_id": "W9000000080",
+      "doc_id": "ouy8jfm1",
+      "relevance": 0,
+      "iteration": "5",
+      "stratum": "relevance_0",
+      "presentation_rank": 25
+    },
+    {
+      "question_id": "45",
+      "publication_id": "W9000000042",
+      "doc_id": "b4r0jyjo",
+      "relevance": 0,
+      "iteration": "4.5",
+      "stratum": "relevance_0",
+      "presentation_rank": 26
+    },
+    {
+      "question_id": "45",
+      "publication_id": "W9000000027",
+      "doc_id": "6ph429e5",
+      "relevance": 2,
+      "iteration": "5",
+      "stratum": "relevance_2",
+      "presentation_rank": 27
+    },
+    {
+      "question_id": "45",
+      "publication_id": "W9000000008",
+      "doc_id": "2b39dus3",
+      "relevance": 2,
+      "iteration": "5",
+      "stratum": "relevance_2",
+      "presentation_rank": 28
+    },
+    {
+      "question_id": "45",
+      "publication_id": "W9000000071",
+      "doc_id": "mllrsx8f",
+      "relevance": 1,
+      "iteration": "5",
+      "stratum": "relevance_1",
+      "presentation_rank": 29
+    },
+    {
+      "question_id": "45",
+      "publication_id": "W9000000081",
+      "doc_id": "ov0x3dho",
+      "relevance": 2,
+      "iteration": "4",
+      "stratum": "relevance_2",
+      "presentation_rank": 30
+    },
+    {
+      "question_id": "47",
+      "publication_id": "W9000000107",
+      "doc_id": "wytqx8rw",
+      "relevance": 2,
+      "iteration": "5",
+      "stratum": "relevance_2",
+      "presentation_rank": 1
+    },
+    {
+      "question_id": "47",
+      "publication_id": "W9000000073",
+      "doc_id": "na9233np",
+      "relevance": 2,
+      "iteration": "5",
+      "stratum": "relevance_2",
+      "presentation_rank": 2
+    },
+    {
+      "question_id": "47",
+      "publication_id": "W9000000019",
+      "doc_id": "4za3vmne",
+      "relevance": 0,
+      "iteration": "5",
+      "stratum": "relevance_0",
+      "presentation_rank": 3
+    },
+    {
+      "question_id": "47",
+      "publication_id": "W9000000060",
+      "doc_id": "hjx91t2q",
+      "relevance": 0,
+      "iteration": "5",
+      "stratum": "relevance_0",
+      "presentation_rank": 4
+    },
+    {
+      "question_id": "47",
+      "publication_id": "W9000000006",
+      "doc_id": "1z702pxb",
+      "relevance": 2,
+      "iteration": "5",
+      "stratum": "relevance_2",
+      "presentation_rank": 5
+    },
+    {
+      "question_id": "47",
+      "publication_id": "W9000000082",
+      "doc_id": "owidim7o",
+      "relevance": 0,
+      "iteration": "5",
+      "stratum": "relevance_0",
+      "presentation_rank": 6
+    },
+    {
+      "question_id": "47",
+      "publication_id": "W9000000035",
+      "doc_id": "98h60yvj",
+      "relevance": 1,
+      "iteration": "5",
+      "stratum": "relevance_1",
+      "presentation_rank": 7
+    },
+    {
+      "question_id": "47",
+      "publication_id": "W9000000090",
+      "doc_id": "s4jg1utt",
+      "relevance": 0,
+      "iteration": "5",
+      "stratum": "relevance_0",
+      "presentation_rank": 8
+    },
+    {
+      "question_id": "47",
+      "publication_id": "W9000000058",
+      "doc_id": "h8s1c5my",
+      "relevance": 0,
+      "iteration": "5",
+      "stratum": "relevance_0",
+      "presentation_rank": 9
+    },
+    {
+      "question_id": "47",
+      "publication_id": "W9000000022",
+      "doc_id": "5zb47od0",
+      "relevance": 2,
+      "iteration": "5",
+      "stratum": "relevance_2",
+      "presentation_rank": 10
+    },
+    {
+      "question_id": "47",
+      "publication_id": "W9000000068",
+      "doc_id": "lbsacgr7",
+      "relevance": 1,
+      "iteration": "5",
+      "stratum": "relevance_1",
+      "presentation_rank": 11
+    },
+    {
+      "question_id": "47",
+      "publication_id": "W9000000011",
+      "doc_id": "3qn012qs",
+      "relevance": 1,
+      "iteration": "5",
+      "stratum": "relevance_1",
+      "presentation_rank": 12
+    },
+    {
+      "question_id": "47",
+      "publication_id": "W9000000093",
+      "doc_id": "sgokzw5i",
+      "relevance": 2,
+      "iteration": "5",
+      "stratum": "relevance_2",
+      "presentation_rank": 13
+    },
+    {
+      "question_id": "47",
+      "publication_id": "W9000000002",
+      "doc_id": "0h7s5d7n",
+      "relevance": 1,
+      "iteration": "5",
+      "stratum": "relevance_1",
+      "presentation_rank": 14
+    },
+    {
+      "question_id": "47",
+      "publication_id": "W9000000096",
+      "doc_id": "t9f080f5",
+      "relevance": 1,
+      "iteration": "5",
+      "stratum": "relevance_1",
+      "presentation_rank": 15
+    },
+    {
+      "question_id": "47",
+      "publication_id": "W9000000097",
+      "doc_id": "uknmoxu3",
+      "relevance": 1,
+      "iteration": "5",
+      "stratum": "relevance_1",
+      "presentation_rank": 16
+    },
+    {
+      "question_id": "47",
+      "publication_id": "W9000000112",
+      "doc_id": "ygr7jnj2",
+      "relevance": 0,
+      "iteration": "5",
+      "stratum": "relevance_0",
+      "presentation_rank": 17
+    },
+    {
+      "question_id": "47",
+      "publication_id": "W9000000094",
+      "doc_id": "skj40pmi",
+      "relevance": 1,
+      "iteration": "5",
+      "stratum": "relevance_1",
+      "presentation_rank": 18
+    },
+    {
+      "question_id": "47",
+      "publication_id": "W9000000010",
+      "doc_id": "36aoqdnt",
+      "relevance": 2,
+      "iteration": "5",
+      "stratum": "relevance_2",
+      "presentation_rank": 19
+    },
+    {
+      "question_id": "47",
+      "publication_id": "W9000000028",
+      "doc_id": "6pqtr68q",
+      "relevance": 0,
+      "iteration": "5",
+      "stratum": "relevance_0",
+      "presentation_rank": 20
+    },
+    {
+      "question_id": "47",
+      "publication_id": "W9000000095",
+      "doc_id": "t81vxgxu",
+      "relevance": 1,
+      "iteration": "5",
+      "stratum": "relevance_1",
+      "presentation_rank": 21
+    },
+    {
+      "question_id": "47",
+      "publication_id": "W9000000054",
+      "doc_id": "gdzx3vlt",
+      "relevance": 2,
+      "iteration": "5",
+      "stratum": "relevance_2",
+      "presentation_rank": 22
+    },
+    {
+      "question_id": "47",
+      "publication_id": "W9000000110",
+      "doc_id": "xkkasaza",
+      "relevance": 2,
+      "iteration": "5",
+      "stratum": "relevance_2",
+      "presentation_rank": 23
+    },
+    {
+      "question_id": "47",
+      "publication_id": "W9000000066",
+      "doc_id": "kqkbpkig",
+      "relevance": 2,
+      "iteration": "5",
+      "stratum": "relevance_2",
+      "presentation_rank": 24
+    },
+    {
+      "question_id": "47",
+      "publication_id": "W9000000037",
+      "doc_id": "9o4fymyg",
+      "relevance": 1,
+      "iteration": "5",
+      "stratum": "relevance_1",
+      "presentation_rank": 25
+    },
+    {
+      "question_id": "47",
+      "publication_id": "W9000000092",
+      "doc_id": "satufg9w",
+      "relevance": 1,
+      "iteration": "5",
+      "stratum": "relevance_1",
+      "presentation_rank": 26
+    },
+    {
+      "question_id": "47",
+      "publication_id": "W9000000047",
+      "doc_id": "epoo8mj4",
+      "relevance": 2,
+      "iteration": "5",
+      "stratum": "relevance_2",
+      "presentation_rank": 27
+    },
+    {
+      "question_id": "47",
+      "publication_id": "W9000000018",
+      "doc_id": "4yy6hocb",
+      "relevance": 0,
+      "iteration": "5",
+      "stratum": "relevance_0",
+      "presentation_rank": 28
+    },
+    {
+      "question_id": "47",
+      "publication_id": "W9000000001",
+      "doc_id": "0einpgeu",
+      "relevance": 0,
+      "iteration": "5",
+      "stratum": "relevance_0",
+      "presentation_rank": 29
+    },
+    {
+      "question_id": "47",
+      "publication_id": "W9000000038",
+      "doc_id": "ae241pmd",
+      "relevance": 0,
+      "iteration": "5",
+      "stratum": "relevance_0",
+      "presentation_rank": 30
+    }
+  ]
+}
