@@ -327,6 +327,8 @@ def analyse_research_question(
     if response.output_parsed is None:
         raise ValueError("Planner returned no parsed result for research question analysis")
     result = response.output_parsed
+    # Freeze the criteria before retrieval so a later query cannot silently
+    # change what counts as an answer.
     return ResearchQuestionAnalysis(
         topics=result.topics, constraints=result.constraints, required_evidence=result.required_evidence,
     )
@@ -343,6 +345,7 @@ def validate_query_plan(request: PlannerRequest, plan: QueryPlan) -> None:
         raise ValueError("Use balanced straight double quotes for search phrases.")
     if re.search(r"\b(?:AND|OR|NOT)\b", " ".join(segments[::2])):
         raise ValueError("Q2 does not allow explicit Boolean operators.")
+    # A cosmetic rewrite would spend another retrieval call on the same search.
     if _query_key(plan.query) in {_query_key(query) for query in request.previous_queries}:
         raise DuplicateQueryError(plan)
 

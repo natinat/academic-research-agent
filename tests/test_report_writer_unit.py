@@ -4,11 +4,45 @@ from copy import deepcopy
 
 import pytest
 
-from agent.report_write import write_report
+from agent.report_write import write_final_report, write_report
 
 
 def cited(text, *citation_ids):
     return {"text": text, "citation_ids": list(citation_ids)}
+
+
+def test_final_coverage_counts_unique_joint_matches_and_preserves_verdict(state):
+    p, q = state["publications"][:2]
+    p.update(topic_matches=[{"criterion_id": "T1", "status": "Yes"}],
+             evidence_match={"criterion_id": "E1", "status": "Unknown"})
+    q.update(topic_matches=[{"criterion_id": "T1", "status": "No"}],
+             evidence_match={"criterion_id": "E1", "status": "Yes"})
+    draft = write_report(state)
+    state.update(draft_report=draft, verification_results={})
+    final = write_final_report(state)
+    assert "1 of 2 individual coverage targets met. No publication matched both criteria." in final
+    assert "Unmet targets: E1." in final
+    assert "Operational coverage targets" not in final and "Coverage thresholds met" not in final
+    assert "**Evidence sufficiency:** Insufficient." in final and state["draft_report"] == draft
+    p["evidence_match"]["status"] = "Yes"
+    state["publications"].append(deepcopy(p))
+    assert "1 publication matched both criteria." in write_final_report(state)
+
+
+def test_final_doi_links_and_section_denominators(state):
+    state.update(draft_report=write_report(state), verification_results={"bibliography": {
+        "references": [{"publication_id": "W1", "status": "verified", "doi": "10.1234/abc(5)"}],
+        "uncited_relevant": [
+            {"publication_id": "W2", "doi": "10.9999/test", "status": "verified"},
+            {"publication_id": "W3", "doi": "bad doi", "status": "could_not_verify", "reason": "invalid_doi"},
+        ],
+    }})
+    final = write_final_report(state)
+    assert "[10.1234/abc(5)](https://doi.org/10.1234/abc%285%29)" in final
+    assert "[10.9999/test](https://doi.org/10.9999/test)" in final
+    assert "DOI bad doi · 🟠 Crossref unresolved (invalid doi)" in final
+    assert final.count("https://doi.org/") == 2
+    assert "**References** 1/1 matched" in final and "**Bibliography** 1/2 matched" in final
 
 
 @pytest.fixture

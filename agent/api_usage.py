@@ -49,6 +49,8 @@ class APIUsageTracker:
 
         self.execution["api_calls"] += 1
 
+        # A failed request can consume a call without returning token usage.
+        # Keep the call count independent of whether usage was reported.
         usage = getattr(response, "usage", None)
 
         if usage is not None:

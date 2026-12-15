@@ -1,11 +1,14 @@
 """Version-2 state for research centred on one original question."""
 
 from collections import Counter
+from datetime import datetime, timezone
+from hashlib import sha256
 from math import isclose
-from typing import Annotated, Any, Iterable, Literal, Self, get_args
+from typing import Annotated, Any, Iterable, Literal, Self
+from uuid import UUID, uuid4
 
 from pydantic import (
-    AfterValidator, AliasChoices, BaseModel, BeforeValidator, ConfigDict, Field, StrictBool,
+    AfterValidator, AliasChoices, AwareDatetime, BaseModel, BeforeValidator, ConfigDict, Field, StrictBool,
     field_validator, model_validator,
 )
 
@@ -38,7 +41,8 @@ def _integer_score(value: Any) -> Any:
 NonBlank = Annotated[str, AfterValidator(_nonblank)]
 WorkId = Annotated[str, AfterValidator(_work_id)]
 RelevanceScore = Annotated[Literal[1, 2, 3, 4], BeforeValidator(_integer_score)]
-CriterionRelevanceScore = Annotated[int, Field(strict=True, ge=1, le=5)]
+# Stored criterion scores span the current 0–2 scale and the 1–5 scale of saved criterion-coverage-v4 runs.
+CriterionRelevanceScore = Annotated[int, Field(strict=True, ge=0, le=5)]
 Count = Annotated[int, Field(ge=0)]
 Iteration = Annotated[int, Field(ge=1)]
 Seconds = Annotated[float, Field(ge=0, allow_inf_nan=False)]
@@ -119,8 +123,14 @@ class ConstraintAssessment(StateModel):
 
 MatchStatus = Literal["Yes", "No", "Unknown"]
 CriterionType = Literal["topic", "constraint", "evidence"]
-RelevanceCategory = Literal[
+RelevanceCategory = Literal["Fully relevant", "Partially relevant", "Not relevant"]
+# Categories recorded by saved criterion-coverage-v3 and v4 runs.
+LegacyRelevanceCategory = Literal[
     "Directly relevant", "Partially relevant", "Contextually relevant", "Marginally relevant", "Not relevant",
+]
+AnyRelevanceCategory = Literal[
+    "Fully relevant", "Directly relevant", "Partially relevant", "Contextually relevant", "Marginally relevant",
+    "Not relevant",
 ]
 
 
@@ -130,16 +140,24 @@ def _normalize_relevance_category(value: Any) -> Any:
     return value
 
 
-StoredRelevanceCategory = Annotated[RelevanceCategory, BeforeValidator(_normalize_relevance_category)]
+StoredRelevanceCategory = Annotated[AnyRelevanceCategory, BeforeValidator(_normalize_relevance_category)]
 RELEVANCE_SCORE_BY_CATEGORY: dict[RelevanceCategory, int] = {
+    "Fully relevant": 2,
+    "Partially relevant": 1,
+    "Not relevant": 0,
+}
+LEGACY_RELEVANCE_SCORE_BY_CATEGORY: dict[LegacyRelevanceCategory, int] = {
     "Directly relevant": 5,
     "Partially relevant": 4,
     "Contextually relevant": 3,
     "Marginally relevant": 2,
     "Not relevant": 1,
 }
+DEFAULT_MIN_RELEVANCE_SCORE = 1
+HISTORICAL_MIN_RELEVANCE_SCORE = 3
 EVIDENCE_CRITERION_ID = "E1"
-CRITERION_POLICY_VERSION = "criterion-coverage-v4"
+CRITERION_POLICY_VERSION = "criterion-coverage-v5"
+LEGACY_SCORED_POLICY_VERSION = "criterion-coverage-v4"
 CATEGORICAL_POLICY_VERSION = "criterion-coverage-v3"
 CoverageThreshold = Annotated[float, Field(gt=0, le=1, allow_inf_nan=False)]
 
@@ -170,9 +188,26 @@ class CriterionMatches(StateModel):
                 raise ValueError(f"{kind.capitalize()} assessments must match the fixed criterion IDs exactly once")
 
 
-def derive_relevance(category: RelevanceCategory, minimum_score: int) -> tuple[int, bool]:
-    score = RELEVANCE_SCORE_BY_CATEGORY[category]
+def derive_relevance(
+    category: AnyRelevanceCategory, minimum_score: int, scores: dict[str, int] = RELEVANCE_SCORE_BY_CATEGORY,
+) -> tuple[int, bool]:
+    score = scores[category]
     return score, score >= minimum_score
+
+
+def classify_legacy_criterion_matches(assessment: CriterionMatches) -> LegacyRelevanceCategory:
+    """Reproduce the five-category rule used by saved criterion-coverage-v3 and v4 runs."""
+    if assessment.evidence_match is None:
+        raise ValueError("Relevance classification requires an evidence assessment")
+    if not assessment.confirmed_topic_ids:
+        return "Not relevant"
+    constraint_mismatch = any(match.status == "No" for match in assessment.constraint_matches)
+    return {
+        (False, False): "Directly relevant",
+        (True, False): "Partially relevant",
+        (False, True): "Contextually relevant",
+        (True, True): "Marginally relevant",
+    }[constraint_mismatch, assessment.evidence_match.status == "No"]
 
 
 def validate_retrieval_criteria(
@@ -533,7 +568,8 @@ class CollectionSettings(StateModel):
     min_topic_coverage: CoverageThreshold = 0.30
     min_constraint_coverage: CoverageThreshold = 0.60
     min_evidence_coverage: CoverageThreshold = 0.60
-    min_relevance_score: CriterionRelevanceScore = 3
+    # Publications scoring at or above this minimum are included; saved v4 runs use their recorded 1–5 cutoff.
+    min_relevance_score: CriterionRelevanceScore = DEFAULT_MIN_RELEVANCE_SCORE
 
 
 class RunConfiguration(StateModel):
@@ -578,7 +614,7 @@ class RetrievalMetrics(StateModel):
     screened: Count
     unscreened: Count
     not_assessable: Count
-    relevance_category_counts: dict[RelevanceCategory, Count] = Field(default_factory=dict)
+    relevance_category_counts: dict[AnyRelevanceCategory, Count] = Field(default_factory=dict)
     relevance_score_counts: dict[int, Count] = Field(default_factory=dict)
     mean_relevance_score: float | None = None
     relevant: Count | None = None
@@ -589,14 +625,18 @@ class RetrievalMetrics(StateModel):
         return self.screened
 
 
-def relevance_category_counts(categories: Iterable[RelevanceCategory | None]) -> dict[RelevanceCategory, int]:
+def relevance_category_counts(
+    categories: Iterable[AnyRelevanceCategory | None], scale: dict[str, int] = RELEVANCE_SCORE_BY_CATEGORY,
+) -> dict[AnyRelevanceCategory, int]:
     counts = Counter(categories)
-    return {category: counts[category] for category in get_args(RelevanceCategory)}
+    return {category: counts[category] for category in scale}
 
 
-def relevance_score_counts(scores: Iterable[int | None]) -> dict[int, int]:
+def relevance_score_counts(
+    scores: Iterable[int | None], scale: dict[str, int] = RELEVANCE_SCORE_BY_CATEGORY,
+) -> dict[int, int]:
     counts = Counter(scores)
-    return {score: counts[score] for score in sorted(RELEVANCE_SCORE_BY_CATEGORY.values())}
+    return {score: counts[score] for score in sorted(scale.values())}
 
 
 def mean_relevance_score(score_counts: dict[int, int]) -> float | None:
@@ -604,8 +644,24 @@ def mean_relevance_score(score_counts: dict[int, int]) -> float | None:
     return sum(score * count for score, count in score_counts.items()) / scored_count if scored_count else None
 
 
+class ReportMetadata(StateModel):
+    report_id: UUID
+    report_generated_at: AwareDatetime
+    report_sha256: Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")]
+
+
+class DraftReportMetadata(ReportMetadata):
+    report_stage: Literal["draft"] = "draft"
+
+
+class FinalReportMetadata(ReportMetadata):
+    report_stage: Literal["final"] = "final"
+
+
 class ResearchState(StateModel):
     schema_version: Literal[2] = 2
+    run_id: UUID | None = None
+    run_started_at: AwareDatetime | None = None
     research_question: NonBlank
     retrieval_settings: RetrievalSettings = Field(default_factory=RetrievalSettings)
     collection_settings: CollectionSettings | LegacyCollectionSettings = Field(default_factory=CollectionSettings)
@@ -622,9 +678,46 @@ class ResearchState(StateModel):
     assessment_results: AssessmentResult = Field(default_factory=AssessmentResult)
 
     draft_report: str | None = None
+    draft_report_metadata: DraftReportMetadata | None = None
     verification_results: dict[str, Any] | None = None
     final_report: str | None = None
+    final_report_metadata: FinalReportMetadata | None = None
     human_review_path: str | None = None
+
+    def start_tracking(self) -> None:
+        """Assign provenance once, before the first operation in the run."""
+        if self.run_id is None:
+            self.run_id = uuid4()
+            self.run_started_at = datetime.now(timezone.utc)
+
+    def record_draft_report(self, markdown: str) -> None:
+        """Record the identity and digest of the exact Markdown returned by the writer."""
+        metadata = DraftReportMetadata(
+            report_id=uuid4(),
+            report_generated_at=datetime.now(timezone.utc),
+            report_sha256=sha256(markdown.encode("utf-8")).hexdigest(),
+        )
+        self.draft_report = markdown
+        self.draft_report_metadata = metadata
+
+    def record_final_report(self, markdown: str) -> None:
+        self.final_report_metadata = FinalReportMetadata(
+            report_id=uuid4(),
+            report_generated_at=datetime.now(timezone.utc),
+            report_sha256=sha256(markdown.encode("utf-8")).hexdigest(),
+        )
+        self.final_report = markdown
+
+    @model_validator(mode="before")
+    @classmethod
+    def keep_historical_relevance_minimum(cls, data: Any) -> Any:
+        """Saved runs made before the 0–2 scale defaulted to a minimum score of 3."""
+        if not isinstance(data, dict) or data.get("policy_version") in (None, CRITERION_POLICY_VERSION):
+            return data
+        settings = data.get("collection_settings", {})
+        if isinstance(settings, dict) and "min_relevance_score" not in settings:
+            return {**data, "collection_settings": {**settings, "min_relevance_score": HISTORICAL_MIN_RELEVANCE_SCORE}}
+        return data
 
     @model_validator(mode="before")
     @classmethod
@@ -654,6 +747,12 @@ class ResearchState(StateModel):
 
     @model_validator(mode="after")
     def validate_history(self) -> Self:
+        if (self.run_id is None) != (self.run_started_at is None):
+            raise ValueError("Run ID and start time must be recorded together")
+        if self.draft_report_metadata is not None and (self.run_id is None or self.draft_report is None):
+            raise ValueError("Draft metadata requires a tracked run and report text")
+        if self.final_report_metadata is not None and (self.run_id is None or self.final_report is None):
+            raise ValueError("Final report metadata requires a tracked run and report text")
         _publication_index(self.publications)
         self._validate_iteration_context()
         self._validate_publication_history()
@@ -661,11 +760,23 @@ class ResearchState(StateModel):
 
     @property
     def uses_criterion_policy(self) -> bool:
-        return self.policy_version in (CATEGORICAL_POLICY_VERSION, CRITERION_POLICY_VERSION)
+        return self.policy_version in (CATEGORICAL_POLICY_VERSION, LEGACY_SCORED_POLICY_VERSION, CRITERION_POLICY_VERSION)
 
     @property
     def uses_scored_relevance(self) -> bool:
-        return self.policy_version == CRITERION_POLICY_VERSION
+        return self.policy_version in (LEGACY_SCORED_POLICY_VERSION, CRITERION_POLICY_VERSION)
+
+    @property
+    def relevance_scale(self) -> dict[str, int]:
+        """Category scores for this run: 2/1/0 now, the five-level scale for saved v3 and v4 runs."""
+        if self.policy_version == CRITERION_POLICY_VERSION:
+            return RELEVANCE_SCORE_BY_CATEGORY
+        return LEGACY_RELEVANCE_SCORE_BY_CATEGORY
+
+    def classify_relevance(self, assessment: CriterionMatches) -> AnyRelevanceCategory:
+        if self.policy_version == CRITERION_POLICY_VERSION:
+            return classify_criterion_matches(assessment)
+        return classify_legacy_criterion_matches(assessment)
 
     def _validate_iteration_context(self) -> None:
         history = self.iteration_history
@@ -680,6 +791,12 @@ class ResearchState(StateModel):
             raise ValueError("Retrieval issues must reference recorded iterations")
         if self.policy_version is not None and not self.uses_scored_relevance and self.collection_settings.min_relevance_score == 5:
             raise ValueError("Historical collection settings use the 1–4 relevance scale")
+        if self.policy_version == CRITERION_POLICY_VERSION and not (
+            0 <= self.collection_settings.min_relevance_score <= max(RELEVANCE_SCORE_BY_CATEGORY.values())
+        ):
+            raise ValueError("Minimum relevance score must be on the 0–2 relevance scale")
+        if self.policy_version != CRITERION_POLICY_VERSION and self.collection_settings.min_relevance_score == 0:
+            raise ValueError("Historical collection settings do not use a relevance score of 0")
         if self.uses_criterion_policy:
             if self.execution.termination_reason not in (
                 None, "collection_target_met", "iteration_limit_reached", "budget_exhausted",
@@ -792,6 +909,11 @@ class ResearchState(StateModel):
     def _validate_relevance_scale(self, assessment: ScreeningObservation | Publication) -> None:
         if not self.uses_scored_relevance and (assessment.relevance_score == 5 or assessment.is_relevant is not None):
             raise ValueError("Historical assessments only support scores 1–4 and cannot store binary relevance")
+        score = assessment.relevance_score
+        if score is not None and self.policy_version == CRITERION_POLICY_VERSION and score not in self.relevance_scale.values():
+            raise ValueError("Relevance scores must be 0, 1 or 2")
+        if score == 0 and self.policy_version != CRITERION_POLICY_VERSION:
+            raise ValueError("Historical assessments do not use a relevance score of 0")
 
     def _validate_criterion_screening(
         self, assessment: ScreeningObservation | Publication, topic_ids: set[str], constraint_ids: set[str],
@@ -806,11 +928,13 @@ class ResearchState(StateModel):
         if assessment.screening_basis == "title_only" and (assessment.key_findings or assessment.publication_gaps):
             raise ValueError("Title-only screening cannot contain findings or publication gaps")
         assessment.validate_criterion_ids(topic_ids, constraint_ids)
-        category = classify_criterion_matches(assessment)
+        category = self.classify_relevance(assessment)
         if assessment.relevance_category != category:
             raise ValueError("Relevance category must match the recorded criterion assessments")
         if self.uses_scored_relevance:
-            score, relevant = derive_relevance(category, self.collection_settings.min_relevance_score)
+            score, relevant = derive_relevance(
+                category, self.collection_settings.min_relevance_score, self.relevance_scale,
+            )
             if assessment.relevance_score != score:
                 raise ValueError("Relevance score must match the recorded relevance category")
             if assessment.is_relevant != relevant:
@@ -831,6 +955,8 @@ class ResearchState(StateModel):
         for publication in batch:
             keys = publication._identity_keys()
             matches = {index[key] for key in keys if key in index}
+            # Choosing either record here could attach findings to the wrong paper
+            # and distort coverage across retrieval rounds.
             if len(matches) > 1:
                 raise ValueError("Retrieved work links conflicting canonical publications")
             canonical = next(iter(matches), publication.publication_id)
@@ -902,11 +1028,11 @@ class ResearchState(StateModel):
         relevance = {}
         if self.uses_criterion_policy:
             relevance["relevance_category_counts"] = relevance_category_counts(
-                publication.relevance_category for publication in self.publications
+                (publication.relevance_category for publication in self.publications), self.relevance_scale,
             )
         if self.uses_scored_relevance:
             score_counts = relevance_score_counts(
-                publication.relevance_score for publication in self.publications
+                (publication.relevance_score for publication in self.publications), self.relevance_scale,
             )
             relevance.update(relevance_score_counts=score_counts, mean_relevance_score=mean_relevance_score(score_counts))
         if self.uses_scored_relevance or not self.uses_criterion_policy:

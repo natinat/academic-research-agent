@@ -11,12 +11,14 @@ from agent.shared_state import (
 
 
 def classify_relevance(assessment: CriterionMatches) -> RelevanceCategory:
-    """Derive a publication's relevance category from its criterion assessments."""
+    """Derive a new publication's relevance category (Fully, Partially or Not relevant) from its criterion assessments."""
     return classify_criterion_matches(assessment)
 
 
 def criterion_coverage(state: ResearchState) -> CoverageSnapshot:
     """Calculate coverage from the distinct currently assessed publications."""
+    # Count each assessed work once, including excluded papers. This shows
+    # which criteria retrieval reached even when no single paper meets them all.
     assessed = [publication for publication in state.publications if publication.evidence_match is not None]
     settings = state.collection_settings
     match_target = settings.min_matches_per_criterion
@@ -41,6 +43,8 @@ def criterion_coverage(state: ResearchState) -> CoverageSnapshot:
             counts["constraint", match.criterion_id, match.status] += 1
 
     def diagnostic(kind, identifier, description, threshold):
+        # Unknown matches cannot establish coverage, even when the inclusion
+        # policy retains the paper for further assessment.
         yes = counts[kind, identifier, "Yes"]
         rate = yes / total if total else 0.0
         return CoverageDiagnostic(
@@ -92,6 +96,11 @@ def _coverage_metrics(snapshot: CoverageSnapshot) -> dict:
     }
 
 
+def _top_score(state: ResearchState) -> int:
+    """Highest score on the run's scale: 2 (Fully relevant) now, 5 for saved criterion-coverage-v4 runs."""
+    return max(state.relevance_scale.values())
+
+
 def newly_relevant_ids(state: ResearchState, record: IterationRecord) -> set[str]:
     """Return works reaching the run's relevance threshold for the first time."""
     if state.uses_criterion_policy and not state.uses_scored_relevance:
@@ -126,7 +135,9 @@ def iteration_metrics(state: ResearchState, record: IterationRecord) -> dict:
                 {pid for pid, item in record.validation_changes.items() if not item.eligible}
                 | {pid for pid, item in record.screening.items() if item.screening_basis == "not_assessable"}
             ),
-            "relevance_category_counts": relevance_category_counts(item.relevance_category for item in screening),
+            "relevance_category_counts": relevance_category_counts(
+                (item.relevance_category for item in screening), state.relevance_scale,
+            ),
         }
     else:
         scored = [item.relevance_score for item in screening if item.relevance_score is not None]
@@ -140,7 +151,7 @@ def iteration_metrics(state: ResearchState, record: IterationRecord) -> dict:
             "unclassified_publications": sum(item.relevance_category is None and item.relevance_score is None for item in screening),
         }
     if state.uses_scored_relevance:
-        score_counts = relevance_score_counts(item.relevance_score for item in screening)
+        score_counts = relevance_score_counts((item.relevance_score for item in screening), state.relevance_scale)
         relevant = sum(item.is_relevant is True for item in screening)
         scored_count = sum(score_counts.values())
         relevance.update(
@@ -150,7 +161,7 @@ def iteration_metrics(state: ResearchState, record: IterationRecord) -> dict:
             not_relevant_publications=scored_count - relevant,
             new_relevant_publications=len(newly_relevant_ids(state, record)),
             relevance_rate=relevant / scored_count if scored_count else None,
-            highly_relevant_publications=score_counts[5],
+            highly_relevant_publications=score_counts[_top_score(state)],
         )
     validation = list(record.validation_changes.values())
     if search:
@@ -220,7 +231,7 @@ def cumulative_metrics(state: ResearchState) -> dict:
                 newly_relevant_ids(state, row) for row in state.iteration_history
             ))),
             relevance_rate=metrics.relevance_rate,
-            highly_relevant_publications=metrics.relevance_score_counts[5],
+            highly_relevant_publications=metrics.relevance_score_counts[_top_score(state)],
         )
     return {
         "retrieved_records": returned,

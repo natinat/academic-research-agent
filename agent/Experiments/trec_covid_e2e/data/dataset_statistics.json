@@ -1,0 +1,78 @@
+{
+  "40": {
+    "publications": 30,
+    "by_relevance": {
+      "2": 10,
+      "1": 10,
+      "0": 10
+    },
+    "title_and_abstract": 29,
+    "title_only": 1,
+    "abstract_only": 0,
+    "no_title_or_abstract": 0,
+    "missing_doi": 5,
+    "missing_year": 0,
+    "missing_authors": 30
+  },
+  "42": {
+    "publications": 30,
+    "by_relevance": {
+      "0": 10,
+      "1": 10,
+      "2": 10
+    },
+    "title_and_abstract": 22,
+    "title_only": 8,
+    "abstract_only": 0,
+    "no_title_or_abstract": 0,
+    "missing_doi": 9,
+    "missing_year": 0,
+    "missing_authors": 30
+  },
+  "45": {
+    "publications": 30,
+    "by_relevance": {
+      "2": 10,
+      "1": 10,
+      "0": 10
+    },
+    "title_and_abstract": 23,
+    "title_only": 7,
+    "abstract_only": 0,
+    "no_title_or_abstract": 0,
+    "missing_doi": 9,
+    "missing_year": 0,
+    "missing_authors": 30
+  },
+  "47": {
+    "publications": 30,
+    "by_relevance": {
+      "2": 10,
+      "1": 10,
+      "0": 10
+    },
+    "title_and_abstract": 27,
+    "title_only": 3,
+    "abstract_only": 0,
+    "no_title_or_abstract": 0,
+    "missing_doi": 8,
+    "missing_year": 0,
+    "missing_authors": 30
+  },
+  "pooled": {
+    "publications": 120,
+    "title_and_abstract": 101,
+    "title_only": 19,
+    "abstract_only": 0,
+    "no_title_or_abstract": 0,
+    "missing_doi": 31,
+    "missing_year": 0,
+    "missing_authors": 120,
+    "by_relevance": {
+      "1": 40,
+      "2": 40,
+      "0": 40
+    }
+  },
+  "pairs_shared_across_questions": 0
+}

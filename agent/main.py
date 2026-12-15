@@ -1,14 +1,14 @@
 """Command-line entry point for original-question literature retrieval."""
 
 import argparse
-from datetime import datetime
 from pathlib import Path
 from time import perf_counter
 
 from agent.api_usage import DEFAULT_OPENALEX_PAGE_SIZE, APIUsageTracker, UsageLimits
 from agent.controller import ResearchController, resolve_run_configuration
 from agent.input_parser import ResearchInput, parse_research_input
-from agent.shared_state import CollectionSettings, ResearchState, RunConfiguration
+from agent.report_html import render_report_html
+from agent.shared_state import RELEVANCE_SCORE_BY_CATEGORY, CollectionSettings, ResearchState, RunConfiguration
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -22,8 +22,10 @@ def build_parser() -> argparse.ArgumentParser:
     for field in ("min_topic_coverage", "min_constraint_coverage", "min_evidence_coverage"):
         parser.add_argument("--" + field.replace("_", "-"), type=float,
                             default=CollectionSettings.model_fields[field].default)
-    parser.add_argument("--min-relevance-score", type=int, default=CollectionSettings.model_fields["min_relevance_score"].default,
-                        help="Minimum score for binary relevance and downstream selection.")
+    parser.add_argument("--min-relevance-score", type=int, choices=sorted(RELEVANCE_SCORE_BY_CATEGORY.values()),
+                        default=CollectionSettings.model_fields["min_relevance_score"].default,
+                        help="Minimum score for inclusion: 2 Fully relevant, 1 Partially relevant, 0 Not relevant "
+                             "(default 1 includes fully and partially relevant publications).")
     parser.add_argument("--planner-model", help="Override the configured Planner model.")
     parser.add_argument("--structured-input", action="store_true",
                         help="Use the exact question and explicit filters without the LLM input parser.")
@@ -66,6 +68,7 @@ def main(argv=None, *, configuration: RunConfiguration | None = None) -> int:
         research_question=request, usage_limits=configuration.usage_limits,
         retrieval_settings=configuration.retrieval_settings, collection_settings=configuration.collection_settings,
     )
+    state.start_tracking()
     started = perf_counter()
     parsed_filters = {}
     if not args.structured_input:
@@ -85,19 +88,27 @@ def main(argv=None, *, configuration: RunConfiguration | None = None) -> int:
         state.execution.api_calls = counters["api_calls"]
         state.execution.tokens_used = counters["tokens_used"]
 
+    timestamp = state.run_started_at.strftime("%Y%m%dT%H%M%S%fZ")
+    state_filename = f"research_state_{timestamp}_{state.run_id}.json"
     if state.execution.status != "failed":
-        state = controller.run(state.research_question, state, **parsed_filters)
+        state = controller.run(state.research_question, state, state_filename=state_filename, **parsed_filters)
 
     state.execution.runtime_seconds = perf_counter() - started
     directory = args.reports_dir or Path(__file__).resolve().parents[1] / "reports"
     directory.mkdir(parents=True, exist_ok=True)
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
-    path = directory / f"research_state_{timestamp}.json"
+    path = directory / state_filename
     path.write_text(state.model_dump_json(indent=2), encoding="utf-8")
     print(f"Termination reason: {state.execution.termination_reason}")
     print(f"Iterations: {state.execution.iteration} | Publications: {len(state.publications)}")
     print(f"API calls: {state.execution.api_calls} | Tokens: {state.execution.tokens_used}")
     print(f"State JSON: {path.resolve()}")
+    if state.final_report is not None:
+        report_path = directory / f"report_{timestamp}_{state.run_id}.md"
+        report_path.write_bytes(state.final_report.encode("utf-8"))
+        html_path = report_path.with_suffix(".html")
+        html_path.write_text(render_report_html(state.final_report), encoding="utf-8")
+        print(f"Final report HTML: {html_path.resolve()}")
+        print(f"Final report: {report_path.resolve()}")
     if state.execution.error_type == "KeyboardInterrupt":
         return 130
     return int(state.execution.status == "failed")

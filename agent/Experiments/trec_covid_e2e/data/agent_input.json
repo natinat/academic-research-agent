@@ -1,0 +1,989 @@
+{
+  "source": "TREC-COVID (CORD-19 2020-07-16) fixed candidate collection",
+  "questions": [
+    {
+      "question_id": "40",
+      "research_question": "What are the observed mutations in the SARS-CoV-2 genome and how often do the mutations occur?",
+      "publications": [
+        {
+          "publication_id": "W9000000065",
+          "title": "Identification of Residues of SARS-CoV nsp1 That Differentially Affect Inhibition of Gene Expression and Antiviral Signaling",
+          "abstract": "An epidemic of Severe Acute Respiratory Syndrome (SARS) led to the identification of an associated coronavirus, SARS-CoV. This virus evades the host innate immune response in part through the expression of its non-structural protein (nsp) 1, which inhibits both host gene expression and virus- and interferon (IFN)-dependent signaling. Thus, nsp1 is a promising target for drugs, as inhibition of nsp1 would make SARS-CoV more susceptible to the host antiviral defenses. To gain a better understanding of nsp1 mode of action, we generated and analyzed 38 mutants of the SARS-CoV nsp1, targeting 62 solvent exposed residues out of the 180 amino acid protein. From this work, we identified six classes of mutants that abolished, attenuated or increased nsp1 inhibition of host gene expression and/or antiviral signaling. Each class of mutants clustered on SARS-CoV nsp1 surface and suggested nsp1 interacts with distinct host factors to exert its inhibitory activities. Identification of the nsp1 residues critical for its activities and the pathways involved in these activities should help in the design of drugs targeting nsp1. Significantly, several point mutants increased the inhibitory activity of nsp1, suggesting that coronaviruses could evolve a greater ability to evade the host response through mutations of such residues.",
+          "doi": "10.1371/journal.pone.0062416",
+          "publication_year": 2013,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000057",
+          "title": "Evidence for mutations in SARS‐CoV‐2 Italian isolates potentially affecting virus transmission",
+          "abstract": "Italy is the first western country suffering heavy SARS‐CoV‐2 transmission and disease impact after Covid‐19 pandemia started in China. Even though the presence of mutations on spike glycoprotein and nucleocapsid in Italian isolates has been reported, the potential impact of these mutations on viral transmission has not been evaluated. We have compared SARS‐CoV‐2 genome sequences from Italian patients with virus sequences from Chinese patients. We focussed upon three non‐synonimous mutations of genes coding for S(one) and N (two) viral proteins present in Italian isolates and absent in Chinese ones, using various bio‐informatic tools. Amino acid analysis and changes in three‐dimensional protein structure suggests the mutations reduce protein stability and, particularly for S1 mutation, the enhanced torsional ability of the molecule could favour virus binding to cell receptor(s). This theoretical interpretation awaits experimental and clinical confirmation. This article is protected by copyright. All rights reserved.",
+          "doi": "10.1002/jmv.26104",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000086",
+          "title": "Evolving geographic diversity in SARS-CoV2 and in silico analysis of replicating enzyme 3CLpro targeting repurposed drug candidates",
+          "abstract": "BACKGROUND: Severe acute respiratory syndrome (SARS) has been initiating pandemics since the beginning of the century. In December 2019, the world was hit again by a devastating SARS episode that has so far infected almost four million individuals worldwide, with over 200,000 fatalities having already occurred by mid-April 2020, and the infection rate continues to grow exponentially. SARS coronavirus 2 (SARS-CoV-2) is a single stranded RNA pathogen which is characterised by a high mutation rate. It is vital to explore the mutagenic capability of the viral genome that enables SARS-CoV-2 to rapidly jump from one host immunity to another and adapt to the genetic pool of local populations. METHODS: For this study, we analysed 2301 complete viral sequences reported from SARS-CoV-2 infected patients. SARS-CoV-2 host genomes were collected from The Global Initiative on Sharing All Influenza Data (GISAID) database containing 9 genomes from pangolin-CoV origin and 3 genomes from bat-CoV origin, Wuhan SARS-CoV2 reference genome was collected from GeneBank database. The Multiple sequence alignment tool, Clustal Omega was used for genomic sequence alignment. The viral replicating enzyme, 3-chymotrypsin-like cysteine protease (3CLpro) that plays a key role in its pathogenicity was used to assess its affinity with pharmacological inhibitors and repurposed drugs such as anti-viral flavones, biflavanoids, anti-malarial drugs and vitamin supplements. RESULTS: Our results demonstrate that bat-CoV shares > 96% similar identity, while pangolin-CoV shares 85.98% identity with Wuhan SARS-CoV-2 genome. This in-depth analysis has identified 12 novel recurrent mutations in South American and African viral genomes out of which 3 were unique in South America, 4 unique in Africa and 5 were present in-patient isolates from both populations. Using state of the art in silico approaches, this study further investigates the interaction of repurposed drugs with the SARS-CoV-2 3CLpro enzyme, which regulates viral replication machinery. CONCLUSIONS: Overall, this study provides insights into the evolving mutations, with implications to understand viral pathogenicity and possible new strategies for repurposing compounds to combat the nCovid-19 pandemic.",
+          "doi": null,
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000045",
+          "title": "Perspectives of Immune Therapy in Coronavirus Disease 2019",
+          "abstract": "The global fight against coronavirus disease 2019 (COVID-19) is largely based on strategies to boost immune responses to severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) and prevent its severe course and complications. The human defence may include antibodies which interact with SARS-CoV-2 and neutralize its aggressive actions on multiple organ systems. Protective cross-reactivity of antibodies against measles and other known viral infections has been postulated, primarily as a result of the initial observations of asymptomatic and mild COVID-19 in children. Uncontrolled case series have demonstrated virus-neutralizing effect of convalescent plasma, supporting its efficiency at early stages of contracting SARS-CoV-2. Given the variability of the virus structure, the utility of convalescent plasma is limited to the geographic area of its preparation, and for a short period of time. Intravenous immunoglobulin may also be protective in view of its nonspecific antiviral and immunomodulatory effects. Finally, human monoclonal antibodies may interact with some SARS-CoV-2 proteins, inhibiting the virus-receptor interaction and prevent tissue injury. The improved understanding of the host antiviral responses may help develop safe and effective immunotherapeutic strategies against COVID-19 in the foreseeable future.",
+          "doi": "10.3346/jkms.2020.35.e176",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000100",
+          "title": "Coronavirus Infection in Acute Lower Respiratory Tract Disease of Infants",
+          "abstract": "A serologic surveillance of lower respiratory tract disease in 417 hospitalized children under 18 months of age revealed infection with coronaviruses (strains OC43 and/or 229E) in 34 (8.2%). During the same interval, one of 13 control infants was infected. There were two distinct periods lasting six and 14 weeks, respectively, during which the incidence rose to as high as 18.9% of patients with lower respiratory tract disease. The incidence of coronavirus infection in patients with pneumonia and bronchiolitis was higher than the incidences of adenoviruses, influenza, parainfluenza viruses types 1 and 2, and rhinoviruses, and lower only than the incidences of parainfluenza virus type 3 and respiratory syncytial virus. Coronaviruses serologically similar or identical to strain 229E were recovered from frozen nasal washes obtained during the acute phase of pneumonia in two children.",
+          "doi": "10.1093/infdis/130.5.502",
+          "publication_year": 1974,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000059",
+          "title": "Distinct viral clades of SARS-CoV-2: Implications for modeling of viral spread",
+          "abstract": null,
+          "doi": null,
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000114",
+          "title": "Multiple gene mutations identified in patients infected with influenza A (H7N9) virus",
+          "abstract": "Influenza A (H7N9) virus induced high mortality since 2013. It is important to elucidate the potential genetic variations that contribute to virus infection susceptibilities. In order to identify genetic mutations that might increase host susceptibility to infection, we performed exon sequencing and validated the SNPS by Sanger sequencing on 18 H7N9 patients. Blood samples were collected from 18 confirmed H7N9 patients. The genomic DNA was captured with the Agilent SureSelect Human All Exon kit, sequenced on the Illumina Hiseq 2000, and the resulting data processed and annotated with Genome analysis Tool. SNPs were verified by independent Sanger sequencing. The DAVID database and the DAPPLE database were used to do bioinformatics analysis. Through exon sequencing and Sanger sequencing, we identified 21 genes that were highly associated with H7N9 influenza infection. Protein-protein interaction analysis showed that direct interactions among genetic products were significantly higher than expected (p = 0.004), and DAVID analysis confirmed the defense-related functions of these genes. Gene mutation profiles of survived and non-survived patients were similar, suggesting some of genes identified in this study may be associated with H7N9 influenza susceptibility. Host specific genetic determinants of disease severity identified by this approach may provide new targets for the treatment of H7N9 influenza.",
+          "doi": "10.1038/srep25614",
+          "publication_year": 2016,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000113",
+          "title": "Analysis of a SARS-CoV-2-Infected Individual Reveals Development of Potent Neutralizing Antibodies with Limited Somatic Mutation",
+          "abstract": "Antibody responses develop following SARS-CoV-2 infection, but little is known about their epitope specificities, clonality, binding affinities, epitopes, and neutralizing activity. We isolated B cells specific for the SARS-CoV-2 envelope glycoprotein spike (S) from a COVID-19-infected subject 21 days after the onset of clinical disease. 45 S-specific monoclonal antibodies were generated. They had undergone minimal somatic mutation with limited clonal expansion, and three bound the receptor-binding domain (RBD). Two antibodies neutralized SARS-CoV-2. The most potent antibody bound the RBD and prevented binding to the ACE2 receptor, while the other bound outside the RBD. Thus, most anti-S antibodies that were generated in this patient during the first weeks of COVID-19 infection were non-neutralizing and target epitopes outside the RBD. Antibodies that disrupt the SARS-CoV-2 S-ACE2 interaction can potently neutralize the virus without undergoing extensive maturation. Such antibodies have potential preventive and/or therapeutic potential and can serve as templates for vaccine design.",
+          "doi": null,
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000026",
+          "title": "Infidelity of SARS-CoV Nsp14-Exonuclease Mutant Virus Replication Is Revealed by Complete Genome Sequencing",
+          "abstract": "Most RNA viruses lack the mechanisms to recognize and correct mutations that arise during genome replication, resulting in quasispecies diversity that is required for pathogenesis and adaptation. However, it is not known how viruses encoding large viral RNA genomes such as the Coronaviridae (26 to 32 kb) balance the requirements for genome stability and quasispecies diversity. Further, the limits of replication infidelity during replication of large RNA genomes and how decreased fidelity impacts virus fitness over time are not known. Our previous work demonstrated that genetic inactivation of the coronavirus exoribonuclease (ExoN) in nonstructural protein 14 (nsp14) of murine hepatitis virus results in a 15-fold decrease in replication fidelity. However, it is not known whether nsp14-ExoN is required for replication fidelity of all coronaviruses, nor the impact of decreased fidelity on genome diversity and fitness during replication and passage. We report here the engineering and recovery of nsp14-ExoN mutant viruses of severe acute respiratory syndrome coronavirus (SARS-CoV) that have stable growth defects and demonstrate a 21-fold increase in mutation frequency during replication in culture. Analysis of complete genome sequences from SARS-ExoN mutant viral clones revealed unique mutation sets in every genome examined from the same round of replication and a total of 100 unique mutations across the genome. Using novel bioinformatic tools and deep sequencing across the full-length genome following 10 population passages in vitro, we demonstrate retention of ExoN mutations and continued increased diversity and mutational load compared to wild-type SARS-CoV. The results define a novel genetic and bioinformatics model for introduction and identification of multi-allelic mutations in replication competent viruses that will be powerful tools for testing the effects of decreased fidelity and increased quasispecies diversity on viral replication, pathogenesis, and evolution.",
+          "doi": "10.1371/journal.ppat.1000896",
+          "publication_year": 2010,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000108",
+          "title": "Mutations of 3c and spike protein genes correlate with the occurrence of feline infectious peritonitis",
+          "abstract": "Abstract The genes encoding accessory proteins 3a, 3b, 3c, 7a and 7b, the S2 domain of the spike (S) protein gene and the membrane (M) protein gene of feline infectious peritonitis virus (FIPV) and feline enteric coronavirus (FECV) samples were amplified, cloned and sequenced. For this faeces and/or ascites samples from 19 cats suffering from feline infectious peritonitis (FIP) as well as from 20 FECV-infected healthy cats were used. Sequence comparisons revealed that 3c genes of animals with FIP were heavily affected by nucleotide deletions and point mutations compared to animals infected with FECV; these alterations resulted either in early termination or destruction of the translation initiation codon. Two ascites-derived samples of cats with FIP which displayed no alterations of ORF3c harboured mutations in the S2 domain of the S protein gene which resulted in amino acid exchanges or deletions. Moreover, changes in 3c were often accompanied by mutations in S2. In contrast, in samples obtained from faeces of healthy cats, the ORF3c was never affected by such mutations. Similarly ORF3c from faecal samples of the cats with FIP was mostly intact and showed only in a few cases the same mutations found in the respective ascites samples. The genes encoding 3a, 3b, 7a and 7b displayed no mutations linked to the feline coronavirus (FCoV) biotype. The M protein gene was found to be conserved between FECV and FIPV samples. Our findings suggest that mutations of 3c and spike protein genes correlate with the occurrence of FIP.",
+          "doi": "10.1016/j.vetmic.2014.07.020",
+          "publication_year": 2014,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000098",
+          "title": "Comparative genomics suggests limited variability and similar evolutionary patterns between major clades of SARS-CoV-2",
+          "abstract": "Phylogenomic analysis of SARS-CoV-2 as available from publicly available repositories suggests the presence of 3 prevalent groups of viral episomes (super-clades), which are mostly associated with outbreaks in distinct geographic locations (China, USA and Europe). While levels of genomic variability between SARS-CoV-2 isolates are limited, to our knowledge, it is not clear whether the observed patterns of variability in viral super-clades reflect ongoing adaptation of SARS-CoV-2, or merely genetic drift and founder effects. Here, we analyze more than 1100 complete, high quality SARS-CoV-2 genome sequences, and provide evidence for the absence of distinct evolutionary patterns/signatures in the genomes of the currently known major clades of SARS-CoV-2. Our analyses suggest that the presence of distinct viral episomes at different geographic locations are consistent with founder effects, coupled with the rapid spread of this novel virus. We observe that while cross species adaptation of the virus is associated with hypervariability of specific protein coding regions (including the RDB domain of the spike protein), the more variable genomic regions between extant SARS-CoV-2 episomes correspond with the 3’ and 5’ UTRs, suggesting that at present viral protein coding genes should not be subjected to different adaptive evolutionary pressures in different viral strains. Although this study can not be conclusive, we believe that the evidence presented here is strongly consistent with the notion that the biased geographic distribution of SARS-CoV-2 isolates should not be associated with adaptive evolution of this novel pathogen.",
+          "doi": "10.1101/2020.03.30.016790",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000043",
+          "title": "Correlation between mutation rate and genome size in riboviruses: mutation rate of bacteriophage Qβ.",
+          "abstract": "Genome sizes and mutation rates covary across all domains of life. In unicellular organisms and DNA viruses, they show an inverse relationship known as Drake's rule. However, it is still unclear whether a similar relationship exists between genome sizes and mutation rates in RNA genomes. Coronaviruses, the RNA viruses with the largest genomes (∼30 kb), encode a proofreading 3' exonuclease that allows them to increase replication fidelity. However, it is unknown whether, conversely, the RNA viruses with the smallest genomes tend to show particularly high mutation rates. To test this, we measured the mutation rate of bacteriophage Qβ, a 4.2-kb levivirus. Amber reversion-based Luria-Delbrück fluctuation tests combined with mutant sequencing gave an estimate of 1.4 × 10(-4) substitutions per nucleotide per round of copying, the highest mutation rate reported for any virus using this method. This estimate was confirmed using a direct plaque sequencing approach and after reanalysis of previously published estimates for this phage. Comparison with other riboviruses (all RNA viruses except retroviruses) provided statistical support for a negative correlation between mutation rates and genome sizes. We suggest that the mutation rates of RNA viruses might be optimized for maximal adaptability and that the value of this optimum may in turn depend inversely on genome size.",
+          "doi": "10.1534/genetics.113.154963",
+          "publication_year": 2013,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000118",
+          "title": "Existing host range mutations constrain further emergence of RNA viruses",
+          "abstract": "RNA viruses are capable of rapid host shifting, typically due to a point mutation that confers expanded host range. As additional point mutations are necessary for further expansions, epistasis among host range mutations can potentially affect the mutational neighborhood and frequency of niche expansion. We mapped the mutational neighborhood of host range expansion using three genotypes of the dsRNA bacteriophage phi6 (wildtype and two isogenic host range mutants) on the novel host Pseudomonas syringae pv. atrofaciens (PA). Sanger sequencing of fifty PA mutant clones for each genotype and population Illumina sequencing both revealed the same high frequency mutations allowing infection of PA. Wildtype phi6 had at least nine different ways of mutating to enter the novel host, eight of which are in p3 (host attachment protein gene), and 13/50 clones had unchanged p3 genes. However, the two isogenic mutants had dramatically restricted neighborhoods: only one or two mutations, all in p3. Deep sequencing revealed that wildtype clones without mutations in p3 likely had changes in p12 (morphogenic protein), a region that was not polymorphic for the two isogenic host range mutants. Sanger sequencing confirmed that 10/13 of the wildtype phi6 clones had nonsynonymous mutations in p12 and two others had point mutations in p9 and p5 – none of these genes had previously been associated with host range expansion in phi6. We demonstrate, for the first time, epistatic constraint in an RNA virus due to host range mutations themselves, which has implications for models of serial host range expansion. RNA viruses mutate rapidly and frequently expand their host ranges to infect novel hosts, leading to serial host shifts. Using an RNA bacteriophage model system (Pseudomonas phage phi6), we studied the impact of pre-existing host range mutations on another host range expansion. Results from both clonal Sanger and Illumina sequencing show extant host range mutations dramatically narrow the neighborhood of potential host range mutations compared to wildtype phi6. This research suggests that serial host shifting viruses may follow a small number of molecular paths to enter additional novel hosts. We also identified new genes involved in phi6 host range expansion, expanding our knowledge of this important model system in experimental evolution.",
+          "doi": "10.1101/394080",
+          "publication_year": 2018,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000044",
+          "title": "Decoding SARS-CoV-2 Transmission and Evolution and Ramifications for COVID-19 Diagnosis, Vaccine, and Medicine",
+          "abstract": "Tremendous effort has been given to the development of diagnostic tests, preventive vaccines, and therapeutic medicines for coronavirus disease 2019 (COVID-19) caused by severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2). Much of this development has been based on the reference genome collected on January 5, 2020. Based on the genotyping of 15â¯140 genome samples collected up to June 1, 2020, we report that SARS-CoV-2 has undergone 8309 single mutations which can be clustered into six subtypes. We introduce mutation ratio and mutation h-index to characterize the protein conservativeness and unveil that SARS-CoV-2 envelope protein, main protease, and endoribonuclease protein are relatively conservative, while SARS-CoV-2 nucleocapsid protein, spike protein, and papain-like protease are relatively nonconservative. In particular, we have identified mutations on 40% of nucleotides in the nucleocapsid gene in the population level, signaling potential impacts on the ongoing development of COVID-19 diagnosis, vaccines, and antibody and small-molecular drugs.",
+          "doi": null,
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000116",
+          "title": "Coding potential and sequence conservation of SARS-CoV-2 and related animal viruses",
+          "abstract": "Abstract In December 2019, a novel human-infecting coronavirus (SARS-CoV-2) was recognized in China. In a few months, SARS-CoV-2 has caused thousands of disease cases and deaths in several countries. Phylogenetic analyses indicated that SARS-CoV-2 clusters with SARS-CoV in the Sarbecovirus subgenus and viruses related to SARS-CoV-2 were identified from bats and pangolins. Coronaviruses have long and complex genomes with high plasticity in terms of gene content. To date, the coding potential of SARS-CoV-2 remains partially unknown. We thus used available sequences of bat and pangolin viruses to determine the selective events that shaped the genome structure of SARS-CoV-2 and to assess its coding potential. By searching for signals of significantly reduced variability at synonymous sites (dS), we identified six genomic regions, one of these corresponding to the programmed −1 ribosomal frameshift. The most prominent signal of dS reduction was observed within the E gene. A genome-wide analysis of conserved RNA structures indicated that this region harbors a putative functional RNA element that is shared with the SARS-CoV lineage. Additional signals of reduced dS indicated the presence of internal ORFs. Whereas the presence ORF9a (internal to N) was previously proposed by homology with a well characterized protein of SARS-CoV, ORF3h (for hypothetical, within ORF3a) was not previously described. The predicted product of ORF3h has 90% identity with the corresponding predicted product of SARS-CoV and displays features suggestive of a viroporin. Finally, analysis of the putative ORF10 revealed high dN/dS (3.82) in SARS-CoV-2 and related coronaviruses. In the SARS-CoV lineage, the ORF is predicted to encode a truncated protein and is neutrally evolving. These data suggest that ORF10 encodes a functional protein in SARS-CoV-2 and that positive selection is driving its evolution. Experimental analyses will be necessary to validate and characterize the coding and non-coding functional elements we identified.",
+          "doi": "10.1016/j.meegid.2020.104353",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000033",
+          "title": "Implications of SARS-CoV-2 Mutations for Genomic RNA Structure and Host microRNA Targeting.",
+          "abstract": "The SARS-CoV-2 virus is a recently-emerged zoonotic pathogen already well adapted to transmission and replication in humans. Although the mutation rate is limited, recently introduced mutations in SARS-CoV-2 have the potential to alter viral fitness. In addition to amino acid changes, mutations could affect RNA secondary structure critical to viral life cycle, or interfere with sequences targeted by host miRNAs. We have analysed subsets of genomes from SARS-CoV-2 isolates from around the globe and show that several mutations introduce changes in Watson-Crick pairing, with resultant changes in predicted secondary structure. Filtering to targets matching miRNAs expressed in SARS-CoV-2-permissive host cells, we identified ten separate target sequences in the SARS-CoV-2 genome; three of these targets have been lost through conserved mutations. A genomic site targeted by the highly abundant miR-197-5p, overexpressed in patients with cardiovascular disease, is lost by a conserved mutation. Our results are compatible with a model that SARS-CoV-2 replication within the human host is constrained by host miRNA defences. The impact of these and further mutations on secondary structures, miRNA targets or potential splice sites offers a new context in which to view future SARS-CoV-2 evolution, and a potential platform for engineering conditional attenuation to vaccine development, as well as providing a better understanding of viral tropism and pathogenesis.",
+          "doi": "10.3390/ijms21134807",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000067",
+          "title": "Analysis of Codon Usage and Nucleotide Bias in Middle East Respiratory Syndrome Coronavirus Genes",
+          "abstract": "The Middle East Respiratory Syndrome (MERS) is an emerging disease caused by a recently identified human coronavirus (CoV). Over 2494 laboratory-confirmed cases and 858 MERS-related deaths have been reported from 27 countries. MERS-CoV has been associated with a high case fatality rate, especially in patients with pre-existing conditions. Despite the fatal nature of MERS-CoV infection, a comprehensive study to explore its evolution and adaptation in different hosts is lacking. We performed codon usage analyses on 4751 MERS-CoV genes and determined underlying forces that affect the codon usage bias in the MERS-CoV genome. The current analyses revealed a low but highly conserved, gene-specific codon usage bias in the MERS-CoV genome. The codon usage bias is mainly shaped by natural selection, while mutational pressure emerged as a minor factor affecting codon usage in some genes. Other contributory factors included CpG dinucleotide bias, physical and chemical properties of encoded proteins and gene length. Results reported in this study provide considerable insights into the molecular evaluation of MERS-CoV and could serve as a theoretical basis for optimizing MERS-CoV gene expression to study the functional relevance of various MERS-CoV proteins. Alternatively, an attenuated vaccine strain containing hundreds of silent mutations could be engineered. Codon de-optimization will not affect the amino acid sequence or antigenicity of a vaccine strain, but the sheer number of mutations would make viral reversion to a virulent phenotype extremely unlikely.",
+          "doi": "10.1177/1176934320918861",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000101",
+          "title": "The origin and underlying driving forces of the SARS-CoV-2 outbreak",
+          "abstract": "BACKGROUND: SARS-CoV-2 began spreading in December 2019 and has since become a pandemic that has impacted many aspects of human society. Several issues concerning the origin, time of introduction to humans, evolutionary patterns, and underlying force driving the SARS-CoV-2 outbreak remain unclear. METHOD: Genetic variation in 137 SARS-CoV-2 genomes and related coronaviruses as of 2/23/2020 was analyzed. RESULT: After correcting for mutational bias, the excess of low frequency mutations on both synonymous and nonsynonymous sites was revealed which is consistent with the recent outbreak of the virus. In contrast to adaptive evolution previously reported for SARS-CoV during its brief epidemic in 2003, our analysis of SARS-CoV-2 genomes shows signs of relaxation. The sequence similarity in the spike receptor binding domain between SARS-CoV-2 and a sequence from pangolin is probably due to an ancient intergenomic introgression that occurred approximately 40 years ago. The current outbreak of SARS-CoV-2 was estimated to have originated on 12/11/2019 (95% HPD 11/13/2019-12/23/2019). The effective population size of the virus showed an approximately 20-fold increase from the onset of the outbreak to the lockdown of Wuhan (1/23/2020) and ceased to increase afterwards, demonstrating the effectiveness of social distancing in preventing its spread. Two mutations, 84S in orf8 protein and 251 V in orf3 protein, occurred coincidentally with human intervention. The former first appeared on 1/5/2020 and plateaued around 1/23/2020. The latter rapidly increased in frequency after 1/23/2020. Thus, the roles of these mutations on infectivity need to be elucidated. Genetic diversity of SARS-CoV-2 collected from China is two times higher than those derived from the rest of the world. A network analysis found that haplotypes collected from Wuhan were interior and had more mutational connections, both of which are consistent with the observation that the SARS-CoV-2 outbreak originated in China. CONCLUSION: SARS-CoV-2 might have cryptically circulated within humans for years before being discovered. Data from the early outbreak and hospital archives are needed to trace its evolutionary path and determine the critical steps required for effective spreading.",
+          "doi": null,
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000005",
+          "title": "Virus strain from a mild COVID-19 patient in Hangzhou represents a new trend in SARS-CoV-2 evolution potentially related to Furin cleavage site.",
+          "abstract": "The mutations in the SARS-CoV-2 virus genome during the spread of COVID-19 have been unclear. In 788 COVID-19 patients from Zhejiang province, we observed decreased rate of severe/critical cases, increased liver/kidney damage, and prolonged period of nuclear acid positivity, compared with patients in Wuhan, China. To investigate the underlying mechanisms, we isolated one strain of SARS-CoV-2 (ZJ01) from a mild COVID-19 patient. Thirty-five specific gene mutations were identified by gene alignment. Further phylogenetic analysis and relative synonymous codon usage heat map results suggested that ZJ01 may be a potential evolutionary branch of SARS-CoV-2. We classified 54 virus strains collected globally based on the base (C or T) at positions 8824 and 28247. ZJ01 has T at both sites and is currently the only known TT type. The prediction of the Furin cleavage site (FCS) and sequence alignment of the virus family indicated that the FCS may be an important site of coronavirus evolution. ZJ01 mutations identified near the FCS (F1-2) caused changes in the structure and electrostatic distribution of the S surface protein, further affecting the binding capacity of Furin. Single-cell sequencing and ACE2-Furin co-expression results confirmed that the Furin expression was higher in the whole body, especially in glands, liver, kidneys, and colon. Thus, FCS may help SARS-CoV-2 infect these organs. The evolutionary pattern of SARS-CoV-2 towards FCS formation may result in its clinical symptom becoming closer to HKU-1 and OC43 (the source of FCS sequence-PRRA) caused mild flu-like symptoms, further showing potential in differentiating into mild COVID-19 subtypes.",
+          "doi": "10.1080/22221751.2020.1781551",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000014",
+          "title": "Reselection of a genomic upstream open reading frame in mouse hepatitis coronavirus 5'-untranslated-region mutants.",
+          "abstract": "An AUG-initiated upstream open reading frame (uORF) encoding a potential polypeptide of 3 to 13 amino acids (aa) is found within the 5' untranslated region (UTR) of >75% of coronavirus genomes based on 38 reference strains. Potential CUG-initiated uORFs are also found in many strains. The AUG-initiated uORF is presumably translated following genomic 5'-end cap-dependent ribosomal scanning, but its function is unknown. Here, in a reverse-genetics study with mouse hepatitis coronavirus, the following were observed. (i) When the uORF AUG-initiating codon was replaced with a UAG stop codon along with a U112A mutation to maintain a uORF-harboring stem-loop 4 structure, an unimpaired virus with wild-type (WT) growth kinetics was recovered. However, reversion was found at all mutated sites within five virus passages. (ii) When the uORF was fused with genomic (main) ORF1 by converting three in-frame stop codons to nonstop codons, a uORF-ORF1 fusion protein was made, and virus replicated at WT levels. However, a frameshifting G insertion at virus passage 7 established a slightly 5'-extended original uORF. (iii) When uAUG-eliminating deletions of 20, 30, or 51 nucleotides (nt) were made within stem-loop 4, viable but debilitated virus was recovered. However, a C80U mutation in the first mutant and an A77G mutation in the second appeared by passage 10, which generated alternate uORFs that correlated with restored WT growth kinetics. In vitro, the uORF-disrupting nondeletion mutants showed enhanced translation of the downstream ORF1 compared with the WT. These results together suggest that the uORF represses ORF1 translation yet plays a beneficial but nonessential role in coronavirus replication in cell culture.",
+          "doi": "10.1128/jvi.02831-13",
+          "publication_year": 2014,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000012",
+          "title": "The response of the mental health network of the Salamanca area to the COVID-19 pandemic: The role of the telemedicine.",
+          "abstract": "The COVID-19 pandemic reached world-wide causing a great impact on healthcare services. The aim of this work is to describe the response of the Mental Health Network of the Salamanca´ Area (Spain) to this crisis and the reorganization of its resources within the first 8 weeks after the state of alarm was declared. The Psychiatry Service applied a contingency plan which included the reorganization of the human resources, the closure of some of the units and the implementation of telemedicine programs along with two specific programs, namely a mental health assistance program in the context of the infection by coronavirus, and another program for homeless people. 9.038 phone interviews were carried out in the outpatients and community mental health programs. The activity in subacute and acute wards, as well as that of the day hospital programs was decreased to 50%. Based on that this real-world response provided we concluded that the usage of telemedicine is promising in patients with any kind of disorder. Its implementation in daily practice will be considered in the future. Research must continue on COVID-19′s impact on patients with mental disorders and Psychiatry's necessary adaptations and new approaches to them.",
+          "doi": "10.1016/j.psychres.2020.113252",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000020",
+          "title": "The heterogeneous landscape and early evolution of pathogen-associated CpG dinucleotides in SARS-CoV-2",
+          "abstract": "SARS-CoV-2 infection can lead to acute respiratory syndrome in patients, which can be due in part to dysregulated immune signalling. We analyze here the occurrences of CpG dinucleotides, which are putative pathogen-associated molecular patterns, along the viral sequence. Carrying out a comparative analysis with other ssRNA viruses and within the Coronaviridae family, we find the CpG content of SARS-CoV-2, while low compared to other betacoronaviruses, widely fluctuates along its primary sequence. While the CpG relative abundance and its associated CpG force parameter [1] are low for the spike protein (S) and comparable to circulating seasonal coronaviruses such as HKU1, they are much greater and comparable to SARS and MERS for the 3’-end of the viral genome. In particular, the nucleocapsid protein (N), whose transcripts are relatively abundant in the cytoplasm of infected cells and present in the 3’UTRs of all subgenomic RNA, has high CpG content. We speculate this dual nature of CpG content can confer to SARS-CoV-2 high ability to both enter the host and trigger pattern recognition receptors (PRRs) in different contexts. We then investigate the evolution of synonymous mutations since the outbreak of the COVID-19 pandemic. Using a new application of selective forces on dinucleotides to estimate context driven mutational processes, we find that synonymous mutations seem driven both by the viral codon bias and by the high value of the CpG force in the N protein, leading to a loss in CpG content. Sequence motifs preceding these CpG-loss-associated loci match recently identified binding patterns of the Zinc Finger anti-viral Protein (ZAP) protein.",
+          "doi": "10.1101/2020.05.06.074039",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000072",
+          "title": "SARS-CoV-2 transmission chains from genetic data: a Danish case study",
+          "abstract": "Background The COVID-19 pandemic caused by the SARS-CoV-2 virus started in China in December 2019 and has since spread globally. Information about the spread of the virus in a country can inform the gradual reopening of a country and help to avoid a second wave of infections. Denmark is currently opening up after a lockdown in mid-March. Methods We perform a phylogenetic analysis of 742 publicly available Danish SARS-CoV-2 genome sequences and put them into context using sequences from other countries. Result Our findings are consistent with several introductions of the virus to Denmark from independent sources. We identify several chains of mutations that occurred in Denmark and in at least one case find evidence that the virus spread from Denmark to other countries. A number of the mutations found in Denmark are non-synonymous, and in general there is a considerable variety of strains. The proportions of the most common haplotypes is stable after lockdown. Conclusion Our work shows how genetic data can be used to identify routes of introduction of a virus into a region and provide alternative means for verifying existing assumptions. For example, our analysis supports the hypothesis that the virus was brought to Denmark by skiers returning from Ischgl. On the other hand, we identify transmission chains suggesting that Denmark was part of a network of countries among which the virus was being transmitted; thus challenging the common narrative that Denmark only got infected from abroad. Our analysis does not indicate that the major haplotypes appearing in Denmark have a different degree of virality. Our methods can be applied to other countries, regions or even highly localised outbreaks. When used in real-time, we believe they can serve to identify transmission events and supplement traditional methods such as contact tracing.",
+          "doi": "10.1101/2020.05.29.123612",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000039",
+          "title": "Genetic evolution analysis of 2019 novel coronavirus and coronavirus from other species",
+          "abstract": "The Corona Virus Disease 2019 (COVID-19) caused by severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) is a Public Health Emergency of International Concern. However, so far, there are still controversies about the source of the virus and its intermediate host. Here, we found the novel coronavirus was closely related to coronaviruses derived from five wild animals, including Paguma larvata, Paradoxurus hermaphroditus, Civet, Aselliscus stoliczkanus and Rhinolophus sinicus, and was in the same branch of the phylogenetic tree. However, genome and ORF1a homology show that the virus is not the same coronavirus as the coronavirus derived from these five animals, whereas the virus has the highest homology with Bat coronavirus isolate RaTG13.",
+          "doi": "10.1016/j.meegid.2020.104285",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000003",
+          "title": "An integrated in silico immuno-genetic analytical platform provides insights into COVID-19 serological and vaccine targets",
+          "abstract": "Background The COVID-19 pandemic is causing a major global health and socio-economic burden, instigating the mobilisation of resources into the development of control tools, such as diagnostics and vaccines. The poor performance of some diagnostic serological tools has emphasised the need for up to date immune-informatic analyses to inform the selection of viable targets for further study. This requires the integration and analysis of genetic and immunological data for SARS-CoV-2 and its homology with other human coronavirus species to understand cross-reactivity. Methods We have developed an online tool for SARS-CoV-2 research, which combines an extensive epitope mapping and prediction meta-analysis, with an updated variant database (55,944 non-synonymous mutations) based on 16,087 whole genome sequences, and an analysis of human coronavirus homology. To demonstrate its utility, we present an integrated analysis of the SARS-CoV-2 spike and nucleocapsid proteins, which are candidate vaccine and serological diagnostic targets. Results Our analysis reveals that the nucleocapsid protein in its native form appears to be a sub-optimal target for use in serological diagnostic platforms. Whilst, a further analysis suggests that orf3a proteins may be a suitable alternative target for diagnostic assays. Conclusions The tool can be accessed online (http://genomics.lshtm.ac.uk/immuno) and will serve as a useful tool for biological discovery in the fight against SARS-CoV-2. Further, it may be adapted to inform on biological targets in future outbreaks, including new human coronaviruses that spill over from animal hosts.",
+          "doi": "10.1101/2020.05.11.089409",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000036",
+          "title": "Investigation of the Role of the Spike Protein in Reversing the Virulence of the Highly Virulent Taiwan Porcine Epidemic Diarrhea Virus Pintung 52 Strains and Its Attenuated Counterpart",
+          "abstract": "Porcine epidemic diarrhea virus (PEDV) has continuously caused severe economic losses to the global swine industries; however, no successful vaccine against PEDV has been developed. In this study, we generated four autologous recombinant viruses, including the highly virulent iPEDVPT-P5, attenuated iPEDVPT-P96, and two chimeric viruses (iPEDVPT-P5-96S and iPEDVPT-P96-5S) with the reciprocally exchanged spike (S) gene, to study the role of the S gene in PEDV pathogenesis. A deeper understanding of PEDV attenuation will aid in the rational design of a live attenuated vaccine (LAV) using reverse genetics system. Our results showed that replacing the S gene from the highly virulent iPEDVPT-P5 led to complete restoration of virulence of the attenuated iPEDVPT-P96, with nearly identical viral shedding, diarrhea pattern, and mortality rate as the parental iPEDVPT-P5. In contrast, substitution of the S gene with that from the attenuated iPEDVPT-P96 resulted in partial attenuation of iPEDVPT-P5, exhibiting similar viral shedding and diarrhea patterns as the parental iPEDVPT-P96 with slightly severe histological lesions and higher mortality rate. Collectively, our data confirmed that the attenuation of the PEDVPT-P96 virus is primarily attributed to mutations in the S gene. However, mutation in S gene alone could not fully attenuate the virulence of iPEDVPT-P5. Gene (s) other than S gene might also play a role in determining virulence.",
+          "doi": "10.3390/v12010041",
+          "publication_year": 2019,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000031",
+          "title": "Spike protein fusion loop controls SARS-CoV-2 fusogenicity and infectivity",
+          "abstract": "The Spike is a hallmark coronavirus protein that determines virus fusion, entry and spread in the host, and thus holds clues for the rapid spread of the SARS-CoV-2 pandemic. We have investigated the Spike from six β-coronaviruses, including the SARS-CoV-2, and find that their surface-exposed fusion peptides constituting the fusion loop are spatially organized contiguous to each other to work synergistically for triggering the virus-host membrane fusion process. The SARS-CoV-2 fusion peptides have unique physicochemical properties, accrued in part from the presence of consecutive prolines that impart backbone rigidity which aids the virus fusogenicity. The specific contribution of these prolines has been inferred from comparative studies of their deletion mutant in a fellow murine β-coronavirus MHV-A59 that show significantly diminished fusogenicity in vitro and associated pathogenesis in vivo. The Spike cleavage-linked priming and fusogenic conformational transition steered by the fusion loop may be critical for the SARS-CoV-2 spread. Summary The Spike protein on the SARS-CoV-2 surface is the prime mediator of COVID-191 because of its central role in virus-host attachment, virus-entry, and virus-spread2. The contagious nature of SARS-CoV-2 infection has been attributed to dense glycosylation of the Spike glycoprotein3, its high affinity of binding to human ACE2 receptor4, and cleavage5. While these may be imperative, it does not explain the uncontrolled infectivity. Here we show that properties of the fusion peptides constituting the fusion loop of SARS-CoV-2 Spike that triggers the virus fusion, distinguishes it from the other five β-coronaviruses. The SARS-CoV-2 Spike trimer surface is relatively more hydrophobic, including the surface contributed by the fusion peptides. The fusion peptides are structurally rigid owing to its consecutive prolines, aromatic/hydrophobic clusters, a stretch of consecutive β-branched amino acids, and the hydrogen bonds. The role of rigidity accrued from the presence of consecutive prolines contributing to virus fusogenicity can be deciphered from our previous murine β-coronavirus, MHV-A59 studies6. The synergy brought about by the global location of the surface exposed fusion peptides, their physicochemical features, and the fusogenic conformational transition appears to drive the fusion process, which may explain the severity of the infection and widespread nature of the COVID-19 pandemic.",
+          "doi": "10.1101/2020.07.07.191973",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000041",
+          "title": "Viral quasispecies",
+          "abstract": "Viral quasispecies refers to a population structure that consists of extremely large numbers of variant genomes, termed mutant spectra, mutant swarms or mutant clouds. Fueled by high mutation rates, mutants arise continually, and they change in relative frequency as viral replication proceeds. The term quasispecies was adopted from a theory of the origin of life in which primitive replicons) consisted of mutant distributions, as found experimentally with present day RNA viruses. The theory provided a new definition of wild type, and a conceptual framework for the interpretation of the adaptive potential of RNA viruses that contrasted with classical studies based on consensus sequences. Standard clonal analyses and deep sequencing methodologies have confirmed the presence of myriads of mutant genomes in viral populations, and their participation in adaptive processes. The quasispecies concept applies to any biological entity, but its impact is more evident when the genome size is limited and the mutation rate is high. This is the case of the RNA viruses, ubiquitous in our biosphere, and that comprise many important pathogens. In virology, quasispecies are defined as complex distributions of closely related variant genomes subjected to genetic variation, competition and selection, and that may act as a unit of selection. Despite being an integral part of their replication, high mutation rates have an upper limit compatible with inheritable information. Crossing such a limit leads to RNA virus extinction, a transition that is the basis of an antiviral design termed lethal mutagenesis.",
+          "doi": "10.1371/journal.pgen.1008271",
+          "publication_year": 2019,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000119",
+          "title": "Intra-host site-specific polymorphisms of SARS-CoV-2 is consistent across multiple samples and methodologies",
+          "abstract": "Despite the potential relevance to clinical outcome, intra-host dynamics of SARS-CoV-2 are unclear. Here, we quantify and characterize intra-host variation in SARS-CoV-2 raw sequence data uploaded to SRA as of 14 April 2020, and compare results between two sequencing methods (amplicon and RNA-Seq). Raw fastq files were quality filtered and trimmed using Trimmomatic, mapped to the WuhanHu1 reference genome using Bowtie2, and variants called with bcftools mpileup. To ensure sufficient coverage, we only included samples with 10X coverage for >90% of the genome (n=406 samples), and only variants with a depth >=10. Derived (i.e. non-reference) alleles were found at 408 sites. The number of polymorphic sites (i.e. sites with multiple alleles) within samples ranged from 0-13, with 72% of samples (295/406) having at least one polymorphic site. Correlation between number of polymorphic sites and coverage was very low for both sequencing methods (R2 < 0.1, p < 0.05). Polymorphisms were observed >1 sample at 66 sites (range: 2-38 samples). The minor allele frequency (MAF) at each shared polymorphic site was 0.03% - 48.5%. 33/66 sites occurred in ORF1a1b, and 37/66 changes were non-synonymous. At 10/66 sites, derived alleles were found in samples sequenced using both methods. Polymorphic amplicon samples were found at 10/10 positions, while polymorphic RNA-Seq samples were found at 7/10 positions. In conclusion, our results suggest that intra-host variation is prevalent among clinical samples. While mutations resulting from amplification and/or sequencing errors cannot be excluded, the observation of shared polymorphic sites with high MAF across multiple samples and sequencing methods is consistent with true underlying variation. Further investigation into intra-host evolutionary dynamics, particularly with longitudinal sampling, is critical for broader understanding of disease progression.",
+          "doi": "10.1101/2020.04.24.20078691",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000085",
+          "title": "Molecular determinants of severe acute respiratory syndrome coronavirus pathogenesis and virulence in young and aged mouse models of human disease.",
+          "abstract": "SARS coronavirus (SARS-CoV) causes severe acute respiratory tract disease characterized by diffuse alveolar damage and hyaline membrane formation. This pathology often progresses to acute respiratory distress (such as acute respiratory distress syndrome [ARDS]) and atypical pneumonia in humans, with characteristic age-related mortality rates approaching 50% or more in immunosenescent populations. The molecular basis for the extreme virulence of SARS-CoV remains elusive. Since young and aged (1-year-old) mice do not develop severe clinical disease following infection with wild-type SARS-CoV, a mouse-adapted strain of SARS-CoV (called MA15) was developed and was shown to cause lethal infection in these animals. To understand the genetic contributions to the increased pathogenesis of MA15 in rodents, we used reverse genetics and evaluated the virulence of panels of derivative viruses encoding various combinations of mouse-adapted mutations. We found that mutations in the viral spike (S) glycoprotein and, to a much less rigorous extent, in the nsp9 nonstructural protein, were primarily associated with the acquisition of virulence in young animals. The mutations in S likely increase recognition of the mouse angiotensin-converting enzyme 2 (ACE2) receptor not only in MA15 but also in two additional, independently isolated mouse-adapted SARS-CoVs. In contrast to the findings for young animals, mutations to revert to the wild-type sequence in nsp9 and the S glycoprotein were not sufficient to significantly attenuate the virus compared to other combinations of mouse-adapted mutations in 12-month-old mice. This panel of SARS-CoVs provides novel reagents that we have used to further our understanding of differential, age-related pathogenic mechanisms in mouse models of human disease.",
+          "doi": "10.1128/jvi.05957-11",
+          "publication_year": 2012,
+          "authors": []
+        }
+      ]
+    },
+    {
+      "question_id": "42",
+      "research_question": "Does Vitamin D impact COVID-19 prevention and treatment?",
+      "publications": [
+        {
+          "publication_id": "W9000000078",
+          "title": "Does vitamin D deficiency increase the severity of COVID-19?",
+          "abstract": "The severity of coronavirus 2019 infection (COVID-19) is determined by the presence of pneumonia, severe acute respiratory distress syndrome (SARS-CoV-2), myocarditis, microvascular thrombosis and/or cytokine storms, all of which involve underlying inflammation. A principal defence against uncontrolled inflammation, and against viral infection in general, is provided by T regulatory lymphocytes (Tregs). Treg levels have been reported to be low in many COVID-19 patients and can be increased by vitamin D supplementation. Low vitamin D levels have been associated with an increase in inflammatory cytokines and a significantly increased risk of pneumonia and viral upper respiratory tract infections. Vitamin D deficiency is associated with an increase in thrombotic episodes, which are frequently observed in COVID-19. Vitamin D deficiency has been found to occur more frequently in patients with obesity and diabetes. These conditions are reported to carry a higher mortality in COVID-19. If vitamin D does in fact reduce the severity of COVID-19 in regard to pneumonia/ARDS, inflammation, inflammatory cytokines and thrombosis, it is our opinion that supplements would offer a relatively easy option to decrease the impact of the pandemic.",
+          "doi": null,
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000007",
+          "title": "Stargazing in Lions",
+          "abstract": null,
+          "doi": "10.1016/b978-1-4377-1986-4.00061-5",
+          "publication_year": 2011,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000105",
+          "title": "What is the role of supplementation with ascorbic acid, zinc, vitamin D, or N-acetylcysteine for prevention or treatment of COVID-19?",
+          "abstract": "Several agents intended to supplement dietary intake or endogenous molecules may have a theoretical role in preventing or treating COVID-19. Because of their potential to influence immune response, ascorbic acid (vitamin C), zinc, vitamin D, and N-acetylcysteine have been hypothesized to be useful for prevention or treatment of COVID-19. The authors outline the biologic plausibility, applicable clinical data, and potential role of each of these agents.",
+          "doi": "10.3949/ccjm.87a.ccc046",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000075",
+          "title": "Short Communication: Vitamin D and COVID-19 infection and mortality in UK Biobank",
+          "abstract": "Purpose Vitamin D has been proposed as a potential causal factor in COVID-19 risk. We aimed to establish whether blood 25-hydroxyvitamin D (25(OH)D) concentration was associated with COVID-19 mortality, and inpatient confirmed COVID-19 infection, in UK Biobank participants. Methods UK Biobank recruited 502,624 participants aged 37-73 years between 2006 and 2010. Baseline exposure data, including 25(OH)D concentration, were linked to COVID-19 mortality. Univariable and multivariable Cox proportional hazards regression analyses were performed for the association between 25(OH)D and COVID-19 death, and poisson regression analyses for the association between 25(OH)D and severe COVID-19 infection. Results Complete data were available for 341,484 UK Biobank participants, of which 656 had inpatient confirmed COVID-19 infection and 203 died of COVID-19 infection. Vitamin D was associated with severe COVID-19 infection and mortality univariably (mortality HR=0.99; 95% CI 0.98-0.998; p=0.016), but not after adjustment for confounders (mortality HR=0.998; 95% CI=0.99-1.01; p=0.696). Conclusions Our findings do not support a potential link between vitamin D concentrations and risk of severe COVID-19 infection and mortality. Recommendations for vitamin D supplementation to lessen COVID-19 risks may provide false reassurance.",
+          "doi": "10.1101/2020.06.26.20140921",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000048",
+          "title": "COVID-19 and immunomodulation treatment for women with reproductive failures",
+          "abstract": "COVID-19 pandemic is affecting various areas of health care, including human reproduction. Many women with reproductive failures, during the peri-implantation period and pregnancy, are on the immunotherapy using immune modulators and immunosuppressant due to underlying autoimmune diseases, cellular immune dysfunction, and rheumatic conditions. Many questions have been raised for women with immunotherapy during the COVID-19 pandemic, including infection susceptibility, how to manage women with an increased risk of and active COVID-19 infection. SARS-CoV-2 is a novel virus, and not enough information exists. Yet, we aim to review the data from previous coronavirus outbreaks and current COVID-19 and provide interim guidelines for immunotherapy in women with reproductive failures.",
+          "doi": "10.1016/j.jri.2020.103168",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000030",
+          "title": "Factors Associated with Hospitalization and Disease Severity in a Racially and Ethnically Diverse Population of COVID-19 Patients",
+          "abstract": "Background: The coronavirus disease (COVID-19) first identified in Wuhan in December 2019 became a pandemic within a few months of its discovery. The impact of COVID-19 is due to both its rapid spread and its severity, but the determinants of severity have not been fully delineated. Objective: Identify factors associated with hospitalization and disease severity in a racially and ethnically diverse cohort of COVID-19 patients. Methods: We analyzed data from COVID-19 patients diagnosed at the University of Cincinnati health system from March 13, 2020 to May 31, 2020. Severe COVID-19 was defined as admission to intensive care unit or death. Logistic regression modeling adjusted for covariates was used to identify the factors associated with hospitalization and severe COVID-19. Results: Among the 689 COVID-19 patients included in our study, 29.2% were non-Hispanic White, 25.5% were non-Hispanic Black, 32.5% were Hispanic, and 12.8% were of other race/ethnicity. About 31.3% of patients were hospitalized and 13.2% had severe disease. In adjusted analyses, the sociodemographic factors associated with hospitalization and/or disease severity included older age, non-Hispanic Black or Hispanic race/ethnicity (compared non-Hispanic White), and smoking. The following comorbidities: diabetes, hypercholesterolemia, asthma, chronic obstructive pulmonary disease (COPD), chronic kidney disease, cardiovascular diseases, osteoarthritis, and vitamin D deficiency, were associated with hospitalization and/or disease severity. Hematological disorders such as anemia, coagulation disorders, and thrombocytopenia were associated with higher odds of both hospitalization and disease severity. Conclusion: This study confirms race and ethnicity as predictors of severe COVID-19 and identifies clinical risk factors not previously reported such a vitamin D deficiency, hypercholesterolemia, osteoarthritis, and anemia.",
+          "doi": "10.1101/2020.06.25.20137323",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000052",
+          "title": "Medications in COVID-19 patients: summarizing the current literature from an orthopaedic perspective",
+          "abstract": "PURPOSE: The review aims to provide a summary of the current literature regarding common medications prescribed in orthopaedic surgery and their potential implications in COVID-19 patients. METHODS: A systematic review was performed using the PRISMA guidelines. All clinical studies, reviews, consensus and guidelines related to the above medications and COVID-19 were included. RESULTS: A total of 18 articles were included. The use of analgesia, anti-inflammatories, steroids, anticoagulants, antibiotics, vitamin B, vitamin C and vitamin D and their potential impact on COVID-19 patients were reported. CONCLUSION: Eight main recommendations were derived from the review. Firstly, paracetamol remains the first line of analgesia and antipyretic. Secondly, there is no need to avoid NSAIDs for COVID-19 patients. Thirdly, opioids have the potential for immunosuppression in addition to respiratory depression and, therefore, should be prescribed with care in COVID-19 patients. Fourthly, patients with conditions where steroids are proven to be efficacious can continue to receive their steroids; otherwise, systemic steroids are not recommended for COVID-19 patients. Fifthly, orthopaedic surgeons following up on COVID-19 patients who are using steroids should continue to follow them up for possible avascular necrosis. Sixthly, whenever possible, oral anticoagulation should be converted to parental heparin. Seventhly, common orthopaedic antibiotics including penicillin and clindamycin are safe to continue for COVID-19 patients. However, for COVID-19 patients, the antibiotics can potentially be switched to macrolides and tetracyclines if the organisms are sensitive. Lastly, prescription for vitamins B, C and D should continue as per usual clinical practice.",
+          "doi": "10.1007/s00264-020-04643-5",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000050",
+          "title": "Respiratory Syncytial Virus-Induced Oxidative Stress Leads to an Increase in Labile Zinc Pools in Lung Epithelial Cells",
+          "abstract": "Zinc supplementation in cell culture has been shown to inhibit various viruses, like herpes simplex virus, rotavirus, severe acute respiratory syndrome (SARS) coronavirus, rhinovirus, and respiratory syncytial virus (RSV). However, whether zinc plays a direct antiviral role in viral infections and whether viruses have adopted strategies to modulate zinc homeostasis have not been investigated. Results from clinical trials of zinc supplementation in infections indicate that zinc supplementation may be beneficial in a pathogen- or disease-specific manner, further underscoring the importance of understanding the interaction between zinc homeostasis and virus infections at the molecular level. We investigated the effect of RSV infection on zinc homeostasis and show that RSV infection in lung epithelial cells leads to modulation of zinc homeostasis. The intracellular labile zinc pool increases upon RSV infection in a multiplicity of infection (MOI)-dependent fashion. Small interfering RNA (siRNA)-mediated knockdown of the ubiquitous zinc uptake transporter ZIP1 suggests that labile zinc levels are increased due to the increased uptake by RSV-infected cells as an antiviral response. Adding zinc to culture medium after RSV infection led to significant inhibition of RSV titers, whereas depletion of zinc by a zinc chelator, N,N,N′,N′-tetrakis(2-pyridinylmethyl)-1,2-ethanediamine (TPEN) led to an increase in RSV titers. The inhibitory effect of zinc was specific, as other divalent cations had no effect on RSV titers. Both RSV infection and zinc chelation by TPEN led to reactive oxygen species (ROS) induction, whereas addition of zinc blocked ROS induction. These results suggest a molecular link between RSV infection, zinc homeostasis, and oxidative-stress pathways and provide new insights for developing strategies to counter RSV infection. IMPORTANCE Zinc deficiency rates in developing countries range from 20 to 30%, and zinc supplementation trials have been shown to correct clinical manifestations attributed to zinc deficiency, but the outcomes in the case of respiratory infections have been inconsistent. We aimed at understanding the role of zinc homeostasis in respiratory syncytial virus (RSV) infection. Infection of lung epithelial cell lines or primary small-airway epithelial cells led to an increase in labile zinc pools, which was due to increased uptake of zinc. Zinc supplementation inhibited RSV replication, whereas zinc chelation had an opposing effect, leading to increases in RSV titers. Increases in labile zinc in RSV-infected cells coincided with induction of reactive oxygen species (ROS). Both zinc depletion and addition of exogenous ROS led to enhanced RSV infection, whereas addition of the antioxidant inhibited RSV, suggesting that zinc is part of an interplay between RSV-induced oxidative stress and the host response to maintain redox balance.",
+          "doi": "10.1128/msphere.00447-20",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000040",
+          "title": "Letter: does vitamin D have a potential role against COVID-19? Authors' reply",
+          "abstract": null,
+          "doi": null,
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000017",
+          "title": "Association of Vitamin D Deficiency and Treatment with COVID-19 Incidence",
+          "abstract": "Importance: Vitamin D treatment has been found to decrease incidence of viral respiratory tract infection, especially in vitamin D deficiency. It is unknown whether COVID-19 incidence is associated with vitamin D deficiency and treatment. Objective: To examine whether vitamin D deficiency and treatment are associated with testing positive for COVID-19. Design: Retrospective cohort study Setting: University of Chicago Medicine Participants: Patients tested for COVID-19 from 3/3/2020-4/10/2020. Vitamin D deficiency was defined by the most recent 25-hydroxycholecalciferol <20ng/ml or 1,25-dihydroxycholecalciferol <18pg/ml within 1 year before COVID-19 testing. Treatment was defined by the most recent vitamin D type and dose, and treatment changes between the time of the most recent vitamin D level and time of COVID-19 testing. Vitamin D deficiency and treatment changes were combined to categorize vitamin D status at the time of COVID-19 testing as likely deficient(last-level-deficient/treatment-not-increased), likely sufficient(last-level-not-deficient/treatment-not-decreased), or uncertain deficiency(last-level-deficient/treatment-increased or last-level-not-deficient/treatment-decreased). Main Outcomes and Measures: The main outcome was testing positive for COVID-19. Multivariable analysis tested whether the most recent vitamin D level and treatment changes after that level were associated with testing positive for COVID-19 controlling for demographic and comorbidity indicators. Bivariate analyses of associations of treatment with vitamin D deficiency and COVID-19 were performed. Results: Among 4,314 patients tested for COVID-19, 499 had a vitamin D level in the year before testing. Vitamin D status at the time of COVID-19 testing was categorized as likely deficient for 127(25%) patients, likely sufficient for 291(58%) patients, and uncertain for 81(16%) patients. In multivariate analysis, testing positive for COVID-19 was associated with increasing age(RR(age<50)=1.05,p<0.021;RR(age[≥]50)=1.02,p<0.064)), non-white race(RR=2.54,p<0.01) and being likely vitamin D deficient (deficient/treatment-not-increased:RR=1.77,p<0.02) as compared to likely vitamin D sufficient(not-deficient/treatment-not-decreased), with predicted COVID-19 rates in the vitamin D deficient group of 21.6%(95%CI[14.0%-29.2%] ) versus 12.2%(95%CI[8.9%-15.4%]) in the vitamin D sufficient group. Vitamin D deficiency declined with increasing vitamin D dose, especially of vitamin D3. Vitamin D dose was not significantly associated with testing positive for COVID-19. Conclusions and Relevance: Vitamin D deficiency that is not sufficiently treated is associated with COVID-19 risk. Testing and treatment for vitamin D deficiency to address COVID-19 warrant aggressive pursuit and study.",
+          "doi": "10.1101/2020.05.08.20095893",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000084",
+          "title": "A cohort study to evaluate the effect of combination Vitamin D, Magnesium and Vitamin B12 (DMB) on progression to severe outcome in older COVID-19 patients.",
+          "abstract": "Objective: To determine the clinical outcomes of older COVID-19 patients who received DMB compared to those who did not. We hypothesized that fewer patients administered DMB would require oxygen therapy and/or intensive care support than those who did not. Methodology: Cohort observational study of all consecutive hospitalized COVID-19 patients aged 50 and above in a tertiary academic hospital who received DMB compared to a recent cohort who did not. Patients were administered oral vitamin D3 1000 IU OD, magnesium 150mg OD and vitamin B12 500mcg OD (DMB) upon admission if they did not require oxygen therapy. Primary outcome was deterioration post-DMB administration leading to any form of oxygen therapy and/or intensive care support. Results: Between 15 January and 15 April 2020, 43 consecutive COVID-19 patients aged [≥]50 were identified. 17 patients received DMB and 26 patients did not. Baseline demographic characteristics between the two groups were similar. Significantly fewer DMB patients than controls required initiation of oxygen therapy subsequently throughout their hospitalization (17.6% vs 61.5%, P=0.006). DMB exposure was associated with odds ratios of 0.13 (95% CI: 0.03 - 0.59) and 0.15 (95% CI: 0.03 - 0.93) for oxygen therapy need and/or intensive care support on univariate and multivariate analyses respectively. Conclusions: DMB combination in older COVID-19 patients was associated with a significant reduction in proportion of patients with clinical deterioration requiring oxygen support and/or intensive care support. This study supports further larger randomized control trials to ascertain the full benefit of DMB in ameliorating COVID-19 severity.",
+          "doi": "10.1101/2020.06.01.20112334",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000111",
+          "title": "Efficacy of chloroquine and hydroxychloroquine in the treatment of COVID-19",
+          "abstract": "OBJECTIVE: The novel severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2), also called COVID-19, has caused a pandemic which has swiftly involved the entire world and raised great public health concerns. The scientific community is actively exploring treatments that would potentially be effective in combating COVID-19. Hydroxychloroquine has been demonstrated to limit the replication of SARS-CoV-2 virus in vitro. In malarial pandemic countries, chloroquine is widely used to treat malaria. In malarial non-pandemic nations, chloroquine is not widely used. Chloroquine and hydroxychloroquine share similar chemical structures and mechanisms of action. The aim of this study was to indirectly investigate the efficacy of chloroquine and hydroxychloroquine for the treatment of COVID-19 by determining the prevalence of COVID-19 in malaria pandemic and non-pandemic nations. We sought evidence to support or refute the hypothesis that these drugs could show efficacy in the treatment of COVID-19. MATERIALS AND METHODS: We reviewed in vitro studies, in vivo studies, original studies, clinical trials, and consensus reports, that were conducted to evaluate the antiviral activities of chloroquine and hydroxychloroquine. The studies on \"COVID-19 and its allied treatment were found from World Health Organization (WHO), ISI-Web of Science, PubMed, EMBASE, Scopus, Google Scholar, and clinical trial registries. The search was based on keywords: antiviral drugs, chloroquine, hydroxychloroquine, COVID-19, COVID-19 treatment modalities, and coronavirus. In addition, we analyzed the prevalence of COVID-19 in malaria pandemic and non-pandemic countries. The review and analyses were performed on March 28, 2020. RESULTS: For this study, we identified a total of 09 published articles: 03 clinical trials with sample size 150; 03 in vitro studies and 03 expert consensus reports. These studies were all suggestive that chloroquine and hydroxychloroquine can successfully treat COVID-19 infections. We found that COVID-19 infections are highly pandemic in countries where malaria is least pandemic and are least pandemic in nations where malaria is highly pandemic. CONCLUSIONS: Chloroquine and hydroxychloroquine have antiviral characteristics in vitro. The findings support the hypothesis that these drugs have efficacy in the treatment of COVID-19. People are currently using these drugs for malaria. It is reasonable, given the hypothetical benefit of these two drugs, that they are now being tested in clinical trials to assess their effectiveness to combat this global health crisis.",
+          "doi": null,
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000069",
+          "title": "Common Cold and Flu",
+          "abstract": "Most of the causative agents of the common cold are viruses. The respiratory system consists of an air conduction portion and a respiratory portion. The direct initiating factor of the common cold is low temperature, especially relative coldness. When people feel cold or chilly, vascular constriction around the inlet area of air occurs, resulting in a reduction of mucus secretion containing various antiviral soluble mediators and followed by an explosive increase in the nasal viral flora. A relatively low temperature and dryness are good conditions for viral proliferation and invasion to the body. The first symptom of the common cold is usually a runny nose, followed by a sore throat and/or systemic fever. Acute symptoms of the common cold are usually terminated within 3 days, at the longest 5~7 days. The mortality rate of severe acute respiratory syndrome (SARS) has reached around 10%. A novel swine-origin influenza A (H1N1) virus caused the occurrence of more than 130,000 patients and dead cases of more than 800 people. H5N1 avian influenza showed an extremely high mortality rate, even though its infectivity is low. A new serotype of AI (H7N9) has appeared in some areas of China. Vitamin C can prevent the onset of a cold. Vitamin C can even prevent influenza virus from spreading down from the upper respiratory tract to the lower one. In addition, levels of interferon (IFN) in the bronchoalveolar lavage (BAL) fluid are markedly low in vitamin C-insufficient mice. Inflammatory cells are markedly increased in BAL fluid, providing the immunological evidences that daily supplementation of high-dose vitamin C can prevent influenza infection and that, in extreme case, it can save the life.",
+          "doi": "10.1007/978-94-024-1713-5_5",
+          "publication_year": 2019,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000004",
+          "title": "COVID-19 and vitamin D-Is there a link and an opportunity for intervention?",
+          "abstract": null,
+          "doi": null,
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000091",
+          "title": "Polycystic ovary syndrome (PCOS) and COVID-19: an overlooked female patient population at potentially higher risk during the COVID-19 pandemic",
+          "abstract": "BACKGROUND: In women of reproductive age, polycystic ovary syndrome (PCOS) constitutes the most frequent endocrine disorder. Women with PCOS are considered to typically belong to an age and sex group which is at lower risk for severe COVID-19. MAIN BODY: Emerging data link the risk of severe COVID-19 with certain factors such as hyper-inflammation, ethnicity predisposition, low vitamin D levels, and hyperandrogenism, all of which have known direct associations with PCOS. Moreover, in this common female patient population, there is markedly high prevalence of multiple cardio-metabolic conditions, such as type 2 diabetes, obesity, and hypertension, which may significantly increase the risk for adverse COVID-19-related outcomes. This strong overlap of risk factors for both worse PCOS cardio-metabolic manifestations and severe COVID-19 should be highlighted for the clinical practice, particularly since women with PCOS often receive fragmented care from multiple healthcare services. Comprehensively informing women with PCOS regarding the potential risks from COVID-19 and how this may affect their management is also essential. CONCLUSION: Despite the immense challenges posed by the COVID-19 outbreak to the healthcare systems in affected countries, attention should be directed to maintain a high standard of care for complex patients such as many women with PCOS and provide relevant practical recommendations for optimal management in the setting of this fast moving pandemic.",
+          "doi": "10.1186/s12916-020-01697-5",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000015",
+          "title": "SARS-CoV-2 & Covid-19: Key-Roles of the 'Renin-Angiotensin' System / Vitamin D Impacting Drug and Vaccine Developments.",
+          "abstract": null,
+          "doi": "10.2174/1871526520999200505174704",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000029",
+          "title": "Mechanism of inflammatory response in associated comorbidities in COVID-19",
+          "abstract": "BACKGROUND AND AIMS: The outbreak of the new coronavirus, SARS-CoV-2, causes a respiratory disease and individuals with pre-existing cardiometabolic disorders display worse prognosis through the infection course. The aim of this minireview is to present epidemiological data related to metabolic comorbidities in association with the SARS-CoV-2. METHODS: This is a narrative mini-review with Pubmed search until April 23, 2020 using the keywords COVID-19, SARS-CoV-2, treatment of coronavirus and following terms: diabetes mellitus, obesity, arterial hypertension, ACE-inhibitors, cytokine storm, immune response and vitamin D. RESULTS: Studies indicate that obese individuals are more likely to develop infections, and that adipose tissue serves as a pathogen reservoir. In diabetic individuals higher rate of inflammatory processes is seen due to constant glucose recognition by C type lectin receptors. Hypertensive individuals, usually grouped with other conditions, are treated with drugs to reduce blood pressure mostly through ACEi and ARB, that leads to increased ACE2 expression, used by SARS-CoV-2 for human's cell entry. Until now, the studies have shown that individuals with those conditions and affected by COVID-19 present an uncontrolled release of pro-inflammatory cytokines and an unbalanced immune response, leading to the cytokine storm phenomenon. Vitamin D is highlighted as a potential therapeutic target, because in addition to acting on the immune system, it plays an important role in the control of cardiometabolic diseases. CONCLUSION: Currently, since there is no proven and effective antiviral therapy for SARS-CoV-2, the efforts should focus on controlling inflammatory response and reduce the risks of associated complications.",
+          "doi": null,
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000102",
+          "title": "SARS-CoV2 in patients on antiviral HBV and HCV therapy in Spain",
+          "abstract": null,
+          "doi": "10.1016/j.jhep.2020.07.007",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000021",
+          "title": "Strategies for prevention and control of the 2019 novel coronavirus disease in the department of kidney transplantation",
+          "abstract": "To summarize measures for the prevention and control of the 2019 novel coronavirus disease (COVID‐19) in the department of kidney transplantation. We retrospectively analyzed the clinical data of outpatients and inpatients in the department of kidney transplantation from January 20 to March 1, 2020, and followed up the in‐home kidney transplant recipients and those waiting for kidney transplantation through the Internet platform. Our department had formulated detailed prevention and control measures, mainly including kidney transplant outpatient management, kidney transplantation ward management, management of kidney transplant surgery, dialysis management of patients waiting for kidney transplantation, personal protection of medical staff, and follow‐up management of discharged patients after kidney transplantation. During the epidemic period, there were no COVID‐19 cases among 68 outpatient examined kidney transplant recipients, 32 hospitalized kidney transplant recipients, 19 patients waiting for kidney transplantation in hospital, and 30 medical staff. There were no COVID‐19 cases among 160 follow‐up recipients after kidney transplantation and 60 patients waiting for kidney transplantation. During the epidemic period, we implemented strict prevention and control measures and adjusted working methods and procedures to ensure safe and orderly work of the department.",
+          "doi": "10.1111/tri.13634",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000106",
+          "title": "Protection of chickens against infectious bronchitis virus with a multivalent DNA vaccine and boosting with an inactivated vaccine",
+          "abstract": "The protective efficacy of DNA plasmids encoding avian infectious bronchitis virus (IBV) S1, N, or M protein was investigated in chickens. Chickens were inoculated monovalently (with plasmid pVAX1-16S1, pVAX1-16M, or pVAX1-16N alone) or multivalently (combination of the three different plasmids, pVAX1-16S1/M/N). A prime-boost immunization protocol against IBV was developed. Chickens were immunized with the multivalent DNA vaccine twice and then boosted with an inactivated vaccine once. Antibody titers of the chickens immunized with pVAX1-16S1/M/N were much higher than those of the monovalent groups (p < 0.01). A protective rate up to 90% was observed in the pVAX1-16S1/M/N group. The serum antibody titers in the prime-boost birds were significantly higher than those of the multivalent DNA vaccine group (p < 0.01) but not significantly different compared to the inactivated vaccine group at 49 days of age. Additionally, the prime-boost group also showed the highest level of IBV-specific cellular proliferation compared to the monovalent groups (p < 0.01) but no significant difference was found compared to the multivalent DNA vaccine group, and the prime-boost group completely protected from followed viral challenge.",
+          "doi": "10.4142/jvs.2013.14.1.53",
+          "publication_year": 2013,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000034",
+          "title": "Perspective: Vitamin D deficiency and COVID-19 severity - plausibly linked by latitude, ethnicity, impacts on cytokines, ACE2, and thrombosis (R1)",
+          "abstract": "BACKGROUND: SARS-CoV-2 coronavirus infection ranges from asymptomatic through to fatal COVID-19 characterised by a \"cytokine storm\" and lung failure. Vitamin D deficiency has been postulated as a determinant of severity. OBJECTIVES: To review the evidence relevant to vitamin D and COVID-19 METHODS: Narrative review RESULTS: Regression modelling shows that more northerly countries in the Northern Hemisphere are currently (May 2020) showing relatively high COVID-19 mortality, with an estimated 4.4% increase in mortality for each 1 degree latitude north of 28 degrees North (P=0.031) after adjustment for age of population. This supports a role for ultraviolet B acting via vitamin D synthesis. Factors associated with worse COVID-19 prognosis include old age, ethnicity, male sex, obesity, diabetes and hypertension and these also associate with deficiency of vitamin D or its response. Vitamin D deficiency is also linked to severity of childhood respiratory illness. Experimentally, vitamin D increases the ratio of angiotensin converting enzyme 2 (ACE2) to ACE, thus increasing angiotensin II hydrolysis and reducing subsequent inflammatory cytokine response to pathogens and lung injury. CONCLUSIONS: Substantial evidence supports a link between vitamin D deficiency and COVID-19 severity but it is all indirect. Community-based placebo-controlled trials of vitamin D supplementation may be difficult. Further evidence could come from study of COVID-19 outcomes in large cohorts with information on prescribing data for vitamin D supplementation or assay of serum unbound 25(OH) vitamin D levels. Meanwhile vitamin D supplementation should be strongly advised for people likely to be deficient.",
+          "doi": null,
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000064",
+          "title": "Myth Busters: Dietary Supplements and COVID-19.",
+          "abstract": "News and social media platforms have implicated dietary supplements in the treatment and prevention of coronavirus disease 2019 (COVID-19). During this pandemic when information quickly evolves in the presence of contradicting messages and misinformation, the role of the pharmacist is essential. Here, we review theoretical mechanisms and evidence related to efficacy and safety of select supplements in the setting of COVID-19, including vitamin C, vitamin D, zinc, elderberry, and silver. Evidence evaluating these supplements in COVID-19 patients is lacking, and providers and patients should not rely on dietary supplements to prevent or treat COVID-19. Rather, reference to evidence-based guidelines should guide treatment decisions.",
+          "doi": "10.1177/1060028020928052",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000074",
+          "title": "Ventricular Arrhythmia Risk Based on Ethnicity in COVID-19 Patients on Hydroxychloroquine and Azithromycin Combination: Viewpoint",
+          "abstract": "There are many reports available now, which are mostly observational or registry trial outcomes having varied results on coronavirus 2019 (COVID-19) patients put on hydroxychloroquine and azithromycin combination. Some are showing increased in-hospital mortality and ventricular arrhythmia increase, while some are showing overall benefit with significant viral RNA load reduction. Everyday things are getting more complicated with the publication of these different outcomes. This needs to be addressed.",
+          "doi": "10.1007/s42399-020-00370-5",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000009",
+          "title": "Potential interventions for novel coronavirus in China: A systematic review",
+          "abstract": "An outbreak of a novel coronavirus (COVID‐19 or 2019‐CoV) infection has posed significant threats to international health and the economy. In the absence of treatment for this virus, there is an urgent need to find alternative methods to control the spread of disease. Here, we have conducted an online search for all treatment options related to coronavirus infections as well as some RNA‐virus infection and we have found that general treatments, coronavirus‐specific treatments, and antiviral treatments should be useful in fighting COVID‐19. We suggest that the nutritional status of each infected patient should be evaluated before the administration of general treatments and the current children's RNA‐virus vaccines including influenza vaccine should be immunized for uninfected people and health care workers. In addition, convalescent plasma should be given to COVID‐19 patients if it is available. In conclusion, we suggest that all the potential interventions be implemented to control the emerging COVID‐19 if the infection is uncontrollable.",
+          "doi": "10.1002/jmv.25707",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000089",
+          "title": "25-Hydroxyvitamin D Concentrations Are Lower in Patients with Positive PCR for SARS-CoV-2",
+          "abstract": "Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) causes coronavirus disease 2019 (COVID-19), with a clinical outcome ranging from mild to severe, including death. To date, it is unclear why some patients develop severe symptoms. Many authors have suggested the involvement of vitamin D in reducing the risk of infections; thus, we retrospectively investigated the 25-hydroxyvitamin D (25(OH)D) concentrations in plasma obtained from a cohort of patients from Switzerland. In this cohort, significantly lower 25(OH)D levels (p = 0.004) were found in PCR-positive for SARS-CoV-2 (median value 11.1 ng/mL) patients compared with negative patients (24.6 ng/mL); this was also confirmed by stratifying patients according to age >70 years. On the basis of this preliminary observation, vitamin D supplementation might be a useful measure to reduce the risk of infection. Randomized controlled trials and large population studies should be conducted to evaluate these recommendations and to confirm our preliminary observation.",
+          "doi": "10.3390/nu12051359",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000117",
+          "title": "WITHDRAWN: Mortality of a pregnant patient diagnosed with COVID-19: A case report with clinical, radiological, and histopathological findings",
+          "abstract": null,
+          "doi": null,
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000099",
+          "title": "A Review of Coronavirus Disease-2019 (COVID-19)",
+          "abstract": "There is a new public health crises threatening the world with the emergence and spread of 2019 novel coronavirus (2019-nCoV) or the severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2). The virus originated in bats and was transmitted to humans through yet unknown intermediary animals in Wuhan, Hubei province, China in December 2019. There have been around 96,000 reported cases of coronavirus disease 2019 (COVID-2019) and 3300 reported deaths to date (05/03/2020). The disease is transmitted by inhalation or contact with infected droplets and the incubation period ranges from 2 to 14 d. The symptoms are usually fever, cough, sore throat, breathlessness, fatigue, malaise among others. The disease is mild in most people; in some (usually the elderly and those with comorbidities), it may progress to pneumonia, acute respiratory distress syndrome (ARDS) and multi organ dysfunction. Many people are asymptomatic. The case fatality rate is estimated to range from 2 to 3%. Diagnosis is by demonstration of the virus in respiratory secretions by special molecular tests. Common laboratory findings include normal/ low white cell counts with elevated C-reactive protein (CRP). The computerized tomographic chest scan is usually abnormal even in those with no symptoms or mild disease. Treatment is essentially supportive; role of antiviral agents is yet to be established. Prevention entails home isolation of suspected cases and those with mild illnesses and strict infection control measures at hospitals that include contact and droplet precautions. The virus spreads faster than its two ancestors the SARS-CoV and Middle East respiratory syndrome coronavirus (MERS-CoV), but has lower fatality. The global impact of this new epidemic is yet uncertain.",
+          "doi": null,
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000053",
+          "title": "Association between low vitamin D and COVID-19: don't forget the vitamin D binding protein",
+          "abstract": null,
+          "doi": null,
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000063",
+          "title": "Vitamin D status, body mass index, ethnicity and COVID-19: Initial analysis of the first-reported UK Biobank COVID-19 positive cases (n 580) compared with negative controls (n 723)",
+          "abstract": "In this short report we present a preliminary assessment of the serum 25-hydroxyvitamin D status (25(OH)D), body mass index (BMI), ethnicity and other lifestyle factors in the first-reported UK Biobank COVID-19 positive cases (n 580) compared with negative controls (n 723). The COVID-19 cases include those who have been treated as a hospital in-patient as well as those who have not, and are from England only. Mean (SD) for age was 57.5 (8.7) in positive cases and 57.9 (8.7) in negative controls.",
+          "doi": "10.1101/2020.04.29.20084277",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000077",
+          "title": "Revisiting vitamin D and home-based exercises for patients with sleep apnea facing the COVID-19 quarantine.",
+          "abstract": null,
+          "doi": "10.5664/jcsm.8586",
+          "publication_year": 2020,
+          "authors": []
+        }
+      ]
+    },
+    {
+      "question_id": "45",
+      "research_question": "How has the COVID-19 pandemic impacted mental health?",
+      "publications": [
+        {
+          "publication_id": "W9000000088",
+          "title": "The psychological effects of COVID-19 on frontline healthcare workers and how they are coping: a web-based, cross-sectional study from Pakistan",
+          "abstract": "Background: High level stress is expected when crises starts affecting people's lives and communities which is witnessed in the past epidemics. Infectious diseases outbreaks like the ongoing COVID19 pandemic have negative impact on healthcare workers' (HCWs) mental health, which needs to be investigated. Therefore, we aimed to assess the psychological impact of COVID-19 on frontline HCWs and their coping strategies. Methods: A web-based, cross-sectional study was conducted among HCWs of the Punjab province of Pakistan. The generalized anxiety scale (GAD-7), patient health questionnaire (PHQ-9) and Brief-COPE were used to assess anxiety, depression and coping strategies of the respondents. Results: The mean age of respondents (N = 398) was 28.67 {+/-} 4.15 years, with majority of medical doctors (52%). The prevalence of anxiety and depression were 21.4% and 21.9%, respectively. There was no significant difference of anxiety and depression scores among doctors, nurses and pharmacists. Females had significantly higher anxiety (p = 0.003) and depression (p = 0.001) scores than males. Moreover, HCWs performing duties in COVID-19 ICU had significantly higher anxiety score than those from isolation wards (p = 0.020) and other departments (p = 0.014). Depression, not anxiety, score were higher among those who did not receive the infection prevention training. Most frequently adopted coping strategy was religious coping (5.98 {+/-} 1.73) followed by acceptance (5.59 {+/-} 1.55) and coping planning (4.91 {+/-} 1.85). Conclusion: A considerable proportion of HCWs are having generalized anxiety and depression during the ongoing COVID-19 pandemic. Our findings call for interventions to mitigate mental health risks in HCWs.",
+          "doi": "10.1101/2020.06.03.20119867",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000115",
+          "title": "Coronavirus and its implications for psychiatry: a rapid review of the early literature",
+          "abstract": "BACKGROUND: The novel coronavirus pandemic has changed healthcare rapidly and dramatically. We provide a critical synthesis of the scientific literature on the pandemic’s implications for psychiatric practice. METHODS: A rapid literature review was undertaken to identify scientific literature linking psychiatric outcomes and practice changes due to coronavirus and the disease it causes (COVID-19). A structured quality assessment was used to assess those articles reporting quantitative data. RESULTS: Fifty articles were identified for inclusion, but only 12 contained original data. Eleven of those twelve were rated as poor quality. The literature described psychiatric sequelae of the coronavirus and related public health interventions through cross-sectional surveys among different populations; no studies include diagnostic or functional impairment data. Populations at risk include COVID-19 survivors, healthcare workers, the elderly, and those with pre-existing psychiatric disease. Impacts on psychiatric practice were described, again without data on changes to quality or access of care. CONCLUSIONS: There is a quickly accumulating body of evidence on the psychiatric implications of coronavirus including psychological effects on the general public and at-risk subgroups. Similarly, psychiatric practice has witnessed substantial adaptation to the pandemic. However, these reports are largely anecdotal at this point. Few data characterize these trends, and the early scientific findings are of generally poor quality.",
+          "doi": "10.1016/j.psym.2020.05.018",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000013",
+          "title": "Impact of COVID-19 pandemic on pre-existing mental health problems",
+          "abstract": null,
+          "doi": null,
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000062",
+          "title": "Guidelines for TMS/tES clinical services and research through the COVID-19 pandemic",
+          "abstract": "BACKGROUND: The COVID-19 pandemic has broadly disrupted biomedical treatment and research including non-invasive brain stimulation (NIBS). Moreover, the rapid onset of societal disruption and evolving regulatory restrictions may not have allowed for systematic planning of how clinical and research work may continue throughout the pandemic or be restarted as restrictions are abated. The urgency to provide and develop NIBS as an intervention for diverse neurological and mental health indications, and as a catalyst of fundamental brain research, is not dampened by the parallel efforts to address the most life-threatening aspects of COVID-19; rather in many cases the need for NIBS is heightened including the potential to mitigate mental health consequences related to COVID-19. OBJECTIVE: To facilitate the re-establishment of access to NIBS clinical services and research operations during the current COVID-19 pandemic and possible future outbreaks, we develop and discuss a framework for balancing the importance of NIBS operations with safety considerations, while addressing the needs of all stakeholders. We focus on Transcranial Magnetic Stimulation (TMS) and low intensity transcranial Electrical Stimulation (tES) - including transcranial Direct Current Stimulation (tDCS) and transcranial Alternating Current Stimulation (tACS). METHODS: The present consensus paper provides guidelines and good practices for managing and reopening NIBS clinics and laboratories through the immediate and ongoing stages of COVID-19. The document reflects the analysis of experts with domain-relevant expertise spanning NIBS technology, clinical services, and basic and clinical research - with an international perspective. We outline regulatory aspects, human resources, NIBS optimization, as well as accommodations for specific demographics. RESULTS: A model based on three phases (early COVID-19 impact, current practices, and future preparation) with an 11-step checklist (spanning removing or streamlining in-person protocols, incorporating telemedicine, and addressing COVID-19-associated adverse events) is proposed. Recommendations on implementing social distancing and sterilization of NIBS related equipment, specific considerations of COVID-19 positive populations including mental health comorbidities, as well as considerations regarding regulatory and human resource in the era of COVID-19 are outlined. We discuss COVID-19 considerations specifically for clinical (sub-)populations including pediatric, stroke, addiction, and the elderly. Numerous case-examples across the world are described. CONCLUSION: There is an evident, and in cases urgent, need to maintain NIBS operations through the COVID-19 pandemic, including anticipating future pandemic waves and addressing effects of COVID-19 on brain and mind. The proposed robust and structured strategy aims to address the current and anticipated future challenges while maintaining scientific rigor and managing risk.",
+          "doi": null,
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000120",
+          "title": "Secondary Traumatization Outcomes and Associated Factors Among the Health Care Workers Exposed to the COVID-19",
+          "abstract": "BACKGROUND: Secondary traumatization exposure and mental health conditions of health care workers gained importance during the coronavirus disease 2019 (COVID-19) epidemic period. AIMS: In our study, we aim to research the secondary traumatization and associated factors among health care workers. METHOD: This cross-sectional study was applied through an online questionnaire using the snowball sampling method. Two hundred fifty-one health care workers from different units/services and 312 non-medical worker adults attended to the research. Health care workers were divided into two groups based on working with COVID-19 patients at the frontline or not. The data were collected via Introductory Information Form, Secondary Traumatic Stress Scale (STSS) and Patient Health Questionnaire-4 (PHQ-4) between 22 May and 30 May 2020. RESULTS: Among the 563 participants, 251 (44.6%) were health care workers and 312 (55.4%) were non-medical workers. The anxiety, depression and secondary traumatization scores of the frontline health care workers for the COVID-19 were found to be significantly higher than those of the other health workers or non-medical workers (p < .001). Also, we found that being a woman, being in the first years of the work, living with a parent, having a chronic disease, having a trauma history and increased social media use are related to having higher scores from the secondary traumatization scale. CONCLUSION: The secondary traumatization exposure and the mental health conditions of the health care workers directly working with the COVID-19 patients should be taken into consideration. It is important to provide social support, examine and control riskier groups for mental health regularly during the pandemic.",
+          "doi": null,
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000055",
+          "title": "COVID-19 in Malta: The mental health impact.",
+          "abstract": "The COVID-19 pandemic has had a devastating impact on health, economies, and other societal pillars. The Maltese archipelago has also been affected by this viral threat. Due to Malta's characteristics as one of the smallest islands in Europe, the picture, which shall be portrayed in this article, may have some unique features, especially in terms of mental health and societal well-being. (PsycInfo Database Record (c) 2020 APA, all rights reserved).",
+          "doi": "10.1037/tra0000925",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000056",
+          "title": "Can mental health treatments help prevent or reduce intimate partner violence in low- and middle-income countries? A systematic review.",
+          "abstract": "BACKGROUND Epidemiological research suggests an interrelationship between mental health problems and the (re)occurrence of intimate partner violence (IPV). However, little is known about the impact of mental health treatments on IPV victimization or perpetration, especially in low- and middle-income countries (LMIC). METHODS We conducted a systematic review to identify prospective, controlled studies of mental health treatments in LMIC. We defined 'mental health treatment' as an intervention for individuals experiencing mental ill health (including substance misuse) including a substantial psychosocial or pharmacological component. Studies had to measure a mental health and IPV outcome. We searched across multi-disciplinary databases using a structured search strategy. Screening of title/abstracts and full-text eligibility assessments were conducted by two researchers independently, data were extracted using a piloted spreadsheet, and a narrative synthesis was generated. RESULTS We identified seven studies reported in 11 papers conducted in five middle-income countries. With the exception of blinding, studies overall showed acceptable levels of risk of bias. Four of the seven studies focused on dedicated mental health treatments in various populations, including: common mental disorders in earthquake survivors; depression in primary care; alcohol misuse in men; and alcohol misuse in female adult sex workers. The dedicated mental health treatments targeting depression or alcohol misuse consistently reduced levels of these outcomes. The two studies targeting depression also reduced short-term IPV, but no IPV benefits were identified in the two alcohol-focused studies. The other three studies evaluated integrated interventions, in which a focus on substance misuse was part of efforts to reduce HIV/AIDS and violence against particularly vulnerable women. In contrast to the dedicated mental health interventions, the integrated interventions did not consistently reduce mental ill health or alcohol misuse compared to control conditions. CONCLUSIONS Too few studies have been conducted to judge whether mental health treatments may provide a beneficial strategy to prevent or reduce IPV in LMIC. Key future research questions include: whether promising initial evidence on the effects of depression interventions on reducing IPV hold more broadly, the required intensity of mental health components in integrated interventions, and the identification of mechanisms of IPV that are amenable to mental health intervention.",
+          "doi": "10.1186/s12905-019-0728-z",
+          "publication_year": 2019,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000024",
+          "title": "Healthcare workers experiences of working on the frontline and views about support during COVID-19 and comparable pandemics: A rapid review and meta-synthesis",
+          "abstract": "Healthcare workers across the world have risen to the demands of treating COVID-19 patients, potentially at significant cost to their own health and wellbeing. There has been increasing recognition of the potential mental health impact of COVID-19 on frontline healthcare workers and growing calls to provide psychosocial support for them. However, little attention has so far been paid to understanding the impact of working on a pandemic from healthcare workers own perspectives or what their views are about support. This rapid review identified 40 qualitative studies which have explored healthcare workers experiences and views from previous pandemics, including and comparable to COVID-19. Meta-synthesis of this qualitative data using thematic analysis derived eight key themes which transcended pandemics, time, and geographical boundaries. This pandemic is not unprecedented; the themes that arose from previous pandemics were remarkably resonant with what we are hearing about the impact of COVID-19 globally today. We have an opportunity to learn from the lessons of these previous pandemics, mitigate the negative mental health impact of COVID-19 and support the longer-term wellbeing of the healthcare workforce worldwide.",
+          "doi": "10.1101/2020.06.21.20136705",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000087",
+          "title": "Adolescents' Motivations to Engage in Social Distancing During the COVID-19 Pandemic: Associations With Mental and Social Health",
+          "abstract": "PURPOSE: Reducing the spread of infection during the COVID-19 pandemic prompted recommendations for individuals to socially distance. Little is known about the extent to which youth are socially distancing, what motivations underlie their social distancing, and how these motivations are connected with amount of social distancing, mental health, and social health. Using a large sample of adolescents from across the United States, this study examined adolescents' motivations for social distancing, their engagement in social distancing, and their mental and social health. METHODS: Data were collected on March 29th and 30th, 2020, two weeks after COVID-19 was declared a national emergency in the United States. The sample consisted of 683 adolescents recruited using social media. A series of multiple linear regressions examined unique associations among adolescents' motivations to engage in social distancing, perceived amount of social distancing, anxiety symptoms, depressive symptoms, burdensomeness, and belongingness. RESULTS: Almost all respondents (98.1%) reported engaging in at least a little social distancing. The most commonly reported motivations for social distancing concerned social responsibility and not wanting others to get sick. Motivations concerning state or city lockdowns, parental rules, and social responsibility were associated with greater social distancing, whereas motivations concerning no alternatives were associated with less social distancing. Specific motivations for social distancing were differentially associated with adolescents' anxiety symptoms, depressive symptoms, burdensomeness, and belongingness. CONCLUSIONS: Understanding adolescents' motivations to engage in social distancing may inform strategies to increase social distancing engagement, reduce pathogen transmission, and identify individual differences in mental and social health during the COVID-19 pandemic.",
+          "doi": null,
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000051",
+          "title": "Crushing the curve, the role of national and international institutions and policy makers in COVID-19 pandemic",
+          "abstract": "Nobody can be fully prepared to a pandemic. Of course there are signs of it, the scientists can predict, alarming speeches can be made. But there are always alarmist people around, maybe that is why sometimes even the most serious warnings may be not considered by the authorities on time. The first patients may be lost without a proper diagnosis. When everybody realizes that there may be a big problem in the horizon, sometimes it is too late. That is why it is very important to monitor contagious diseases and follow the warnings and releases of national and international disease control centers and other related organizations. China celebrated Lunar New Year with more than 40 thousand families on the 18 of January 2020. Nobody seem to be expecting this emerging new viral pneumonia outbreak appeared in Wuhan, in the last days of 2019, will break the chains and turn out to be a pandemic! But maybe this time it was not too late. There were four important pandemics within the last century: Spanish Flu, Hong Kong Flu, Asian Flu and Swine Flu. Each left different story behind. Millions of people had infected, hundreds, thousands of people died. This time, the Modern World had different tools to limit the SARS CoV2 outbreak. The national and international institutions of our globe were all communicating and taking precautions in a very fast manner than ever. However, this time, unexpectedly, the SARS-CoV-2 contagion was also faster. Besides the international organizations like WHO, UNESCO and UNICEF, the roles of local authorities, health ministries, disease control centers, health protection agencies, research centers and universities are all very important in different operational levels to control and survive from the pandemic. This paper will review the immediate response of different national and international institutions and authorities to COVID-19 pandemic.",
+          "doi": "10.3906/sag-2004-167",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000070",
+          "title": "Impact on mental health care and on mental health service users of the COVID-19 pandemic: a mixed methods survey of UK mental health care staff",
+          "abstract": "Purpose: The COVID-19 pandemic has potential to disrupt and burden the mental health care system, and to magnify inequalities experienced by mental health service users. Methods: We investigated staff reports regarding the impact of the COVID-19 pandemic in its early weeks on mental health care and mental health service users in the UK using a mixed methods online survey. Recruitment channels included professional associations and networks, charities and social media. Quantitative findings were reported with descriptive statistics, and content analysis conducted for qualitative data. Results: 2,180 staff from a range of sectors, professions and specialties participated. Immediate infection control concerns were highly salient for inpatient staff, new ways of working for community staff. Multiple rapid adaptations and innovations in response to the crisis were described, especially remote working. This was cautiously welcomed but found successful in only some clinical situations. Staff had specific concerns about many groups of service users, including people whose conditions are exacerbated by pandemic anxieties and social disruptions; people experiencing loneliness, domestic abuse and family conflict; those unable to understand and follow social distancing requirements; and those who cannot engage with remote care. Conclusion: This overview of staff concerns and experiences in the early COVID-19 pandemic suggests directions for further research and service development: we suggest that how to combine infection control and a therapeutic environment in hospital, and how to achieve effective and targeted tele-health implementation in the community, should be priorities. The limitations of our convenience sample must be noted.",
+          "doi": "10.1101/2020.06.12.20129494",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000079",
+          "title": "Addressing problems with alcohol and other substances among older adults during the COVID-19 pandemic",
+          "abstract": null,
+          "doi": "10.1016/j.jagp.2020.04.012",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000049",
+          "title": "Focus on Mental Health During the Coronavirus (COVID-19) Pandemic: Applying Learnings from the Past Outbreaks",
+          "abstract": "The 2019 novel coronavirus (COVID-19) has gained global attention after it originated from China at the end of 2019, and later turned into pandemic as it affected about 118,000 in 114 countries by March 11, 2020 By March 13, 2020, it was declared a national emergency in the United States as the number of COVID-19 cases, and the death toll rose exponentially To contain the spread of the disease, the world scientist community came together However, the unpreparedness of the nations, even with the advanced medical sciences and resources, has failed to address the mental health aspect amongst the public, as all efforts are focused on understanding the epidemiology, clinical features, transmission patterns, and management of COVID-19 pneumonia Our efforts in this review are to evaluate and study similar outbreaks from the past to understand its adverse impact on mental health, implement adequate steps to tackle and provide a background to physicians and healthcare workers at the time of such outbreaks to apply psychological first aid",
+          "doi": "10.7759/cureus.7405",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000083",
+          "title": "Be aware of how COVID‐19 could impact international students",
+          "abstract": "The spread of COVID‐19 has impacted every aspect of college and university operations — and life in general. As you look ahead, consider ways the pandemic could impact your current and potential international students so you can implement plans to address the challenges.",
+          "doi": "10.1002/tsr.30708",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000032",
+          "title": "Covid-19: Mental health consequences of pandemic need urgent research, paper advises",
+          "abstract": null,
+          "doi": null,
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000076",
+          "title": "Impact of COVID-19 on mental health in a Low and Middle-Income Country.",
+          "abstract": "Mental disorders (MD) are commonly comorbid with cardiovascular, metabolic, and some infectious diseases. Since the current SARS-CoV-2 epidemic is affecting the most multimorbid individuals, we might expect that the epidemic will be particularly problematic for people with MD. Understanding the burden of an outbreak on mental health is fundamental to effective action towards containing the spread of the disease, as psychopathology might reduce endurance during the lockdown. This can potentially reduce adhesion to ongoing treatment resulting in avoidable recurrence of a disorder. Additionally, there is the stress caused by the eminent risk of infection or economic uncertainty, especially in low-middle income settings. This is an overview on the expected influence of the COVID-19 on mental health from a research group that has not long ago been involved in the Zika epidemic. It aims to discuss the effects of the pandemic on a Low and Middle-Income country (LMIC), Brazil.",
+          "doi": "10.1590/1413-81232020256.1.10932020",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000061",
+          "title": "COVID-19 related suicide among hospital nurses; case study evidence from worldwide media reports",
+          "abstract": "Nurses are acknowledged for their care and expertise on the front line of pandemics over the last century. The recent global impact of COVID-19 has been unprecedented and a parallel battle has also been fought by increasing numbers of nurses for their workplace mental health. Factors associated with nurses mental stress and consequence of suicide were identified from a retrospective analysis of six non-representative media case-reports in high and low resource countries. The need for a structured model of nursing workforce mental health preparation, monitoring, support and health care is essential to inform advocacy and timely intervention in pandemic response.",
+          "doi": "10.1016/j.psychres.2020.113272",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000104",
+          "title": "The Coronavirus Replicase: Insights into a Sophisticated Enzyme Machinery",
+          "abstract": null,
+          "doi": "10.1007/978-0-387-33012-9_1",
+          "publication_year": 2006,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000016",
+          "title": "Impact of severe acute respiratory syndrome care on the general health status of healthcare workers in taiwan.",
+          "abstract": "BACKGROUND The impact of the outbreak of severe acute respiratory syndrome (SARS) was enormous, but few studies have focused on the infectious and general health status of healthcare workers (HCWs) who treated patients with SARS. DESIGN We prospectively evaluated the general health status of HCWs during the SARS epidemic. The Medical Outcome Study Short-Form 36 Survey was given to all HCWs immediately after caring for patients with SARS and 4 weeks after self-quarantine and off-duty shifts. Tests for detection of SARS coronavirus antibody were performed for HCWs at these 2 time points and for control subjects during the SARS epidemic. SETTING Tertiary care referral center in Taipei, Taiwan. SUBJECTS Ninety SARS-care task force members (SARS HCWs) and 82 control subjects. RESULTS All serum specimens tested negative for SARS antibody. Survey scores for SARS HCWs immediately after care were significantly lower than those for the control group (P<.05 by the t test) in 6 categories. Vitality, social functioning, and mental health immediately after care and vitality and mental health after self-quarantine and off-duty shifts were among the worst subscales. The social functioning, role emotional, and role physical subscales significantly improved after self-quarantine and off-duty shifts (P<.05, by paired t test). The length of contact time (mean number of contact-hours per day) with patients with SARS was associated with some subscales (role emotional, role physical, and mental health) to a mild extent. The total number of contact-hours with symptomatic patients with SARS was a borderline predictor (adjusted R2=0.069; P=.038) of mental health score. CONCLUSIONS The impact of the SARS outbreak on SARS HCWs was significant in many dimensions of general health. The vitality and mental health status of SARS HCWs 1 month after self-quarantine and off-duty shifts remained inferior to those of the control group.",
+          "doi": null,
+          "publication_year": 2007,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000025",
+          "title": "Mental health considerations for children & adolescents in COVID-19 Pandemic",
+          "abstract": "Children are not indifferent to the significant psychological impact of the COVID-19 Pandemic They experience fears, uncertainties, substantial changes to their routines, physical and social isolation alongside high level of parental stress Understanding their emotions and responses is essential to properly address their needs during this pandemic In this article, we highlight children's vulnerability, provide an overview of common symptoms of distress in different age groups, and summarize the interventions and resources available to promote child mental health and wellbeing during these challenging times We advocate that prioritizing mental health including child & adolescent mental health is an essential component of any universal, community led response to COVID-19 Pandemic",
+          "doi": "10.12669/pjms.36.covid19-s4.2759",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000046",
+          "title": "The broad-spectrum antiviral recommendations for drug discovery against COVID-19",
+          "abstract": "Despite to outbreaks of highly pathogenic beta and alpha coronaviruses including severe acute respiratory syndrome coronavirus (SARS-CoV), Middle East respiratory syndrome coronavirus (MERS-CoV), and human coronavirus, the newly emerged 2019 coronavirus (COVID-19) is considered as a lethal zoonotic virus due to its deadly respiratory syndrome and high mortality rate among the human. Globally, more than 3,517,345 cases have been confirmed with 243,401 deaths due to Acute Respiratory Distress Syndrome (ARDS) caused by COVID-19. The antiviral drug discovery activity is required to control the persistence of COVID-19 circulation and the potential of the future emergence of coronavirus. However, the present review aims to highlight the important antiviral approaches, including interferons, ribavirin, mycophenolic acids, ritonavir, lopinavir, inhibitors, and monoclonal antibodies (mAbs) to provoke the nonstructural proteins and deactivate the structural and essential host elements of the virus to control and treat the infection of COVID-19 by inhibiting the viral entry, viral RNA replication and suppressing the viral protein expression. Moreover, the present review investigates the epidemiology, diagnosis, structure, and replication of COVID-19 for better understanding. It is recommended that these proteases, inhibitors, and antibodies could be a good therapeutic option in drug discovery to control the newly emerged coronavirus. HIGHLIGHTS: COVID-19 has more than 79.5% identical sequence to SARS-CoV and a 96% identical sequence of the whole genome of bat coronaviruses. Acute respiratory distress syndrome (ARDS), renal failure, and septic shock are the possible clinical symptoms associated with COVID-19. Different antivirals, including interferons, ribavirin, lopinavir, and monoclonal antibodies (mAbs) could be the potent therapeutic agents against COVID-19. The initial clinical trials on hydroquinone in combination with azithromycin showed an admirable result in the reduction of COVID-19. The overexpression of inflammation response, cytokine dysregulation, and induction of apoptosis could be an well-organized factors to reduce the pathogenicity of COVID-19.",
+          "doi": "10.1080/03602532.2020.1770782",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000109",
+          "title": "Social isolation as a means of reducing dysfunctional coronavirus anxiety and increasing psychoneuroimmunity",
+          "abstract": null,
+          "doi": null,
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000103",
+          "title": "Psychological and Behavioral Response to the Coronavirus (COVID-19) Pandemic",
+          "abstract": "Background The outbreak of Coronavirus (COVID-19) in Wuhan, China, which began in December 2019, evolved to become a global pandemic The pandemic, along with the obvious health-related impact, also poses a serious threat to the psychological well-being of individuals and has resulted in significant behavioral changes We aimed to describe the psycho-behavioral response to this crisis among the population of Karachi, Pakistan, in the month of March 2020 Methods A structured, self-administered questionnaire was constructed, based on previously conducted surveys, assessing the psychological impact and behavioral changes pertaining to COVID-19 Questionnaires were made available online, and were administered to any individual who was a resident of Karachi, during March 2020 Data were analyzed using Statistical Package for Social Sciences (SPSS) version 21 0 (IBM Corp , Armonk, NY) to identify possible risk factors for psychological and behavioral changes The responses were compared based on gender, age, and level of education, to find possible statistical correlations using chi-square test Results This research studied data from 400 participants residing in Karachi, Pakistan The spread of the virus had resulted in subsequent development of fears in the target population, with the majority of the respondents feeling anxious on a daily basis (62 5%) The participants feared going to marketplaces (88 8%), were concerned for the health of their family members (94 5%), and felt under-confident with the current infection control measures (71%) Significantly elevated levels of fear were noted among people &gt;35 years of age They were more likely to fear for the safety of their health even at home (p=0 06) Meanwhile, increased levels of anxiety due to use of social media among people below 35 years had resulted in avoidance behaviors (p=0 04) There was a higher tendency for graduates to fear for the safety of their health, even at home (p&lt;0 01) In addition, more than three-fourths of our participants had incorporated changes in their behavior to ensure their safety i e reduced physical contact (86 5%) and visits to healthcare facilities (74 5%), canceled plans (84 5%), and washing hands more often (87%) Conclusion Our study highlighted the increased anxiety levels that an individual experienced on a regular basis regarding their health, the health of their peers, certain avoidance behaviors as a result of the disease, and behavioral changes of the concerned population Besides calling attention to this worrisome situation, we also tried to list possible solutions to avert any future distress that may ensue as a result Hopefully, our study will help the concerned authorities to take measures in order to alleviate the psychological and behavioral impact of COVID-19",
+          "doi": "10.7759/cureus.7923",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000023",
+          "title": "Mental Health and the Covid-19 Pandemic",
+          "abstract": null,
+          "doi": null,
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000080",
+          "title": "Tracheostomy in patients with acute respiratory distress syndrome is not related to quality of life, symptoms of psychiatric disorders or return-to-work: the prospective DACAPO cohort study",
+          "abstract": "BACKGROUND: Acute respiratory distress syndrome (ARDS) is a life-threatening condition that often requires prolonged mechanical ventilation. Tracheostomy is a common procedure with some risks, on the other hand with potential advantages over orotracheal intubation in critically ill patients. This study investigated the association of tracheostomy with health-related quality of life (HRQoL), symptoms of psychiatric disorders and return-to-work of ARDS survivors. METHODS: Data were collected in the context of the prospective observational German-wide DACAPO study. Clinical and demographic patient data and treatment characteristics were obtained from the participating intensive care units (ICU). HRQoL and return-to-work were assessed using patient-reported questionnaires 3, 6 and 12 months after ICU discharge. HRQoL was measured with the Physical and Mental Component Scale of the Short-Form 12 Questionnaire (PCS-12, MCS-12). The prevalence of psychiatric symptoms (depression and post-traumatic stress disorder [PTSD]) was assessed using the Patient Health Questionnaire-9 and the Post-Traumatic Stress Syndrome-14. Physician-diagnosed anxiety and obsessive–compulsive disorder were recorded by patient self-report in the follow-up questionnaires. The associations of tracheostomy with HRQoL, psychiatric symptoms and return-to-work after 12 months were investigated by means of multivariable linear and logistic regression models. RESULTS: Primary 877 ARDS patients (mean ± standard deviation: 54 ± 16 years, 68% male) survived and were discharged from ICU. Out of these patients, 478 (54.5%) were tracheotomised during ICU treatment. After 12 months, patient-reported outcomes could be analysed of 388 (44.2%) respondents, 205 with tracheostomy and 183 without. One year after ICU discharge, tracheostomy showed no significant association with physical or mental health-related quality of life (PCS-12: − 0.73 [− 3.96, 2.51]; MCS-12: − 0.71 [− 4.92, 3.49]), symptoms of psychiatric disorders (depression: 0.10 [− 1.43, 1.64]; PTSD: 3.31 [− 1.81, 8.43]; anxiety: 1.26 [0.41, 3.86]; obsessive–compulsive disorder: 0.59 [0.05, 6.68]) or return-to-work (0.71 [0.31, 1.64]) in the multivariable analysis (OR [95%-CI]). CONCLUSIONS: Up to 1 year after ICU discharge, neither HRQoL nor symptoms of psychiatric disorders nor return-to-work was affected by tracheostomy. Trial registration NCT02637011 (ClinicalTrials.gov, Registered 15 December 2015, retrospectively registered)",
+          "doi": "10.1186/s13613-020-00671-x",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000042",
+          "title": "The invisible workforce during the COVID-19 pandemic: Family carers at the frontline",
+          "abstract": "This is an open letter to acknowledge the essential and increasingly challenging role unpaid family carers are playing in the COVID-19 pandemic The letter is written by members of the CAREWELL team, a HRB-funded project that aims to promote health and self-care behaviours among working family carers Family carers provide care to family and friends in the community who need support due to old-age, disability and chronic illness In many cases, family carers are supporting those who are considered most at risk in this pandemic meaning carers must reduce their own risk of infection in order to protect their dependent family members The temporary reduction of some home care services, as well as school and creche closures, means that family carers are providing increased levels of care with little or no support At a time when both worlds of work and care have been dramatically transformed, we wish to shed light on those who are currently balancing paid employment with a family caregiving role We argue that there is much to be learned from the recent work restrictions that could benefit employees, including working family carers, beyond this pandemic We also wish to build on the potential positives of a transformed society and encourage policy makers and employers to focus on what is currently being implemented, and to identify which measures could be used to create a bedrock of policies and practices that would offer robust and effective support to family carers It is hoped that family carers will receive greater recognition for the significant role they play in society, providing essential care and alleviating the strain on health and social care systems, both during and post the COVID-19 pandemic",
+          "doi": "10.12688/hrbopenres.13059.1",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000027",
+          "title": "Correlation between immune response and self-reported depression during convalescence from COVID-19",
+          "abstract": "Self-reported depression has been observed in coronavirus disease-2019 (COVID-19) patients, infected with severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2), during discharge from the hospital. However, the cause of this self-reported depression during the convalescent period remains unclear. Here, we report the mental health status of 96 convalescent COVID-19 patients who were surveyed using an online questionnaire at the Shenzhen Samii Medical Center from March 2 to March 12, 2020 in Shenzhen, China. After obtaining their informed consent, we retrospectively analyzed the clinical characteristics of patients, including routine blood and biochemical data. The results suggested that patients with self-reported depression exhibited increased immune response, as indicated by increased white blood cell and neutrophil counts, as well as neutrophil-to-lymphocyte ratio. However, the mechanism linking self-reported depression to these cellular changes needs further study. In conclusion, self-reported depression occurred at an early stage in convalescent COVID-19 patients, and changes in immune function were apparent during short-term follow-up of these patients after discharge. Appropriate psychological interventions are necessary, and changes in immune function should be emphasized during long-term follow up of these patients.",
+          "doi": "10.1016/j.bbi.2020.05.062",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000008",
+          "title": "Is returning to work during the COVID-19 pandemic stressful? A study on immediate mental health status and psychoneuroimmunity prevention measures of Chinese workforce",
+          "abstract": "This study aimed to quantify the immediate psychological effects and psychoneuroimmunity prevention measures of a workforce returning to work during the COVID-19 epidemic. Workforce returning to work was invited to complete an online questionnaire regarding their attitude toward the COVID-19 epidemic and return-to-work along with psychological parameters including the Impact of Event Scale-Revised, Depression, Anxiety, Stress Scale- 21 (DASS-21) and Insomnia Severity Index (ISI). Psychoneuroimmunity prevention measures include precautions at personal and organization levels. From 673 valid questionnaires, we found that 10.8% of respondents met the diagnosis of post-traumatic stress disorder (PTSD) after returning to work. The respondents reported a low prevalence of anxiety (3.8%), depression (3.7%), stress (1.5%) and insomnia (2.3%). There were no significant differences in the severity of psychiatric symptoms between workers/technicians and executives/managers. >95% reported psychoneuroimmunity prevention measures including good ventilation in the workplace and wore a face mask as protective. Factors that were associated with the severity of psychiatric symptoms in the workforce were marital status, presence of physical symptom, poor physical health and viewing return to work as a health hazard (p < 0.05). In contrast, personal psychoneuroimmunity prevention measures including hand hygiene and wearing face masks as well as organizational measures including significant improvement of workplace hygiene and concerns from the company were associated with less severe psychiatric symptoms (p < 0.05). Contrary to expectations, returning to work had not caused a high level of psychiatric symptoms in the workforce. The low prevalence of psychiatric symptoms could be due to confidence instilled by psychoneuroimmunity prevention measures before the resumption of work. Our findings would provide information for other countries during the COVID-19 pandemic.",
+          "doi": null,
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000071",
+          "title": "Learning from COVID-19 pandemic in northen italy: Impact on mental health and clinical care",
+          "abstract": null,
+          "doi": "10.1016/j.jad.2020.06.028",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000081",
+          "title": "The German COVID-19 Survey on Mental Health: Primary Results",
+          "abstract": "Abstract First cases of COVID-19 were reported in Wuhan, China in early December 2019. Preliminary data from China indicated a substantial impact on mental health by the pandemic and its associated lockdown measures. Such measures are unprecedented for the majority of people and may affect their lives tremendously. The current survey was developed to assess mental health in response to the lockdown in Germany. Methods We conducted a web-based self-report survey including various aspects of mental health (e.g. PHQ-D, PHQ-4, WHO-5 and comparative questions on a 5-point Likert scale concerning sleep, irritability & interpersonal violence). First wave data were taken during the height of lockdown measures in Germany from 1 April to 15 April 2020. Results A total of 3,545 volunteers took part in this cross-sectional survey. Mean age was 40.36 years (SD = 11.70; 83.1% female, 15.2% male). Acute or chronic disease was reported by 36.7% (physical) and 24.7% (mental) of subjects. Participants scored mild severity distress in the PHQ stress module. Depression and anxiety as assessed by PHQ-4 was significantly higher than in reference samples. The mean well-being score (WHO-5) was 50.7, thus pointing towards possible signs of depression. Furthermore, we found significant gender differences for anxiety and depression with women showing higher levels. 45.3% of participants reported worsened sleep, increased levels of irritation, anger and aggression compared to pre-pandemic times. Most importantly, 5% of all participants reported experiencing interpersonal violence (IPV). Discussion This is one of the first and largest surveys on mental health during the COVID-19 pandemic in a European society reflecting a relatively well educated and financially secure sample. Yet, there is evidence for a substantial mental burden with increased levels of stress, anxiety, depressive symptoms, sleep disturbance and irritability. Most importantly and also most concerning is the finding of a one-month prevalence of 5% IPV. We think it is of vital importance to continuously monitor the mental health of the general public during this pandemic and its aftermath and to carefully screen for IPV and its risk factors such as stress, sleep problems and anger.",
+          "doi": "10.1101/2020.05.06.20090340",
+          "publication_year": 2020,
+          "authors": []
+        }
+      ]
+    },
+    {
+      "question_id": "47",
+      "research_question": "what are the health outcomes for children who contract COVID-19?",
+      "publications": [
+        {
+          "publication_id": "W9000000107",
+          "title": "No evidence of SARS-Cov-2 infection by PCR or serology in children with pseudochilblain",
+          "abstract": "Despite its aggressive clinical course, leading to 6.4% fatality rate as of May 25, 2020 (https://qap.ecdc.europa.eu/public/extensions/COVID-19/COVID-19.html), COVID-19 turned out to be only marginally aggressive in children. In a report from Lombardy, 18/88 COVID-19 hospitalized adults (20%) had developed cutaneous manifestations: erythematous rash, widespread urticarial, and chickenpox-like vesicles. Trunk was the main involved region. Itching was low or absent and usually lesions healed in few days. An unexpected outbreak of acute pseudochilblain skin lesions is being reported from different countries and related to COVID-19.",
+          "doi": null,
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000073",
+          "title": "Why is COVID-19 so mild in children?",
+          "abstract": null,
+          "doi": null,
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000019",
+          "title": "Rhinovirus infections in infancy and early childhood.",
+          "abstract": "Rhinovirus (RV) infections occur early and recurrently in life, imposing a significant burden of disease on infants and young children. They are the most frequent causative agents of both upper and lower respiratory tract infections in this age group and are associated with a broad variety of clinical outcomes, ranging from asymptomatic infections to severe respiratory disease requiring hospitalisation. In addition to their impact on short-term morbidity, RVs are also debated as important pathogens in the development of recurrent wheeze and/or asthma. Several studies in infants at high-risk for atopy and asthma and in hospitalised children have demonstrated that recurrent wheezing illnesses induced by RVs early in life are a risk factor for the development of asthma later in childhood. However, underlying mechanisms are poorly understood. The question whether RVs are directly involved in the development of childhood wheeze and asthma, or whether symptomatic RV infections only represent a proxy for infants prone to develop obstructive lung diseases, is still open. In this review we provide an overview on the role of RVs as important disease-causing agents from infancy to early childhood and discuss their contribution to the subsequent development of childhood wheeze and/or asthma.",
+          "doi": "10.1183/09031936.00203511",
+          "publication_year": 2013,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000060",
+          "title": "The psychosocial effects of being quarantined following exposure to COVID-19: A qualitative study of Lebanese health care workers",
+          "abstract": "BACKGROUND: Since the outbreak of the novel Coronavirus (COVID-19), health care professionals in Lebanon have been diligently serving as the frontline of defense. In the light of challenging economic and political circumstances, putting their community wellbeing as a priority, and abiding by quarantine and strict infection control measures, health care professionals risk both their physical and mental wellbeing. OBJECTIVE: The aim of this study is to explore the psychosocial effects of being quarantined following exposure to COVID-19 among Lebanese health care professionals. METHOD: An exploratory qualitative research design was employed, where semi-structured interviews were carried out involving a sample of 13 Lebanese health care providers working at various COVID-19 units. RESULTS: The qualitative analysis has revealed four themes namely ‘Fears of contracting and spreading the virus’, ‘Conflict between professional duty and family obligation’, ‘Stigma of being infected’, and ‘Inadequate or inaccurate information’. CONCLUSION: COVID-19 quarantine has been posing intense psychological challenges among Lebanese health care workers which are worsened at times by the economic instability; thus, health care policymakers are urged to take proper action nationwide to alleviate longlisting implications and support the health care providers in fulfilling their mission.",
+          "doi": "10.1177/0020764020932202",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000006",
+          "title": "COVID-19 in children: More than meets the eye",
+          "abstract": null,
+          "doi": "10.1016/j.tmaid.2020.101649",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000082",
+          "title": "Middle East respiratory syndrome coronavirus in children",
+          "abstract": "The Middle East respiratory syndrome (MERS) is a new human disease caused by a novel coronavirus (CoV). The disease is reported mainly in adults. Data in children are scarce. The disease caused by MERS-CoV in children presents with a wide range of clinical manifestations, and it is associated with a lower mortality rate compared with adults. Poor outcome is observed mainly in admitted patients with medical comorbidities. We report a new case of MERS-CoV infection in a 9-month-old child complicated by severe respiratory symptoms, multi-organ dysfunction, and death. We reviewed the literature in an attempt to characterize the mode of presentation, the risk factors, and outcome of MERS-CoV infection in the pediatric population.",
+          "doi": "10.15537/smj.2015.4.10243",
+          "publication_year": 2015,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000035",
+          "title": "Herd Immunity and Vaccination of children for COVID19",
+          "abstract": null,
+          "doi": "10.1016/j.ijid.2020.06.065",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000090",
+          "title": "Appréhender le COVID-19 au fil de l'eau en tant que psychiatre d'enfant et d'adolescent./ [Appreciating COVID-19 as a child and adolescent psychiatrist on the move]",
+          "abstract": "COVID-19 is a multi-organ disease due to an infection with the SARS-CoV2 virus. It has become a pandemic in early 2020. The disease appears less devastating in children and adolescents. However, stress, quarantine and eventually mourning have major impacts on development. It is difficult to describe what this pandemic implies for a child psychiatrist, other than by giving a first-hand account. I propose to go through the main ethical questions that have arisen; to describe how my hospital team has reorganized itself to meet the new demands and questions, in particular by opening a unit dedicated to people with autism and challenging behaviors affected by COVID-19; and to address, in a context of national discussion, how the discipline has sought to understand the conditions of a certain well-being during quarantine. Finally, I will try to conclude with more speculative reflections on re-opening.",
+          "doi": null,
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000058",
+          "title": "Adolescent psychiatric disorders during the COVID-19 pandemic and lockdown",
+          "abstract": "The aim of this paper was to review the literature on adolescent psychiatric disorders related to the COVID-19 pandemic and lockdown. Stressful life events, extended home confinement, brutal grief, intrafamilial violence, overuse of the Internet and social media are factors that could influence the mental health of adolescents during this period. The COVID-19 pandemic could result in increased psychiatric disorders such as Post-Traumatic Stress, Depressive, and Anxiety Disorders, as well as grief-related symptoms. Adolescents with psychiatric disorders are at risk of a break or change in their care and management; they may experience increased symptoms. The COVID-19 pandemic and lockdown may have a negative impact on the mental health of adolescents, although there is still no data on the long term impact of this crisis. Adolescents’ individual, familial, and social vulnerability, as well as individual and familial coping abilities, are factors related to adolescent mental health in times of crisis. Adolescents are often vulnerable and require careful consideration by caregivers and healthcare system adaptations to allow for mental health support despite the lockdown. Research on adolescent psychiatric disorders in times of pandemics is necessary, as such a global situation could be prolonged or repeated.",
+          "doi": "10.1016/j.psychres.2020.113264",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000022",
+          "title": "Will Children Reveal their Secret? The Coronavirus Dilemma",
+          "abstract": "A recent ERJ editorial cited ACE2 upregulation as a key reason for the better outcomes of COVID-19 seen in paediatric patients. However, there is significant conflicting literature on the topic, and many questions about ACE2 physiology still unanswered",
+          "doi": "10.1183/13993003.01382-2020",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000068",
+          "title": "Neurotropic mechanisms in COVID-19 and their potential influence on neuropsychological outcomes in children.",
+          "abstract": "Children have shown more physical resilience to COVID-19 than adults, but there is a cohort of vulnerable infants and young children who may experience disease burden, both in the acute phase and chronically. Children may have had early undocumented exposure to COVID-19. Even when the risk of exposure was known, developmental variables may have made the avoidance of physical proximity difficult for children. Preliminary hypotheses concerning neurotropic factors have been documented by researchers. Children with COVID-19 and comorbid physical or mental disorders may be vulnerable to exacerbations of neurotropic factors and comorbidities, the neural impact of which has been documented for other coronaviruses. Researchers are investigating COVID-19 symptom descriptions, neurotropic mechanisms at the genomic and transcriptomatic levels, neurological manifestations, and the impact of comorbid health complications. Neuropsychologists need information concerning the likely impact of COVID-19 on children. With a view toward that goal, this article provides recommendations for relevant for some initial updates in neuropsychology practice.",
+          "doi": "10.1080/09297049.2020.1763938",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000011",
+          "title": "Characteristics and Outcomes of Coronavirus Infection in Children: The Role of Viral Factors and an Immunocompromised State",
+          "abstract": "BACKGROUND: Immunocompromised children might be predisposed to serious infections from human coronaviruses (HCoVs), including strains OC43, NL63, HKU1, and 229E; however, the virologic and clinical features of HCoV infection in immunocompromised children have not been compared to those in nonimmunocompromised children. METHODS: We retrospectively analyzed a cohort of children who presented to Seattle Children’s Hospital and in whom HCoV was detected by a multiplex respiratory polymerase chain reaction assay of a nasal sample between October 2012 and March 2016. Lower respiratory tract disease (LRTD) was defined as possible or definite infiltrate seen in chest imaging, need for oxygen, or abnormal lung examination in conjunction with a physician diagnosis of LRTD. We used logistic regression modeling to evaluate risk factors for LRTD and LRTD that necessitated oxygen use (severe LRTD), including an immunocompromised state, in children with HCoV infection. RESULTS: The median ages of 85 immunocompromised and 1152 nonimmunocompromised children with HCoV infection were 6.3 and 1.6 years, respectively. The prevalence of LRTD and of severe LRTD did not differ greatly between the immunocompromised and nonimmunocompromised patients (22% vs 26% [LRTD] and 15% vs 11% [severe LRTD], respectively); however, in a multivariable model, an immunocompromised state was associated with an increased likelihood of severe LRTD (adjusted odds ratio, 2.5 [95% confidence interval, 1.2–4.9]; P = .01). Younger age, having an underlying pulmonary disorder, and the presence of respiratory syncytial virus were also associated with LRTD or severe LRTD in multivariable models. The risks of LRTD or severe LRTD did not differ among the children with different HCoV strains. CONCLUSIONS: The presence of a copathogen and host factors, including an immunocompromised state, were associated with increased risk for severe LRTD. Recognizing risk factors for severe respiratory illness might assist in risk stratification.",
+          "doi": "10.1093/jpids/pix093",
+          "publication_year": 2018,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000093",
+          "title": "Systematic review of COVID‐19 in children shows milder cases and a better prognosis than adults",
+          "abstract": "AIM: The coronavirus disease 2019 (COVID‐19) pandemic has affected hundreds of thousands of people. Data on symptoms and prognosis in children are rare. METHODS: A systematic literature review was carried out to identify papers on COVID‐19, which is caused by the severe acute respiratory syndrome coronavirus 2 (SARS‐CoV‐2), using the MEDLINE and Embase databases between January 1 and March 18, 2020. RESULTS: The search identified 45 relevant scientific papers and letters. The review showed that children have so far accounted for 1%‐5% of diagnosed COVID‐19 cases, they often have milder disease than adults and deaths have been extremely rare. Diagnostic findings have been similar to adults, with fever and respiratory symptoms being prevalent, but fewer children seem to have developed severe pneumonia. Elevated inflammatory markers were less common in children, and lymphocytopenia seemed rare. Newborn infants have developed symptomatic COVID‐19, but evidence of vertical intrauterine transmission was scarce. Suggested treatment included providing oxygen, inhalations, nutritional support and maintaining fluids and electrolyte balances. CONCLUSIONS: The coronavirus disease 2019 has occurred in children, but they seemed to have a milder disease course and better prognosis than adults. Deaths were extremely rare.",
+          "doi": "10.1111/apa.15270",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000002",
+          "title": "Recommendations for treatment of childhood non-severe pneumonia",
+          "abstract": "WHO recommendations for early antimicrobial treatment of childhood pneumonia have been effective in reducing childhood mortality, but the last major revision was over 10 years ago. The emergence of antimicrobial resistance, new pneumonia pathogens, and new drugs have prompted WHO to assemble an international panel to review the literature on childhood pneumonia and to develop evidence-based recommendations for the empirical treatment of non-severe pneumonia among children managed by first-level health providers. Treatment should target the bacterial causes most likely to lead to severe disease, including Streptoccocus pneumoniae and Haemophilus influenzae. The best first-line agent is amoxicillin, given twice daily for 3–5 days, although co-trimoxazole may be an alternative in some settings. Treatment failure should be defined in a child who develops signs warranting immediate referral or who does not have a decrease in respiratory rate after 48–72 h of therapy. If failure occurs, and no indication for immediate referral exists, possible explanations for failure should be systematically determined, including non-adherence to therapy and alternative diagnoses. If failure of the first-line agent remains a possible explanation, suitable second-line agents include high-dose amoxicillin–clavulanic acid with or without an affordable macrolide for children over 3 years of age.",
+          "doi": "10.1016/s1473-3099(09)70044-1",
+          "publication_year": 2009,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000096",
+          "title": "Reduced Physical Activity During COVID-19 Pandemic in Children with Congenital Heart Disease",
+          "abstract": "Abstract Children with congenital heart disease (CHD) are at-risk for both COVID-19 and secondary cardiovascular outcomes. Their increased cardiovascular risk may be mitigated through physical activity, but public health measures implemented for COVID-19 can make physical activity challenging. We objectively measured the impact of the COVID-19 pandemic on physical activity, continuously measured by FitbitTM step-counts, in children with CHD. Step-counts were markedly lower in late March and early April 2020, compared to 2019 and to early March 2020. It is vital to understand how precautions for COVID-19 will impact the health of children with CHD, especially if they persist long-term.",
+          "doi": "10.1016/j.cjca.2020.04.038",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000097",
+          "title": "Comparing dynamics and determinants of SARS-CoV-2 transmissions among health care workers of adult and pediatric settings in central Paris",
+          "abstract": "Background: From the start of the pandemic, health-care workers (HCW) have paid a heavy toll to the coronavirus disease-19 (COVID-19) outbreak. Objectives: To describe the dynamics and determinants of severe acute respiratory syndrome coronavirus-2 (SARS-CoV-2) infection in HCW. Design: Prospective observational study conducted from February 24th until April 10th, 2020. Setting: Comparison of a 1,500-bed adult and a 600-bed pediatric setting of a tertiary-care university hospital located in central Paris. Participants: All symptomatic HCW screened for SARS-CoV-2 on a nasopharyngeal swab. Measurements: HCW screened positive were prospectively questioned on their profession, symptoms, occupational and non-occupational exposures to SARS-CoV-2. Results: Among 1344 symptomatic HCW tested, 373 were positive (28%) and 336 (90%) corresponding questionnaires were completed. Three hospitalizations and no death were reported. Most HCW (70%) had patient-facing occupational activities (22% in COVID-19 dedicated units). The total number of HCW cases peaked on March 23rd, then decreased slowly, concomitantly with a continuous increase of compliance to preventive measures (including universal medical masking and personal protective equipment (PPE) for direct care to COVID-19 patients). Attack rates were of 3.2% and 2.3% in the adult and pediatric setting, respectively (p=0.0022). In the adult setting, HCW more frequently reported exposure to COVID-19 patients without PPE (25% versus 15%, p=0.046). Report of contacts with children attending out-of-home care facilities dramatically decreased over the study period. Limitations: Lack of COVID-19 negative controls and recall bias. Conclusion: Universal masking, reinforcement of hand hygiene, and PPE with medical masks for patients' care allowed protection of HCW and containment of the outbreak. Residual transmissions were related to persistent exposures with undiagnosed patients or colleagues and not to contacts with children attending out-of-home care facilities.",
+          "doi": "10.1101/2020.05.19.20106427",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000112",
+          "title": "Neonatal Resuscitation and Postresuscitation Care of Infants Born to Mothers with Suspected or Confirmed SARS-CoV-2 Infection",
+          "abstract": "The first case of novel coronavirus disease of 2019 (COVID-19) caused by severe acute respiratory syndrome-coronavirus 2 (SARS-CoV-2) was reported in November2019. The rapid progression to a global pandemic of COVID-19 has had profound medical, social, and economic consequences. Pregnant women and newborns represent a vulnerable population. However, the precise impact of this novel virus on the fetus and neonate remains uncertain. Appropriate protection of health care workers and newly born infants during and after delivery by a COVID-19 mother is essential. There is some disagreement among expert organizations on an optimal approach based on resource availability, surge volume, and potential risk of transmission. The manuscript outlines the precautions and steps to be taken before, during, and after resuscitation of a newborn born to a COVID-19 mother, including three optional variations of current standards involving shared-decision making with parents for perinatal management, resuscitation of the newborn, disposition, nutrition, and postdischarge care. The availability of resources may also drive the application of these guidelines. More evidence and research are needed to assess the risk of vertical and horizontal transmission of SARS-CoV-2 and its impact on fetal and neonatal outcomes. KEY POINTS: · The risk of vertical transmission is unclear; transmission from family members/providers to neonates is possible.. · Optimal personal-protective-equipment (airborne vs. droplet/contact precautions) for providers is crucial to prevent transmission.. · Parents should be engaged in shared decision-making with options for rooming in, skin-to-skin contact, and breastfeeding..",
+          "doi": null,
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000094",
+          "title": "Diagnosis of COVID‐19 infection in children: less nasopharyngeal swabs, more saliva",
+          "abstract": "We read with great interest the article by Jonas F. Ludvigsson on COVID‐19 infection in Children (1). He conducted a systematic literature review to identify papers on COVID‐19. The conclusion was that COVID‐19 infection can occur in children, but they seemed to have a lower incidence as well as a milder disease course and better prognosis than adults.",
+          "doi": "10.1111/apa.15397",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000010",
+          "title": "Clinical Features and Outcome of SARS-CoV-2 Infection in Children: A Systematic Review and Meta-analysis",
+          "abstract": "BACKGROUND AND OBJECTIVE: Knowledge about COVID-19 in children is limited due to the paucity of reported data. The pediatric age group comprises only less than 5% of total COVID-19 worldwide, therefore, large studies in this population are unlikely in the immediate future. Hence, we planned to synthesize the current data that will help in a better understanding of COVID-19 in children. METHODS: Four different electronic databases (MEDLINE, EMBASE, Web of Science, and CENTRAL) were searched for articles related to COVID-19 in the pediatric population. We included studies reporting disease characteristics and outcomes of COVID-19 in patients aged less than 19 years. We performed a random-effect meta-analysis to provide pooled estimates of various disease characteristics. RESULTS: 27 studies (4857 patients) fulfilling the eligibility criteria were included in this systematic review, from a total of 883 records. About half of the patients had each of fever and cough, 11% (6-17%) had fast breathing, and 6-13% had gastrointestinal manifestations. Most of the patients had mild to moderate disease, and only 4% had a severe or critical illness. Leukopenia was the commonest reported laboratory abnormality. CONCLUSION: Even among the symptomatic COVID-19 cases, severe manifestations are seen in very few children. Though fever and respiratory symptoms are most common, many children also have gastrointestinal manifestations.",
+          "doi": null,
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000028",
+          "title": "Multisystem Resilience for Children and Youth in Disaster: Reflections in the Context of COVID-19",
+          "abstract": "In the context of rising disasters worldwide and the challenges of the COVID-19 pandemic, this commentary considers the implications of findings in resilience science on children and youth for disaster preparation and response. The multisystem challenges posed by disasters are illustrated by the COVID-19 pandemic. We discuss the significance of disasters in the history of resilience science and the emergence of a unifying systems definition of resilience. Principles of a multisystem perspective on resilience and major findings on what matters for young people in disasters are delineated with reference to the pandemic. Striking parallels are noted in the psychosocial resilience factors identified at the level of individual children, families, schools, and communities. These parallels suggest that adaptive capacities associated with resilience in these interacting systems reflect interconnected networks and processes that co-evolved and may operate in concert. As resilience science moves toward integrated theory, knowledge, and applications in practice, particularly in disaster risk reduction and resilience promotion, more focus will be needed on multisystem and multidisciplinary research, communication, training, and planning.",
+          "doi": "10.1007/s42844-020-00010-w",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000095",
+          "title": "SARS-CoV-2 infection in children - Understanding the immune responses and controlling the pandemic",
+          "abstract": "In December 2019, a cluster of patients with severe pneumonia caused by a novel coronavirus (SARS-CoV-2) emerged in the city of Wuhan, China. The disease is now termed coronavirus disease 2019 (COVID-19). In the early reports, the patients were mainly middle-aged and elderly men, and children appeared to be less susceptible to this infection. With modern and efficient transportation, the disease quickly spread to almost all corners of the world and the mortality far exceeds that caused by severe acute respiratory syndrome (SARS) coronavirus or Middle East respiratory syndrome (MERS) coronavirus. As the number of children with COVID-19 gradually increases, the disease has been documented in premature babies, infants, children, and adolescents. Severe and fatal cases in children are relatively rare. The burden of disease in children has been relatively low, but the high proportions of asymptomatic or mildly symptomatic infections in children deserve careful attention. A clear understanding of the immune responses to the virus in children and the transmission potential of asymptomatic children is of paramount importance for the development of specific treatments and vaccine in order to effectively control the ongoing pandemic.",
+          "doi": null,
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000054",
+          "title": "Clinical characteristics of 182 pediatric COVID‐19 patients with different severities and allergic status",
+          "abstract": "BACKGROUND: The pandemic of coronavirus disease 2019 (COVID‐19) caused by severe acute respiratory syndrome coronavirus 2 (SARS‐CoV‐2) infection has made widespread impact recently. We aim to investigate the clinical characteristics of COVID‐19 children with different severities and allergic status. METHODS: Data extracted from the electronical medical records, including demographics, clinical manifestations, comorbidities, laboratory and immunological results and radiological images of 182 hospitalized COVID‐19 children were summarized and analyzed. RESULTS: The median age was 6 years old, ranging from 3 days to 15 years, and there were more boys (male‐female ratio about 2:1) within the studied 182 patients. Most of the children were infected by family members. Fever (43.4%) and dry cough (44.5%) were common symptoms, and gastrointestinal manifestations accounted for 11.0%, including diarrhea, abdominal discomfort and vomiting. 71.4% had abnormal chest computed tomography (CT) scan images, and typical signs of pneumonia were ground‐glass opacity and local patchy shadowing on admission. Laboratory results were mostly within normal ranges, and only a small ratio of lymphopenia (3.9%) and eosinopenia (29.5%) were observed. The majority (97.8%) of infected children were not severe, and 24 (13.2%) of them had asymptomatic infections. Compared to children without pneumonia(manifested as asymptomatic and acute upper respiratory infection), children with pneumonia were associated with higher percentages of the comorbidity history, symptoms of fever and cough, and increased levels of serum procalcitonin, alkaline phosphatase and serum interleukins (IL)‐2, IL‐4, IL‐6, IL‐10 and TNF‐α.There were no differences of treatments, duration of hospitalization, time from first positive to first negative nucleic acid testing and outcomes between children with mild pneumonia and without pneumonia. All the hospitalized COVID‐19 children had recovered except one death due to intussusception and sepsis. In 43 allergic children with COVID‐19, allergic rhinitis (83.7%) was the major disease, followed by drug allergy, atopic dermatitis, food allergy and asthma. Demographics and clinical features were not significantly different between allergic and non‐allergic groups. Allergic patients showed less increase in acute phase reactants, procalcitonin, D‐dimer and aspartate aminotransferase levels compared to all patients. Immunological profiles including circulating T, B and NK lymphocyte subsets, total immunoglobulin and complement levels and serum cytokines did not show any difference in allergic and pneumonia groups. Neither eosinophil counts nor serum total immunoglobulin E (IgE) levels showed a significant correlation with other immunological measures, such as other immunoglobulins, complements, lymphocyte subsets numbers and serum cytokine levels. CONCLUSION: Pediatric COVID‐19 patients tended to have a mild clinical course. Patients with pneumonia had higher proportion of fever and cough and increased inflammatory biomarkers than those without pneumonia. There was no difference between allergic and non‐allergic COVID‐19 children in disease incidence, clinical features, laboratory and immunological findings. Allergy was not a risk factor for developing and severity of SARS‐CoV‐2 infection and hardly influenced the disease course of COVID‐19 in children.",
+          "doi": "10.1111/all.14452",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000110",
+          "title": "COVID-19 in Children, Pregnancy and Neonates: A Review of Epidemiologic and Clinical Features",
+          "abstract": "The novel severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) pandemic has spread rapidly across the globe. In contrast to initial reports, recent studies suggest that children are just as likely as adults to become infected with the virus but have fewer symptoms and less severe disease. In this review, we summarize the epidemiologic and clinical features of children infected with SARS-CoV-2 reported in pediatric case series to date. We also summarize the perinatal outcomes of neonates born to women infected with SARS-CoV-2 in pregnancy. We found 11 case series including a total of 333 infants and children. Overall, 83% of the children had a positive contact history, mostly with family members. The incubation period varied between 2 and 25 days with a mean of 7 days. The virus could be isolated from nasopharyngeal secretions for up to 22 days and from stool for more than 30 days. Co-infections were reported in up to 79% of children (mainly mycoplasma and influenza). Up to 35% of children were asymptomatic. The most common symptoms were cough (48%; range 19%-100%), fever (42%; 11%-100%) and pharyngitis (30%; 11%-100%). Further symptoms were nasal congestion, rhinorrhea, tachypnoea, wheezing, diarrhea, vomiting, headache and fatigue. Laboratory test parameters were only minimally altered. Radiologic findings were unspecific and included unilateral or bilateral infiltrates with, in some cases, ground-glass opacities or consolidation with a surrounding halo sign. Children rarely needed admission to intensive care units (3%), and to date, only a small number of deaths have been reported in children globally. Nine case series and 2 case reports described outcomes of maternal SARS-CoV-2 infection during pregnancy in 65 women and 67 neonates. Two mothers (3%) were admitted to intensive care unit. Fetal distress was reported in 30% of pregnancies. Thirty-seven percent of women delivered preterm. Neonatal complications included respiratory distress or pneumonia (18%), disseminated intravascular coagulation (3%), asphyxia (2%) and 2 perinatal deaths. Four neonates (3 with pneumonia) have been reported to be SARS-CoV-2 positive despite strict infection control and prevention procedures during delivery and separation of mother and neonates, meaning vertical transmission could not be excluded.",
+          "doi": null,
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000066",
+          "title": "SARS-CoV-2 infection in infants under 1 year of age in Wuhan City, China",
+          "abstract": "BACKGROUND: The clinical characteristics and outcome of COVID-19 in children are different from those in adults. We aimed to describe the characteristics of infants under 1 year of age (excluding newborns) with COVID-19. METHODS: We retrospectively retrieved data of 36 infants with SARS-CoV-2 infection in Wuhan Children’s Hospital from January 26 to March 22, 2020. Clinical features, chest imaging findings, laboratory tests results, treatments and clinical outcomes were analyzed. RESULTS: The mean age of the infected infants was 6.43 months, with a range of 2–12 months. 61.11% of the patients were males and 38.89% females. 86.11% of the infants were infected due to family clustering. Cough (77.78%) and fever (47.22%) were the most common clinical manifestations. Chest CT scan revealed 61.11% bilateral pneumonia and 36.11% unilateral pneumonia. 47.22% of the infants developed complications. Increased leucocytes, neutrophils, lymphocytes, and thrombocytes were observed in 11.11, 8.33, 36.11 and 44.44% of infants, respectively. Decreased leucocytes, neutrophils, thrombocyte and hemoglobin were observed in 8.33, 19.44, 2.78 and 36.11% of infants, respectively. Increased C-reactive protein, procalcitonin, lactate dehydrogenase, alanine aminotransferase, creatine kinase and D-dimer were observed in 19.44, 67.74, 47.22, 19.44, 22.22 and 20.69% of infants, respectively. Only one infant had a high level of creatinine. Co-infections with other respiratory pathogens were observed in 62.86% of infants. CD3 (20.69%), CD4 (68.97%), CD19 (31.03%) and Th/Ts (44.83%) were elevated; CD8 (6.9%) and CD16+CD56 (48.28%) was reduced. IL-4 (7.69%), IL-6 (19.23%), IL-10 (50%), TNF-α (11.54%) and IFN-γ (19.23%) were elevated. Up to March 22, 97.22% of infants recovered, while a critical ill infant died. When the infant’s condition deteriorates rapidly, lymphocytopenia was discovered. Meanwhile, C-reactive protein, D-dimer, alanine aminotransferase, creatine kinase, creatinine, IL-6 and IL-10 increased significantly. CONCLUSIONS: In the cohort, we discovered that lymphocytosis, elevated CD4 and IL-10, and co-infections were common in infants with COVID-19, which were different from adults with COVID-19. Most infants with COVID-19 have mild clinical symptoms and good prognosis.",
+          "doi": "10.1007/s12519-020-00368-y",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000037",
+          "title": "Is the use of ACE inb/ARBs associated with higher in-hospital mortality in Covid-19 pneumonia patients?",
+          "abstract": "INTRODUCTION The present research aimed to determine the relation between the use of angiotensin-converting enzyme inhibitors (ACE inh) and angiotensinogen receptor blockers (ARBs) and in-hospital mortality of hypertensive patients diagnosed with Covid-19 pneumonia. MATERIAL AND METHOD In this retrospective study, we included 113 consecutive hypertensive patients admitted due to Covid-19 infection. In all patients, Covid-19 infection was confirmed with using reverse-transcription polymerase chain reaction. All patients were on ACE inh/ARBs or other antihypertensive therapy unless no contraindication was present. The primary outcome of the study was the in-hospital all-cause mortality. RESULTS In total, 113 hypertensive Covid-19 patients were included, of them 74 patients were using ACE inh/ARBs. During in-hospital follow up, 30.9% [n = 35 patients] of patients died. The frequency of admission to the ICU and endotracheal intubation were significantly higher in patients using ACE inh/ARBs. In a multivariable analysis, the use of ACE inh/ARBs was an independent predictor of in-hospital mortality (OR: 3.66; 95%CI: 1.11-18.18; p= .032). Kaplan-Meir curve analysis displayed that patients on ACE inh/ARBs therapy had higher incidence of in-hospital death than those who were not. CONCLUSION The present study has found that the use of ACE inh/ARBs therapy might be associated with an increased in-hospital mortality in patients who were diagnosed with Covid-19 pneumonia. It is likely that ACE inh/ARBs therapy might not be beneficial in the subgroup of hypertensive Covid-19 patients despite the fact that there might be the possibility of some unmeasured residual confounders to affect the results of the study.",
+          "doi": "10.1080/10641963.2020.1783549",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000092",
+          "title": "Infection control practices in children during COVID-19 pandemic: differences from adults",
+          "abstract": "BACKGROUND: Limited studies have been published on practices and management of COVID-19 in children. Despite the fact that COVID-19 rarely caused any severe disease in children, the asymptomatic children might be playing an important role for spreading COVID-19 in healthcare facilities. This review aimed at sharing our experience of how to handle patients with COVID-19 in a pediatric referral and tertiary care hospital to prevent the possible transmissions to the healthcare workers (HCWs). METHODS: This review sought to identify infection control practices measures during COVID-19 pandemic comes from our daily practice combined with the most recent guidelines with the new experience and information. RESULTS: Prevention the transmission of COVID-19 to the HCWs, four primary themes should be taken into consideration; (1) ongoing education and importance of the organization of the healthcare facility, (2) proper clinical triage and isolation of the suspected or confirmed COVID-19 patients in the outpatient clinics and in the emergency departments, (3) necessity of the organization of the COVID-19 wards, and (4) utilization of personal protective equipment. CONCLUSIONS: Infection control precautions to prevent the possible transmissions to HCWs as well as the other patients and their caregivers from children with COVID-19 are very critical. If sufficient precautions are not taken, healthcare settings may serve as additional source of transmission and spread of COVID-19 in the society.",
+          "doi": "10.1016/j.ajic.2020.05.022",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000047",
+          "title": "Novel coronavirus disease (COVID-19) in children",
+          "abstract": "Coronavirus disease (COVID-19) was firstly reported at the end of 2019. The disease rapidly spread all around the world in a few months and was declared a worldwide pandemic by WHO in March 2020. By April 9, there were 1,436,198 confirmed COVID-19 cases in the world, nearly with 6% mortality rate. This novel infectious disease causes respiratory tract illness that may generally occur as mild upper respiratory tract disease or pneumonia. In older patients and/or patients with underlying conditions, it may result in acute respiratory distress syndrome, multi organ failure and even death. According to the current literature, children account approximately for 1%­5% of diagnosed COVID-19 cases. Generally, COVID-19 seems to be a less severe disease for children than adults. Approximately 90% of pediatric patients are diagnosed as asymptomatic, mild, or moderate disease. However, up to 6.7% of cases may be severe. Severe illness is generally seen in patients smaller than 1 year of age and patients who have underlying disesases. The epidemiological and clinical patterns of COVID-19 and treatment approaches in pediatric patients still remain unclear although many pediatric reports are published. This review aims to summarize the current epidemics, clinical presentations, diagnosis, and treatment of COVID-19 in pediatric patients.",
+          "doi": null,
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000018",
+          "title": "Executive function training in very preterm children: a randomized controlled trial",
+          "abstract": "Objective of the current study was to assess whether game-formatted executive function (EF) training, is effective in improving attention, EF and academic performance in very preterm and/or extremely low birthweight children aged 8–12 years. A multi-center, double-blind, placebo- and waitlist controlled randomized trial (NTR5365) in two academic hospitals in The Netherlands was performed. Eighty-five very preterm children with parent-rated attention problems on the Child Behavior Checklist were randomized to one of three treatment conditions: EF training, placebo training or waitlist condition. EF or placebo training was completed at home (6 weeks, 25 sessions of 30–45 min each). At baseline, 2 weeks after training or being on the waitlist, and five months after first follow-up visit, children underwent assessments of primary outcomes (parent and teacher ratings of attention) and secondary outcomes (parent and teacher ratings of daily-life EF, computerized EF tasks and academic performance). Linear mixed model analyses were performed for all outcome measures. There were no significant differences in improvement over time on parent- and teacher ratings of attention, parent- and teacher ratings of daily-life EF, computerized EF tasks, and academic performance (arithmetic and reading) between the EF training, placebo training and waitlist condition. In conclusion, game-formatted EF training does not improve attention, EF or academic performance in very preterm children with parent-rated attention problems. ELECTRONIC SUPPLEMENTARY MATERIAL: The online version of this article (10.1007/s00787-020-01561-0) contains supplementary material, which is available to authorized users.",
+          "doi": "10.1007/s00787-020-01561-0",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000001",
+          "title": "The impact of the Covid-19 pandemic in the precipitation of intimate partner violence",
+          "abstract": "Intimate Partner Violence (IPV) is a global pandemic and many have been victims of it long before Covid-19. International organizations have documented an increase in IPV reports during the current pandemic, raising awareness of the potential causes for such an increase. Reflecting on risk factors associated with IPV, and the underlying need of the perpetrators to exert control over the victims, it becomes increasingly important to understand how the current policies of social distancing, self-isolation, and lockdown can precipitate episodes of IPV. Furthermore, access to specialized services and health care can be compromised, and health care professionals face new challenges and demands imposed by the pandemic while managing IPV cases. This article begins by examining the main risk factors more commonly associated with IPV in the literature. It proceeds by reflecting on how these risk factors may be exacerbated during the Covid-19 pandemic, which can explain the increased number of reports. Finally, it emphasizes the new challenges faced by health care professionals, while assisting IPV victims during the pandemic and provides possible recommendations on actions to implement during and beyond the Covid-19 pandemic to prevent such cases.",
+          "doi": "10.1016/j.ijlp.2020.101606",
+          "publication_year": 2020,
+          "authors": []
+        },
+        {
+          "publication_id": "W9000000038",
+          "title": "Immediate impact of COVID-19 on transplant activity in the Netherlands",
+          "abstract": "Abstract The rapid emergence of the COVID-19 pandemic is unprecedented and poses an unparalleled obstacle in the sixty-five year history of organ transplantation. Worldwide, the delivery of transplant care is severely challenged by matters concerning - but not limited to - organ procurement, risk of SARS-CoV-2 transmission, screening strategies of donors and recipients, decisions to postpone or proceed with transplantation, the attributable risk of immunosuppression for COVID-19 and entrenched health care resources and capacity. The transplant community is faced with choosing a lesser of two evils: initiating immunosuppression and potentially accepting detrimental outcome when transplant recipients develop COVID-19 versus postponing transplantation and accepting associated waitlist mortality. Notably, prioritization of health care services for COVID-19 care raises concerns about allocation of resources to deliver care for transplant patients who might otherwise have excellent 1-year and 10-year survival rates. Children and young adults with end-stage organ disease in particular seem more disadvantaged by withholding transplantation because of capacity issues than from medical consequences of SARS-CoV-2. This report details the nationwide response of the Dutch transplant community to these issues and the immediate consequences for transplant activity. Worrisome, there was a significant decrease in organ donation numbers affecting all organ transplant services. In addition, there was a detrimental effect on transplantation numbers in children with end-organ failure. Ongoing efforts focus on mitigation of not only primary but also secondary harm of the pandemic and to find right definitions and momentum to restore the transplant programs.",
+          "doi": "10.1016/j.trim.2020.101304",
+          "publication_year": 2020,
+          "authors": []
+        }
+      ]
+    }
+  ]
+}

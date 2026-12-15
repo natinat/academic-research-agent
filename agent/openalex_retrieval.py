@@ -99,6 +99,8 @@ def reconstruct_abstract(inverted_index):
     """Convert OpenAlex's abstract inverted index to readable text."""
     if not inverted_index:
         return ""
+    # A repeated word has several positions. Keeping every occurrence
+    # preserves the original wording for evidence extraction.
     positions = [
         (position, word)
         for word, indexes in inverted_index.items()

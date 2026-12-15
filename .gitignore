@@ -229,3 +229,6 @@ __marimo__/
 *.swp
 *.swo
 *~
+
+# TREC-COVID end-to-end experiment executions
+/agent/Experiments/trec_covid_e2e/runs/

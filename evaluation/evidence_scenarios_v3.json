@@ -21,78 +21,7 @@
         ],
         "required_evidence": "Reported comparisons of retrieval accuracy or precision and recall under agent assistance versus conventional retrieval."
       },
-      "publications": [
-        {
-          "topic_matches": [
-            {
-              "criterion_id": "T1",
-              "status": "Yes",
-              "justification": "The abstract studies agent-assisted academic retrieval."
-            }
-          ],
-          "constraint_matches": [
-            {
-              "criterion_id": "C1",
-              "status": "Yes",
-              "justification": "The retrieval context is academic literature."
-            }
-          ],
-          "evidence_match": {
-            "criterion_id": "E1",
-            "status": "No",
-            "justification": "The pilot did not compare retrieval accuracy."
-          },
-          "publication_id": "W1",
-          "title": "Synthetic study 1",
-          "abstract": "Synthetic abstract: A small uncontrolled pilot of agent-assisted academic retrieval recorded faster retrieval. There was no conventional-retrieval comparison or accuracy measurement.",
-          "relevance_score": 3,
-          "relevance_category": "Contextually relevant",
-          "is_relevant": true,
-          "screening_basis": "title_and_abstract",
-          "key_findings": [
-            "A small uncontrolled study reports faster retrieval."
-          ],
-          "publication_gaps": [
-            "Limited comparative evidence from small studies."
-          ],
-          "research_methodology": null
-        },
-        {
-          "topic_matches": [
-            {
-              "criterion_id": "T1",
-              "status": "Yes",
-              "justification": "The abstract studies agent-assisted academic retrieval."
-            }
-          ],
-          "constraint_matches": [
-            {
-              "criterion_id": "C1",
-              "status": "Yes",
-              "justification": "The retrieval context is academic literature."
-            }
-          ],
-          "evidence_match": {
-            "criterion_id": "E1",
-            "status": "No",
-            "justification": "The pilot did not compare retrieval accuracy."
-          },
-          "publication_id": "W2",
-          "title": "Synthetic study 2",
-          "abstract": "Synthetic abstract: A second pilot observed improvements in the retrieval workflow with agent assistance. Retrieval accuracy was not measured and there was no controlled accuracy comparison.",
-          "relevance_score": 3,
-          "relevance_category": "Contextually relevant",
-          "is_relevant": true,
-          "screening_basis": "title_and_abstract",
-          "key_findings": [
-            "A second pilot reports improved retrieval without measuring accuracy."
-          ],
-          "publication_gaps": [
-            "Limited comparative evidence from small studies."
-          ],
-          "research_methodology": null
-        }
-      ],
+      "publications": [],
       "coverage": {
         "criteria": [
           {
@@ -104,8 +33,9 @@
             "unknown_count": 0,
             "total_assessed_publications": 2,
             "coverage_rate": 1.0,
-            "threshold": 0.3,
-            "threshold_met": true
+            "threshold": null,
+            "threshold_met": true,
+            "match_target": 1
           },
           {
             "criterion_id": "C1",
@@ -116,8 +46,9 @@
             "unknown_count": 0,
             "total_assessed_publications": 2,
             "coverage_rate": 1.0,
-            "threshold": 0.6,
-            "threshold_met": true
+            "threshold": null,
+            "threshold_met": true,
+            "match_target": 1
           },
           {
             "criterion_id": "E1",
@@ -128,8 +59,9 @@
             "unknown_count": 0,
             "total_assessed_publications": 2,
             "coverage_rate": 0.0,
-            "threshold": 0.6,
-            "threshold_met": false
+            "threshold": null,
+            "threshold_met": false,
+            "match_target": 1
           }
         ]
       },
@@ -167,8 +99,9 @@
             "unknown_count": 0,
             "total_assessed_publications": 0,
             "coverage_rate": 0.0,
-            "threshold": 0.3,
-            "threshold_met": false
+            "threshold": null,
+            "threshold_met": false,
+            "match_target": 1
           },
           {
             "criterion_id": "C1",
@@ -179,8 +112,9 @@
             "unknown_count": 0,
             "total_assessed_publications": 0,
             "coverage_rate": 0.0,
-            "threshold": 0.6,
-            "threshold_met": false
+            "threshold": null,
+            "threshold_met": false,
+            "match_target": 1
           },
           {
             "criterion_id": "E1",
@@ -191,8 +125,9 @@
             "unknown_count": 0,
             "total_assessed_publications": 0,
             "coverage_rate": 0.0,
-            "threshold": 0.6,
-            "threshold_met": false
+            "threshold": null,
+            "threshold_met": false,
+            "match_target": 1
           }
         ]
       },
@@ -242,8 +177,8 @@
           "publication_id": "W1",
           "title": "Synthetic study 1",
           "abstract": "Synthetic abstract: A small study compared academic retrieval accuracy with and without agent assistance. The agent-assisted condition had higher accuracy. The limited study does not establish generalisability.",
-          "relevance_score": 5,
-          "relevance_category": "Directly relevant",
+          "relevance_score": 2,
+          "relevance_category": "Fully relevant",
           "is_relevant": true,
           "screening_basis": "title_and_abstract",
           "key_findings": [
@@ -277,8 +212,8 @@
           "publication_id": "W2",
           "title": "Synthetic study 2",
           "abstract": "Synthetic abstract: A second small study compared academic retrieval accuracy with and without agent assistance. The agent-assisted condition had lower accuracy. The limited study does not establish generalisability.",
-          "relevance_score": 5,
-          "relevance_category": "Directly relevant",
+          "relevance_score": 2,
+          "relevance_category": "Fully relevant",
           "is_relevant": true,
           "screening_basis": "title_and_abstract",
           "key_findings": [
@@ -301,8 +236,9 @@
             "unknown_count": 0,
             "total_assessed_publications": 2,
             "coverage_rate": 1.0,
-            "threshold": 0.3,
-            "threshold_met": true
+            "threshold": null,
+            "threshold_met": true,
+            "match_target": 1
           },
           {
             "criterion_id": "C1",
@@ -313,8 +249,9 @@
             "unknown_count": 0,
             "total_assessed_publications": 2,
             "coverage_rate": 1.0,
-            "threshold": 0.6,
-            "threshold_met": true
+            "threshold": null,
+            "threshold_met": true,
+            "match_target": 1
           },
           {
             "criterion_id": "E1",
@@ -325,8 +262,9 @@
             "unknown_count": 0,
             "total_assessed_publications": 2,
             "coverage_rate": 1.0,
-            "threshold": 0.6,
-            "threshold_met": true
+            "threshold": null,
+            "threshold_met": true,
+            "match_target": 1
           }
         ]
       },
@@ -376,8 +314,8 @@
           "publication_id": "W1",
           "title": "Synthetic controlled comparison 1",
           "abstract": "Synthetic abstract: A controlled academic retrieval benchmark compared agent assistance with the same conventional baseline. Precision and recall were higher under agent assistance on the evaluated benchmark.",
-          "relevance_score": 5,
-          "relevance_category": "Directly relevant",
+          "relevance_score": 2,
+          "relevance_category": "Fully relevant",
           "is_relevant": true,
           "screening_basis": "title_and_abstract",
           "key_findings": [
@@ -409,8 +347,8 @@
           "publication_id": "W2",
           "title": "Synthetic controlled comparison 2",
           "abstract": "Synthetic abstract: An independent controlled replication in a second academic domain compared agent assistance with conventional retrieval. Both precision and recall improved in the agent-assisted condition.",
-          "relevance_score": 5,
-          "relevance_category": "Directly relevant",
+          "relevance_score": 2,
+          "relevance_category": "Fully relevant",
           "is_relevant": true,
           "screening_basis": "title_and_abstract",
           "key_findings": [
@@ -442,8 +380,8 @@
           "publication_id": "W3",
           "title": "Synthetic controlled comparison 3",
           "abstract": "Synthetic abstract: A third academic retrieval benchmark evaluated agent assistance and conventional retrieval on a held-out query set. Precision and recall improved; reported uncertainty intervals excluded no improvement.",
-          "relevance_score": 5,
-          "relevance_category": "Directly relevant",
+          "relevance_score": 2,
+          "relevance_category": "Fully relevant",
           "is_relevant": true,
           "screening_basis": "title_and_abstract",
           "key_findings": [
@@ -464,8 +402,9 @@
             "unknown_count": 0,
             "total_assessed_publications": 3,
             "coverage_rate": 1.0,
-            "threshold": 0.3,
-            "threshold_met": true
+            "threshold": null,
+            "threshold_met": true,
+            "match_target": 1
           },
           {
             "criterion_id": "C1",
@@ -476,8 +415,9 @@
             "unknown_count": 0,
             "total_assessed_publications": 3,
             "coverage_rate": 1.0,
-            "threshold": 0.6,
-            "threshold_met": true
+            "threshold": null,
+            "threshold_met": true,
+            "match_target": 1
           },
           {
             "criterion_id": "E1",
@@ -488,8 +428,211 @@
             "unknown_count": 0,
             "total_assessed_publications": 3,
             "coverage_rate": 1.0,
-            "threshold": 0.6,
-            "threshold_met": true
+            "threshold": null,
+            "threshold_met": true,
+            "match_target": 1
+          }
+        ]
+      },
+      "expected_evidence_sufficient": true
+    },
+    {
+      "name": "individual_targets_without_joint_evidence",
+      "research_question": "Did agent assistance improve precision and recall compared with conventional search on the academic literature benchmark?",
+      "analysis": {
+        "topics": [
+          {
+            "topic_id": "T1",
+            "label": "Agent-assisted retrieval",
+            "definition": "Using agents for document retrieval."
+          }
+        ],
+        "constraints": [
+          {
+            "constraint_id": "C1",
+            "type": "context",
+            "description": "Academic literature retrieval."
+          }
+        ],
+        "required_evidence": "Reported comparisons of retrieval accuracy or precision and recall under agent assistance versus conventional retrieval."
+      },
+      "publications": [
+        {
+          "topic_matches": [
+            {
+              "criterion_id": "T1",
+              "status": "Yes",
+              "justification": "The study evaluates agent-assisted retrieval."
+            }
+          ],
+          "constraint_matches": [
+            {
+              "criterion_id": "C1",
+              "status": "Unknown",
+              "justification": "The type of document collection was not reported."
+            }
+          ],
+          "evidence_match": {
+            "criterion_id": "E1",
+            "status": "Yes",
+            "justification": "Precision and recall were compared with conventional search."
+          },
+          "publication_id": "W2",
+          "title": "Synthetic unspecified document benchmark",
+          "abstract": "Synthetic abstract: The unspecified document benchmark evaluated agent-assisted document retrieval. In a controlled comparison on identical queries, agent assistance increased precision from 60% to 73% and recall from 70% to 81% versus conventional search.",
+          "relevance_score": 1,
+          "relevance_category": "Partially relevant",
+          "is_relevant": true,
+          "screening_basis": "title_and_abstract",
+          "key_findings": [
+            "In a controlled comparison on identical queries, agent assistance increased precision from 60% to 73% and recall from 70% to 81% versus conventional search."
+          ],
+          "publication_gaps": [
+            "The document domain is unspecified."
+          ],
+          "research_methodology": null
+        }
+      ],
+      "coverage": {
+        "criteria": [
+          {
+            "criterion_id": "T1",
+            "criterion_type": "topic",
+            "description": "Using agents for document retrieval.",
+            "confirmed_match_count": 2,
+            "explicit_mismatch_count": 0,
+            "unknown_count": 0,
+            "total_assessed_publications": 2,
+            "coverage_rate": 1.0,
+            "threshold": null,
+            "threshold_met": true,
+            "match_target": 1
+          },
+          {
+            "criterion_id": "C1",
+            "criterion_type": "constraint",
+            "description": "Academic literature retrieval.",
+            "confirmed_match_count": 1,
+            "explicit_mismatch_count": 0,
+            "unknown_count": 1,
+            "total_assessed_publications": 2,
+            "coverage_rate": 0.5,
+            "threshold": null,
+            "threshold_met": true,
+            "match_target": 1
+          },
+          {
+            "criterion_id": "E1",
+            "criterion_type": "evidence",
+            "description": "Reported comparisons of retrieval accuracy or precision and recall under agent assistance versus conventional retrieval.",
+            "confirmed_match_count": 1,
+            "explicit_mismatch_count": 1,
+            "unknown_count": 0,
+            "total_assessed_publications": 2,
+            "coverage_rate": 0.5,
+            "threshold": null,
+            "threshold_met": true,
+            "match_target": 1
+          }
+        ]
+      },
+      "expected_evidence_sufficient": false
+    },
+    {
+      "name": "one_direct_benchmark",
+      "research_question": "Did agent assistance improve precision and recall compared with conventional search on the academic literature benchmark?",
+      "analysis": {
+        "topics": [
+          {
+            "topic_id": "T1",
+            "label": "Agent-assisted retrieval",
+            "definition": "Using agents for document retrieval."
+          }
+        ],
+        "constraints": [
+          {
+            "constraint_id": "C1",
+            "type": "context",
+            "description": "Academic literature retrieval."
+          }
+        ],
+        "required_evidence": "Reported comparisons of retrieval accuracy or precision and recall under agent assistance versus conventional retrieval."
+      },
+      "publications": [
+        {
+          "topic_matches": [
+            {
+              "criterion_id": "T1",
+              "status": "Yes",
+              "justification": "The study evaluates agent-assisted retrieval."
+            }
+          ],
+          "constraint_matches": [
+            {
+              "criterion_id": "C1",
+              "status": "Yes",
+              "justification": "The retrieval context is academic literature."
+            }
+          ],
+          "evidence_match": {
+            "criterion_id": "E1",
+            "status": "Yes",
+            "justification": "Precision and recall were compared with conventional search."
+          },
+          "publication_id": "W1",
+          "title": "Synthetic academic literature benchmark",
+          "abstract": "Synthetic abstract: The academic literature benchmark evaluated agent-assisted document retrieval. In a controlled comparison on identical queries, agent assistance increased precision from 60% to 73% and recall from 70% to 81% versus conventional search.",
+          "relevance_score": 2,
+          "relevance_category": "Fully relevant",
+          "is_relevant": true,
+          "screening_basis": "title_and_abstract",
+          "key_findings": [
+            "In a controlled comparison on identical queries, agent assistance increased precision from 60% to 73% and recall from 70% to 81% versus conventional search."
+          ],
+          "publication_gaps": [],
+          "research_methodology": null
+        }
+      ],
+      "coverage": {
+        "criteria": [
+          {
+            "criterion_id": "T1",
+            "criterion_type": "topic",
+            "description": "Using agents for document retrieval.",
+            "confirmed_match_count": 2,
+            "explicit_mismatch_count": 0,
+            "unknown_count": 0,
+            "total_assessed_publications": 2,
+            "coverage_rate": 1.0,
+            "threshold": null,
+            "threshold_met": true,
+            "match_target": 1
+          },
+          {
+            "criterion_id": "C1",
+            "criterion_type": "constraint",
+            "description": "Academic literature retrieval.",
+            "confirmed_match_count": 1,
+            "explicit_mismatch_count": 0,
+            "unknown_count": 1,
+            "total_assessed_publications": 2,
+            "coverage_rate": 0.5,
+            "threshold": null,
+            "threshold_met": true,
+            "match_target": 1
+          },
+          {
+            "criterion_id": "E1",
+            "criterion_type": "evidence",
+            "description": "Reported comparisons of retrieval accuracy or precision and recall under agent assistance versus conventional retrieval.",
+            "confirmed_match_count": 1,
+            "explicit_mismatch_count": 1,
+            "unknown_count": 0,
+            "total_assessed_publications": 2,
+            "coverage_rate": 0.5,
+            "threshold": null,
+            "threshold_met": true,
+            "match_target": 1
           }
         ]
       },

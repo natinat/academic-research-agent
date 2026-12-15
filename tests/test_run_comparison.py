@@ -1,6 +1,7 @@
 """Offline checks for paired orchestration; production workflows stay separate."""
 import csv
 import json
+from hashlib import sha256
 from pathlib import Path
 from unittest.mock import Mock
 
@@ -68,6 +69,7 @@ def test_matching_inputs_separate_outputs_and_manifest(tmp_path, runs):
     assert options['queries'] == [question]
     saved = manifest(tmp_path)
     adaptive_saved = saved['adaptive_settings']
+    assert adaptive_saved['collection_settings']['min_matches_per_criterion'] == 1
     assert adaptive_saved['usage_limits'] == adaptive_config.model_dump(mode='json')['usage_limits']
     assert adaptive_saved['retrieval_settings'] == adaptive_config.model_dump(mode='json')['retrieval_settings']
     assert saved['runs']['adaptive']['status'] == 'coverage_met'
@@ -107,7 +109,31 @@ def test_existing_adaptive_review_annotations_are_preserved(tmp_path):
     assert review.read_text() == 'Existing annotations'
 
 
-def test_current_adaptive_output_links_state_and_exports_version_three_claims(tmp_path):
+def test_adaptive_output_uses_exact_final_report_and_checks_digest(tmp_path):
+    final = "Corrected [W1] 🔵\r\n\r\n## Verification summary\n\n## References\n\n## Bibliography\n"
+    checksum = sha256(final.encode()).hexdigest()
+    state = {
+        "execution": {"status": "completed"}, "run_id": "run-one",
+        "draft_report": "Original [W2]", "verification_results": {"report_id": "draft-id"},
+        "final_report": final, "final_report_metadata": {
+            "report_id": "final-id", "report_stage": "final", "report_sha256": checksum,
+        },
+    }
+    source = tmp_path / "research_state_test.json"
+    source.write_text(json.dumps(state))
+    result = comparison._adaptive_outputs(tmp_path)
+    assert result["run_id"] == "run-one" and result["report_id"] == "final-id"
+    assert result["report_stage"] == "final" and result["report_sha256"] == checksum
+    report = Path(result["report_path"])
+    assert report.read_bytes() == final.encode()
+    state["final_report"] += "altered"
+    source.write_text(json.dumps(state))
+    with pytest.raises(ValueError, match="digest mismatch"):
+        comparison._adaptive_outputs(tmp_path)
+    assert report.read_bytes() == final.encode()
+
+
+def test_legacy_adaptive_output_links_state_and_exports_version_three_claims(tmp_path):
     source = tmp_path / 'research_state_test.json'
     source.write_text(json.dumps({
         'research_question': 'Question?',
@@ -124,6 +150,7 @@ def test_current_adaptive_output_links_state_and_exports_version_three_claims(tm
         ],
     }))
     result = comparison._adaptive_outputs(tmp_path)
+    assert result["report_stage"] == "draft"
     assert result['assessment_status'] == 'completed' and result['assessment_model'] == 'gpt-6-luna'
     report = Path(result['report_path'])
     assert report.name == 'report.md'

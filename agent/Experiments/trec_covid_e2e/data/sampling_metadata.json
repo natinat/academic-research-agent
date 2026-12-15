@@ -1,0 +1,134 @@
+{
+  "created_at": "2026-12-15T09:45:05.598032+00:00",
+  "dataset": "cord19/trec-covid",
+  "ir_datasets_version": "0.6.3",
+  "corpus_release": "CORD-19 2020-07-16",
+  "random_seed": 42,
+  "max_per_relevance_class": 10,
+  "max_publications_per_question": 30,
+  "local_id_rule": "W9 + 9-digit index over sorted CORD-19 doc IDs",
+  "duplicate_document_records": [
+    {
+      "doc_id": "6iuekyie",
+      "records": 2,
+      "differing_fields": [
+        "abstract",
+        "date"
+      ],
+      "rule": "first record in corpus iteration order"
+    },
+    {
+      "doc_id": "b4r0jyjo",
+      "records": 2,
+      "differing_fields": [
+        "abstract",
+        "date"
+      ],
+      "rule": "first record in corpus iteration order"
+    },
+    {
+      "doc_id": "feqwdynl",
+      "records": 2,
+      "differing_fields": [
+        "abstract",
+        "date"
+      ],
+      "rule": "first record in corpus iteration order"
+    },
+    {
+      "doc_id": "vk8mmv6h",
+      "records": 2,
+      "differing_fields": [
+        "abstract",
+        "date"
+      ],
+      "rule": "first record in corpus iteration order"
+    }
+  ],
+  "questions": {
+    "40": {
+      "description": "What are the observed mutations in the SARS-CoV-2 genome and how often do the mutations occur?",
+      "class_sizes": {
+        "0": 642,
+        "1": 217,
+        "2": 371
+      },
+      "workbook": {
+        "path": "/Users/nathal/Downloads/trec_covid_q40_evaluation.xlsx",
+        "problems": [],
+        "sha256": "d7863104c9d1aa83f2332eb93880f1cd906089f82cb34dba2bd1598a31aff84b",
+        "research_question": "What are the observed mutations in the SARS-CoV-2 genome and how often do the mutations occur?",
+        "score_conflicts": [],
+        "regenerated_sample_matches": true
+      },
+      "source": "prior_workbook",
+      "metadata_differences_from_workbook": [],
+      "sample_size": 30,
+      "shuffle_seed": 42040,
+      "shared_dois": [],
+      "description_matches_expected": true
+    },
+    "42": {
+      "description": "Does Vitamin D impact COVID-19 prevention and treatment?",
+      "class_sizes": {
+        "0": 491,
+        "1": 23,
+        "2": 255
+      },
+      "source": "regenerated",
+      "metadata_differences_from_workbook": [],
+      "sample_size": 30,
+      "shuffle_seed": 42042,
+      "shared_dois": [],
+      "description_matches_expected": true
+    },
+    "45": {
+      "description": "How has the COVID-19 pandemic impacted mental health?",
+      "class_sizes": {
+        "0": 270,
+        "1": 352,
+        "2": 549
+      },
+      "workbook": {
+        "path": "/Users/nathal/Downloads/trec_covid_q45_evaluation.xlsx",
+        "problems": [],
+        "sha256": "6c25ae83ef9f53b167a5076daf113a677115ede33a125444cfd0da17f0f9ee8f",
+        "research_question": "How has the COVID-19 pandemic impacted mental health?",
+        "score_conflicts": [],
+        "regenerated_sample_matches": true
+      },
+      "source": "prior_workbook",
+      "metadata_differences_from_workbook": [],
+      "sample_size": 30,
+      "shuffle_seed": 42045,
+      "shared_dois": [],
+      "description_matches_expected": true
+    },
+    "47": {
+      "description": "what are the health outcomes for children who contract COVID-19?",
+      "class_sizes": {
+        "0": 598,
+        "1": 113,
+        "2": 353
+      },
+      "workbook": {
+        "path": "/Users/nathal/Downloads/trec_covid_q47_evaluation.xlsx",
+        "problems": [],
+        "sha256": "7cb8f3c463c95f02a7d965afbcce583871298ebfb95a729a71a80cd8b631caba",
+        "research_question": "what are the health outcomes for children who contract COVID-19?",
+        "score_conflicts": [],
+        "regenerated_sample_matches": true
+      },
+      "source": "prior_workbook",
+      "metadata_differences_from_workbook": [],
+      "sample_size": 30,
+      "shuffle_seed": 42047,
+      "shared_dois": [],
+      "description_matches_expected": true
+    }
+  },
+  "file_sha256": {
+    "agent_input.json": "86e4c0fb798869e9ff9b6a8cd76dc0deb71477bf9d8f2968a5b51f9c0965bd5a",
+    "ground_truth.json": "fab404619d1207ae116a0bb948fcd125a4f613f0b220268af87c3b2423fe6a0c"
+  }
+}

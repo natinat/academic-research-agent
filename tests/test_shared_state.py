@@ -1,14 +1,18 @@
 """Offline tests for the original-question shared-state contract."""
 
+import json
+
 import pytest
 from pydantic import ValidationError
 
 from agent.api_usage import APIUsageTracker, BudgetExceededError
 from agent.controller_policy import classify_relevance, cumulative_metrics
+from agent.relevance import criterion_alignment
 from archive.legacy_shared_state import ResearchState as LegacyResearchState
 from agent.shared_state import (
-    CATEGORICAL_POLICY_VERSION, CRITERION_POLICY_VERSION, CoverageDiagnostic, CriterionMatches,
-    LegacyCoverageSnapshot, Publication, ResearchState, derive_relevance,
+    CATEGORICAL_POLICY_VERSION, CRITERION_POLICY_VERSION, LEGACY_SCORED_POLICY_VERSION, CoverageDiagnostic,
+    CriterionMatches, LegacyCoverageSnapshot, Publication, ResearchState, classify_legacy_criterion_matches,
+    derive_relevance,
 )
 
 
@@ -31,8 +35,8 @@ def diagnostic(criterion_id, kind, *, assessed=True):
 @pytest.fixture
 def criterion_run():
     screening = {
-        "screening_basis": "title_and_abstract", "relevance_category": "Directly relevant", "topic_ids": ["T1"],
-        "relevance_score": 5, "is_relevant": True,
+        "screening_basis": "title_and_abstract", "relevance_category": "Fully relevant", "topic_ids": ["T1"],
+        "relevance_score": 2, "is_relevant": True,
         "topic_matches": [assessment("T1", "Yes")], "constraint_matches": [assessment("C1", "Yes")],
         "evidence_match": assessment("E1", "Yes"),
     }
@@ -63,13 +67,42 @@ def criterion_run():
     }
 
 
+def as_legacy_scored_run(run, *, category="Directly relevant", score=5):
+    """Convert the fixture into a saved criterion-coverage-v4 run on the five-level scale."""
+    run["policy_version"] = LEGACY_SCORED_POLICY_VERSION
+    run["collection_settings"] = {"min_relevance_score": 3}
+    for record in (run["publications"][0], run["iteration_history"][0]["screening"]["W1"]):
+        record.update(relevance_category=category, relevance_score=score)
+    return run
+
+
+@pytest.mark.parametrize("statuses,expected", [
+    (["Yes"], "All"), (["Yes", "Yes"], "All"),
+    (["Yes", "No"], "Partial"), (["Yes", "Unknown"], "Partial"), (["Yes", "No", "Unknown"], "Partial"),
+    (["Unknown"], "Unknown"), (["No", "Unknown"], "Unknown"),
+    (["No"], "None"), (["No", "No"], "None"),
+    ([], None),
+])
+def test_criterion_alignment_definitions(statuses, expected):
+    assert criterion_alignment(statuses) == expected
+
+
 @pytest.mark.parametrize("topics,constraints,evidence,expected,score,relevant", [
-    (["Yes"], [], "Unknown", "Directly relevant", 5, True),
-    (["Yes", "No"], ["Yes", "Unknown"], "Unknown", "Directly relevant", 5, True),
-    (["Yes"], ["No", "Unknown"], "Yes", "Partially relevant", 4, True),
-    (["Yes"], ["Yes", "Unknown"], "No", "Contextually relevant", 3, True),
-    (["Yes"], ["No", "Yes"], "No", "Marginally relevant", 2, False),
-    (["Unknown", "No"], ["Yes"], "Yes", "Not relevant", 1, False),
+    (["Yes"], ["Yes", "Yes"], "Yes", "Fully relevant", 2, True),
+    (["Yes"], [], "Yes", "Fully relevant", 2, True),
+    (["Yes"], ["Yes", "No"], "Yes", "Partially relevant", 1, True),
+    (["Yes"], ["Yes", "Unknown"], "Yes", "Partially relevant", 1, True),
+    (["Yes"], ["No", "No"], "Yes", "Partially relevant", 1, True),
+    (["Yes"], ["Unknown"], "Yes", "Partially relevant", 1, True),
+    (["Yes"], ["Yes"], "Unknown", "Partially relevant", 1, True),
+    (["Yes"], ["No"], "Unknown", "Partially relevant", 1, True),
+    (["Yes"], ["Unknown"], "Unknown", "Partially relevant", 1, True),
+    (["Yes"], [], "Unknown", "Partially relevant", 1, True),
+    (["Yes"], ["Yes"], "No", "Not relevant", 0, False),
+    (["Yes"], ["No"], "No", "Not relevant", 0, False),
+    (["No"], ["Yes"], "Yes", "Not relevant", 0, False),
+    (["Unknown"], ["Yes"], "Yes", "Not relevant", 0, False),
+    (["Yes", "No"], ["Yes"], "Yes", "Fully relevant", 2, True),
 ])
 def test_relevance_classification_preserves_match_statuses(topics, constraints, evidence, expected, score, relevant):
     result = CriterionMatches(
@@ -79,21 +112,147 @@ def test_relevance_classification_preserves_match_statuses(topics, constraints, 
     )
     before = result.model_dump()
     assert classify_relevance(result) == expected
-    assert derive_relevance(expected, 3) == (score, relevant)
+    assert derive_relevance(expected, 1) == (score, relevant)
     assert result.model_dump() == before
 
 
-@pytest.mark.parametrize("saved_category", ["Directly relevant", "Highly relevant"])
-def test_criterion_state_round_trips_with_categorical_metrics(criterion_run, saved_category):
-    criterion_run["publications"][0]["relevance_category"] = saved_category
-    criterion_run["iteration_history"][0]["screening"]["W1"]["relevance_category"] = saved_category
+def test_missing_evidence_assessment_cannot_be_classified():
+    result = CriterionMatches(topic_matches=[assessment("T1", "Yes")], constraint_matches=[assessment("C1", "Yes")])
+    with pytest.raises(ValueError, match="requires an evidence assessment"):
+        classify_relevance(result)
+
+
+@pytest.mark.parametrize("constraint,evidence,expected", [
+    ("Yes", "Unknown", "Directly relevant"),
+    ("No", "Yes", "Partially relevant"),
+    ("Unknown", "No", "Contextually relevant"),
+    ("No", "No", "Marginally relevant"),
+])
+def test_legacy_classification_is_kept_for_saved_runs(constraint, evidence, expected):
+    result = CriterionMatches(
+        topic_matches=[assessment("T1", "Yes")], constraint_matches=[assessment("C1", constraint)],
+        evidence_match=assessment("E1", evidence),
+    )
+    assert classify_legacy_criterion_matches(result) == expected
+
+
+def test_saved_draft_without_tracking_fields_loads_without_inventing_metadata(criterion_run):
+    criterion_run["draft_report"] = "# Earlier draft\n"
+    state = ResearchState.model_validate_json(json.dumps(criterion_run))
+    assert state.draft_report == criterion_run["draft_report"]
+    assert state.run_id is None
+    assert state.run_started_at is None
+    assert state.draft_report_metadata is None
+
+
+def test_criterion_state_round_trips_with_categorical_metrics(criterion_run):
     state = ResearchState.model_validate(criterion_run)
-    assert state.publications[0].relevance_category == "Directly relevant"
-    assert state.iteration_history[0].screening["W1"].relevance_category == "Directly relevant"
     restored = ResearchState.model_validate_json(state.model_dump_json())
     assert restored == state
     assert [item.criterion_id for item in restored.iteration_history[0].coverage_after.targets] == ["T1", "C1", "E1"]
     assert (restored.retrieval_metrics().assessed, restored.retrieval_metrics().relevant) == (1, 1)
+    assert restored.relevant_publications() == restored.publications
+    assert restored.retrieval_metrics().relevance_score_counts == {0: 0, 1: 0, 2: 1}
+    assert restored.retrieval_metrics().mean_relevance_score == 2
+    assert restored.retrieval_metrics().relevance_category_counts == {
+        "Fully relevant": 1, "Partially relevant": 0, "Not relevant": 0,
+    }
+    assert restored.collection_settings.min_relevance_score == 1
+
+
+def test_partially_relevant_publication_is_included_at_the_default_minimum(criterion_run):
+    for record in (criterion_run["publications"][0], criterion_run["iteration_history"][0]["screening"]["W1"]):
+        record.update(constraint_matches=[assessment("C1", "Unknown")], relevance_category="Partially relevant",
+                      relevance_score=1)
+    state = ResearchState.model_validate(criterion_run)
+    assert state.relevant_publications() == state.publications
+    assert state.retrieval_metrics().relevance_score_counts == {0: 0, 1: 1, 2: 0}
+
+
+def test_minimum_score_of_two_excludes_partially_relevant_publications(criterion_run):
+    criterion_run["collection_settings"] = {"min_relevance_score": 2}
+    for record in (criterion_run["publications"][0], criterion_run["iteration_history"][0]["screening"]["W1"]):
+        record.update(constraint_matches=[assessment("C1", "No")], relevance_category="Partially relevant",
+                      relevance_score=1, is_relevant=False)
+    state = ResearchState.model_validate(criterion_run)
+    assert state.relevant_publications() == []
+    assert state.retrieval_metrics().relevant == 0
+
+
+def test_unknown_evidence_is_partially_relevant_and_included(criterion_run):
+    for record in (criterion_run["publications"][0], criterion_run["iteration_history"][0]["screening"]["W1"]):
+        record.update(evidence_match=assessment("E1", "Unknown"), relevance_category="Partially relevant",
+                      relevance_score=1)
+    state = ResearchState.model_validate(criterion_run)
+    assert state.relevant_publications() == state.publications
+    assert state.retrieval_metrics().relevance_category_counts["Partially relevant"] == 1
+
+
+def test_title_only_publication_with_unknown_evidence_is_included_without_extracts(criterion_run):
+    for record in (criterion_run["publications"][0], criterion_run["iteration_history"][0]["screening"]["W1"]):
+        record.update(screening_basis="title_only", evidence_match=assessment("E1", "Unknown"),
+                      constraint_matches=[assessment("C1", "Unknown")], relevance_category="Partially relevant",
+                      relevance_score=1, key_findings=[], publication_gaps=[])
+    criterion_run["publications"][0]["abstract"] = None
+    state = ResearchState.model_validate(criterion_run)
+    publication, = state.relevant_publications()
+    assert publication.screening_basis == "title_only" and publication.evidence_match.status == "Unknown"
+    assert publication.key_findings == publication.publication_gaps == []
+
+
+def test_title_only_publication_cannot_carry_findings(criterion_run):
+    for record in (criterion_run["publications"][0], criterion_run["iteration_history"][0]["screening"]["W1"]):
+        record.update(screening_basis="title_only", key_findings=["Not reported in a title."])
+    criterion_run["publications"][0]["abstract"] = None
+    with pytest.raises(ValidationError, match="Title-only screening cannot contain findings"):
+        ResearchState.model_validate(criterion_run)
+
+
+def test_score_counts_and_mean_include_zero_scores(criterion_run):
+    not_relevant = {
+        "screening_basis": "title_and_abstract", "relevance_category": "Not relevant", "relevance_score": 0,
+        "is_relevant": False, "topic_ids": ["T1"], "topic_matches": [assessment("T1", "Yes")],
+        "constraint_matches": [assessment("C1", "Yes")], "evidence_match": assessment("E1", "No"),
+    }
+    row = criterion_run["iteration_history"][0]
+    row["search"]["publication_ids"].append("W2")
+    row["screening"]["W2"] = not_relevant
+    criterion_run["publications"].append({
+        "publication_id": "W2", "title": "Tree survey", "abstract": "No temperature results.",
+        "screened_iteration": 1, **not_relevant,
+    })
+    state = ResearchState.model_validate(criterion_run)
+    metrics = state.retrieval_metrics()
+    assert metrics.relevance_score_counts == {0: 1, 1: 0, 2: 1}
+    assert metrics.mean_relevance_score == 1.0
+    assert (metrics.screened, metrics.relevant, metrics.relevance_rate) == (2, 1, 0.5)
+    assert state.publications[1].relevance_score == 0 and state.publications[1].relevance_score is not None
+    assert [publication.publication_id for publication in state.relevant_publications()] == ["W1"]
+
+
+def test_mismatched_evidence_is_not_relevant(criterion_run):
+    for record in (criterion_run["publications"][0], criterion_run["iteration_history"][0]["screening"]["W1"]):
+        record.update(evidence_match=assessment("E1", "No"), relevance_category="Not relevant",
+                      relevance_score=0, is_relevant=False)
+    state = ResearchState.model_validate(criterion_run)
+    assert state.relevant_publications() == []
+    assert state.retrieval_metrics().relevance_category_counts["Not relevant"] == 1
+
+
+@pytest.mark.parametrize("minimum", [3, 5])
+def test_current_policy_rejects_a_minimum_above_two(criterion_run, minimum):
+    criterion_run["collection_settings"] = {"min_relevance_score": minimum}
+    with pytest.raises(ValidationError, match="0–2 relevance scale"):
+        ResearchState.model_validate(criterion_run)
+
+
+@pytest.mark.parametrize("saved_category", ["Directly relevant", "Highly relevant"])
+def test_saved_v4_state_keeps_its_five_level_scale(criterion_run, saved_category):
+    state = ResearchState.model_validate(as_legacy_scored_run(criterion_run, category=saved_category))
+    assert state.publications[0].relevance_category == "Directly relevant"
+    assert state.iteration_history[0].screening["W1"].relevance_category == "Directly relevant"
+    restored = ResearchState.model_validate_json(state.model_dump_json())
+    assert restored == state
     assert restored.relevant_publications() == restored.publications
     assert restored.retrieval_metrics().relevance_score_counts == {1: 0, 2: 0, 3: 0, 4: 0, 5: 1}
     assert restored.retrieval_metrics().mean_relevance_score == 5
@@ -101,7 +260,18 @@ def test_criterion_state_round_trips_with_categorical_metrics(criterion_run, sav
         "Directly relevant": 1, "Partially relevant": 0, "Contextually relevant": 0,
         "Marginally relevant": 0, "Not relevant": 0,
     }
+    assert cumulative_metrics(restored)["highly_relevant_publications"] == 1
     assert restored.collection_settings.min_relevance_score == 3
+
+
+def test_saved_v4_state_rejects_the_new_categories(criterion_run):
+    with pytest.raises(ValidationError, match="Relevance category must match"):
+        ResearchState.model_validate(as_legacy_scored_run(criterion_run, category="Fully relevant", score=5))
+
+
+def test_saved_v4_state_rejects_a_score_of_zero(criterion_run):
+    with pytest.raises(ValidationError, match="do not use a relevance score of 0"):
+        ResearchState.model_validate(as_legacy_scored_run(criterion_run, category="Not relevant", score=0))
 
 
 def test_previous_category_only_policy_keeps_its_original_metrics(criterion_run):
@@ -144,11 +314,13 @@ def test_coverage_accepts_floating_point_rounding_and_threshold_equality():
     ({"constraint_matches": [assessment("C1", "Yes"), assessment("C1", "Unknown")]}, "Constraint assessments"),
     ({"evidence_match": None}, "Evidence assessments"),
     ({"evidence_match": assessment("E2", "Yes")}, "Evidence assessments"),
-    ({"relevance_category": "Other"}, "Directly relevant"),
+    ({"relevance_category": "Other"}, "Fully relevant"),
+    ({"relevance_category": "Directly relevant"}, "Relevance category must match"),
     ({"relevance_category": None}, "Relevance category must match"),
     ({"relevance_category": "Partially relevant"}, "Relevance category must match"),
     ({"relevance_score": None}, "Relevance score must match"),
-    ({"relevance_score": 4}, "Relevance score must match"),
+    ({"relevance_score": 1}, "Relevance score must match"),
+    ({"relevance_score": 4}, "must be 0, 1 or 2"),
     ({"relevance_score": 6}, "less than or equal to 5"),
     ({"is_relevant": False}, "Binary relevance must match"),
     ({"is_relevant": None}, "Binary relevance must match"),
@@ -203,7 +375,7 @@ def test_criterion_publication_must_match_iteration_observation(criterion_run):
 
 
 @pytest.mark.parametrize("fields,error", [
-    ({"relevance_score": 4}, "Relevance score must match"),
+    ({"relevance_score": 1}, "Relevance score must match"),
     ({"is_relevant": False}, "Binary relevance must match"),
 ])
 def test_publication_relevance_must_match_its_assessment(criterion_run, fields, error):
@@ -250,7 +422,8 @@ def test_historical_aggregate_snapshots_and_scores_remain_readable(criterion_run
     assert restored.retrieval_metrics().relevant == 0
 
 
-def test_score_five_requires_the_new_policy_version(criterion_run):
+def test_score_five_requires_a_scored_policy_version(criterion_run):
+    as_legacy_scored_run(criterion_run)
     criterion_run["policy_version"] = CATEGORICAL_POLICY_VERSION
     criterion_run["iteration_history"][0]["screening"]["W1"]["is_relevant"] = None
     criterion_run["publications"][0]["is_relevant"] = None

@@ -16,8 +16,8 @@
   ],
   "assessed_publications": 10,
   "requeries": {
-    "low_topic_coverage": {"T1": 5, "T2": 1, "C1": 7, "E1": 7},
-    "low_constraint_coverage": {"T1": 5, "T2": 5, "C1": 2, "E1": 7},
-    "low_evidence_coverage": {"T1": 5, "T2": 5, "C1": 7, "E1": 2}
+    "low_topic_coverage": {"T1": 1, "T2": 0, "C1": 7, "E1": 7},
+    "low_constraint_coverage": {"T1": 5, "T2": 5, "C1": 0, "E1": 1},
+    "low_evidence_coverage": {"T1": 5, "T2": 5, "C1": 1, "E1": 0}
   }
 }
