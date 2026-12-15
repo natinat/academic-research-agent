@@ -1,4 +1,4 @@
-# IA_PCOM7E_Group_B
+# Final Submision of Academic Assignment: Adaptive Agent for Academic Research
 
 University of Essex Intelligent Agents (IA_PCOM7E), Group B: an LLM-powered agent for preliminary academic literature exploration. It assists human research; its output is not a comprehensive systematic review or verified academic synthesis.
 
